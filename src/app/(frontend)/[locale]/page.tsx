@@ -5,8 +5,9 @@ import { getPayloadClient } from '../../../lib/payload'
 import { getMessages } from '../../../i18n/getMessages'
 import { ServiceCard } from '../../../components/ServiceCard'
 import { PhilosophySymbol } from '../../../components/PhilosophySymbol'
-import { PricingTable } from '../../../components/PricingTable'
 import { BookingForm } from '../../../components/BookingForm'
+
+const MAP_ADDRESS = 'Meža iela 4, Rīga, LV-1046'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -29,15 +30,17 @@ export default async function HomePage({ params }: Props) {
   const messages = getMessages(locale)
   const payload = await getPayloadClient()
 
-  const [homePage, servicesPage, aboutPage, contactPage, { docs: services }, { docs: pricingItems }] =
+  const [homePage, servicesPage, aboutPage, contactPage, siteSettings, { docs: services }] =
     await Promise.all([
       payload.findGlobal({ slug: 'home-page', locale }),
       payload.findGlobal({ slug: 'services-page', locale }),
       payload.findGlobal({ slug: 'about-page', locale }),
       payload.findGlobal({ slug: 'contact-page', locale }),
+      payload.findGlobal({ slug: 'site-settings', locale }),
       payload.find({ collection: 'services', locale, sort: 'order', limit: 100 }),
-      payload.find({ collection: 'pricing-items', locale, sort: 'order', limit: 100 }),
     ])
+
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&output=embed`
 
   return (
     <>
@@ -61,7 +64,7 @@ export default async function HomePage({ params }: Props) {
                 <Link href={`/${locale}#specialisti`} className="px-7 py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition-all">
                   {homePage.primaryCtaLabel}
                 </Link>
-                <Link href={`/${locale}#cenas-kontakti`} className="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all">
+                <Link href={`/${locale}#kontakti`} className="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all">
                   {homePage.secondaryCtaLabel}
                 </Link>
               </div>
@@ -138,7 +141,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="cenas-kontakti" className="py-20 bg-white">
+      <section id="kontakti" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-linen-100 rounded-3xl p-8 sm:p-12 border border-linen-200 shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -146,15 +149,51 @@ export default async function HomePage({ params }: Props) {
                 <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{contactPage.eyebrow}</span>
                 <h2 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900">{contactPage.heading}</h2>
                 <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">{contactPage.introText}</p>
-                <div className="p-4 rounded-xl bg-white/70 border border-linen-200 mt-6">
-                  <p className="text-xs text-charcoal/70 mb-3">{contactPage.pricingPolicyText}</p>
-                  <PricingTable
-                    items={pricingItems.map((item) => ({
-                      id: String(item.id),
-                      label: item.label,
-                      price: item.price,
-                      unitLabel: item.unitLabel ?? undefined,
-                    }))}
+
+                <div className="p-4 rounded-xl bg-white/70 border border-linen-200 space-y-3 text-sm">
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
+                      {messages.contactSection.addressLabel}
+                    </span>
+                    <span className="text-charcoal/80">{siteSettings.address}</span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
+                      {messages.contactSection.phoneLabel}
+                    </span>
+                    <a href={`tel:${siteSettings.phone.replace(/\s+/g, '')}`} className="text-charcoal/80 hover:text-pine-800">
+                      {siteSettings.phone}
+                    </a>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
+                      {messages.contactSection.emailLabel}
+                    </span>
+                    <a href={`mailto:${siteSettings.email}`} className="text-charcoal/80 hover:text-pine-800">
+                      {siteSettings.email}
+                    </a>
+                  </div>
+                  {contactPage.directionsText && (
+                    <div className="pt-2 border-t border-linen-200">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800 mb-1">
+                        {messages.contactSection.directionsLabel}
+                      </span>
+                      <p className="text-charcoal/70 whitespace-pre-line text-xs leading-relaxed">
+                        {contactPage.directionsText}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="rounded-xl overflow-hidden border border-linen-200 shadow-soft">
+                  <iframe
+                    src={mapSrc}
+                    title={messages.contactSection.mapTitle}
+                    width="100%"
+                    height="240"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
                   />
                 </div>
               </div>

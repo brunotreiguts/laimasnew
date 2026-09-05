@@ -67,6 +67,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'sandTherapy', type: 'text', localized: true, required: false },
         { name: 'montessori', type: 'text', localized: true, required: false },
         { name: 'specialEducation', type: 'text', localized: true, required: false },
+        { name: 'pricing', type: 'text', localized: true, required: false },
         { name: 'contact', type: 'text', localized: true, required: true },
       ],
     },

@@ -10,5 +10,12 @@ export const ContactPage: GlobalConfig = {
     { name: 'heading', type: 'text', localized: true, required: true },
     { name: 'introText', type: 'textarea', localized: true, required: true },
     { name: 'pricingPolicyText', type: 'text', localized: true, required: true },
+    {
+      name: 'directionsText',
+      type: 'textarea',
+      localized: true,
+      required: false,
+      admin: { description: '"Pie mums var nokļūt" — public transport lines, parking, etc.' },
+    },
   ],
 }

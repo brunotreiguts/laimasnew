@@ -20,6 +20,7 @@ describe('layout components render without runtime errors', () => {
     sandTherapy: 'Smilšu terapija',
     montessori: 'Montesori skoliņa',
     specialEducation: 'Speciālais pedagogs',
+    pricing: 'Cenas',
     contact: 'Kontakti',
   }
 

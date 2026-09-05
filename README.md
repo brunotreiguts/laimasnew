@@ -63,10 +63,12 @@ booking request from the Contact page.
 
 | Path | Page |
 | --- | --- |
-| `/{locale}` | Home |
-| `/{locale}/pakalpojumi` | Services |
-| `/{locale}/par-mums` | About |
-| `/{locale}/cenas-kontakti` | Prices & Contact (includes the booking form) |
+| `/{locale}` | Home — a single scrolling page: hero, `#specialisti` services grid, about/philosophy section, `#kontakti` contact + booking form |
+| `/{locale}/psihologi` | Psychologists (detail page) |
+| `/{locale}/smilsu-terapija` | Sand Therapy (detail page) |
+| `/{locale}/montesori-skolina` | Montessori Nursery (detail page) |
+| `/{locale}/specialais-pedagogs` | Special Educator (detail page) |
+| `/{locale}/cenas` | Pricing |
 
 `{locale}` is `lv` or `en`.
 

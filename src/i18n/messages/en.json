@@ -17,6 +17,13 @@
     "success": "Thank you! We'll be in touch with you shortly.",
     "error": "Couldn't send your request. Please try again or call us."
   },
+  "contactSection": {
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "directionsLabel": "How to reach us",
+    "mapTitle": "Our location on the map"
+  },
   "footer": {
     "sections": "Sections",
     "contacts": "Contact",
