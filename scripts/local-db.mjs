@@ -6,6 +6,12 @@ const pg = new EmbeddedPostgres({
   password: 'postgres',
   port: 5432,
   persistent: true,
+  // Without this, initdb defaults to the Windows system locale's codepage
+  // (e.g. WIN1252 on an English-US Windows install), which cannot store
+  // Latvian diacritics (ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ū, ž) or any non-Windows-1252
+  // text at all — inserts fail with "character ... has no equivalent in
+  // encoding WIN1252". Force UTF8 with the locale-neutral C collation.
+  initdbFlags: ['--encoding=UTF8', '--locale=C'],
 })
 
 const command = process.argv[2]
