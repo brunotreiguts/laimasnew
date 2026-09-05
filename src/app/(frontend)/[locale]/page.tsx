@@ -6,6 +6,7 @@ import { ServiceCard } from '../../../components/ServiceCard'
 import { PhilosophySymbol } from '../../../components/PhilosophySymbol'
 import { BookingForm } from '../../../components/BookingForm'
 import { WhatsAppIcon } from '../../../components/WhatsAppIcon'
+import { LatvianSignWatermark } from '../../../components/LatvianSignWatermark'
 import { whatsappLink, mapsLink } from '../../../lib/links'
 
 const MAP_ADDRESS = 'Meža iela 4, Rīga, LV-1046'
@@ -46,7 +47,8 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <section className="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-linen-100 to-linen-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LatvianSignWatermark variant="zime" className="-right-16 -top-16 w-[26rem] h-[16rem] md:w-[36rem] md:h-[22rem]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-100/70 border border-pine-200 text-pine-800 text-xs font-semibold uppercase tracking-wider">
@@ -103,8 +105,9 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 bg-linen-100/70 border-y border-linen-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-20 bg-linen-100/70 border-y border-linen-200">
+        <LatvianSignWatermark variant="slotina" className="-left-20 -bottom-10 w-[28rem] h-[12rem] md:w-[40rem] md:h-[17rem]" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-pine-900">{aboutPage.heading}</h2>
             <p className="mt-4 text-charcoal/80 text-sm sm:text-base leading-relaxed">{aboutPage.introText}</p>

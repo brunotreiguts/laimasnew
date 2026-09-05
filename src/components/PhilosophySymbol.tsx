@@ -5,7 +5,7 @@ type Props = {
   description: string
 }
 
-function SymbolIcon({ variant }: { variant: Props['variant'] }) {
+export function SymbolIcon({ variant }: { variant: Props['variant'] }) {
   if (variant === 'zime') {
     return (
       <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5" viewBox="0 0 100 60">
