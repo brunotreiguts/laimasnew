@@ -47,7 +47,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <section className="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-linen-100 to-linen-50">
-        <LatvianSignWatermark variant="zime" className="-right-16 -top-16 w-[26rem] h-[16rem] md:w-[36rem] md:h-[22rem]" />
+        <LatvianSignWatermark variant="zime" className="-right-16 -top-16 w-1/2 aspect-[5/3]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
