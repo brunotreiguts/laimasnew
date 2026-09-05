@@ -29,6 +29,12 @@ export default async function HomePage() {
         </picture>
         {!user && <h1>Welcome to your new project.</h1>}
         {user && <h1>Welcome back, {user.email}</h1>}
+        {/* Tailwind token verification test */}
+        <div className="bg-pine-800 text-linen-50 font-serif shadow-soft p-4 rounded-lg mt-8 max-w-md">
+          <h2 className="text-2xl font-serif mb-2">Token Test</h2>
+          <p className="font-sans text-sm">This div uses: bg-pine-800, text-linen-50, font-serif, shadow-soft, p-4, rounded-lg</p>
+        </div>
+        {/* End verification test */}
         <div className="links">
           <a
             className="admin"
