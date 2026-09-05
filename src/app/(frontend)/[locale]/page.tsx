@@ -5,6 +5,8 @@ import { getMessages } from '../../../i18n/getMessages'
 import { ServiceCard } from '../../../components/ServiceCard'
 import { PhilosophySymbol } from '../../../components/PhilosophySymbol'
 import { BookingForm } from '../../../components/BookingForm'
+import { WhatsAppIcon } from '../../../components/WhatsAppIcon'
+import { whatsappLink, mapsLink } from '../../../lib/links'
 
 const MAP_ADDRESS = 'Meža iela 4, Rīga, LV-1046'
 
@@ -146,15 +148,33 @@ export default async function HomePage({ params }: Props) {
                     <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
                       {messages.contactSection.addressLabel}
                     </span>
-                    <span className="text-charcoal/80">{siteSettings.address}</span>
+                    <a
+                      href={mapsLink(MAP_ADDRESS)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-charcoal/80 hover:text-pine-800 transition-colors"
+                    >
+                      {siteSettings.address}
+                    </a>
                   </div>
                   <div>
                     <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
                       {messages.contactSection.phoneLabel}
                     </span>
-                    <a href={`tel:${siteSettings.phone.replace(/\s+/g, '')}`} className="text-charcoal/80 hover:text-pine-800">
-                      {siteSettings.phone}
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <a href={`tel:${siteSettings.phone.replace(/\s+/g, '')}`} className="text-charcoal/80 hover:text-pine-800">
+                        {siteSettings.phone}
+                      </a>
+                      <a
+                        href={whatsappLink(siteSettings.phone)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                        className="text-[#25D366] hover:opacity-80 transition-opacity shrink-0"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                      </a>
+                    </div>
                   </div>
                   <div>
                     <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
