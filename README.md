@@ -1,67 +1,100 @@
-# Payload Blank Template
+# LAIMAS Website
 
-This template comes configured with the bare minimum to get started on anything you need.
+Bilingual (LV/EN) website for the LAIMAS family support center, built on
+Payload CMS mounted inside a Next.js app. Content (Home, Services, About,
+Contact copy, pricing, and site settings) is authored in the Payload admin
+panel and rendered by localized frontend routes; visitors can also submit a
+booking request from the Contact page.
 
-## Quick start
+## Stack
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+- **Next.js 16** (App Router) for the frontend
+- **Payload CMS 3**, mounted in-app (not a separate service)
+- **Postgres** — a local embedded Postgres for development, [Neon](https://neon.tech)
+  for deployment
+- **Vercel Blob** for media storage
+- **Resend** for booking notification emails
+- **Tailwind CSS v4** for styling
+- **Vitest** (unit/integration) and **Playwright** (e2e) for tests
 
-## Quick Start - local setup
+## Local development
 
-To spin up this template locally, follow these steps:
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in:
+   - `DATABASE_URL` — for local dev, use
+     `postgresql://postgres:postgres@127.0.0.1:5432/laimas` (matches the
+     embedded Postgres started in the next step)
+   - `PAYLOAD_SECRET` — generate with
+     `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+   - `BLOB_READ_WRITE_TOKEN` — a Vercel Blob read/write token (only needed
+     for media uploads; the site runs without it for most local work)
+   - `RESEND_API_KEY` and `BOOKING_NOTIFICATION_EMAIL` — needed for the
+     booking form to send a real notification email; without a
+     `RESEND_API_KEY`, Payload logs emails to the console instead of
+     sending them
+3. Start local Postgres in its own terminal (leave it running, `Ctrl+C` to
+   stop):
+   ```bash
+   node scripts/local-db.mjs
+   ```
+   This starts an embedded Postgres instance on port 5432 and creates the
+   `laimas` database. Data persists between runs in `./.pgdata`.
+4. Seed sample LV/EN content (site settings, Home/Services/About/Contact
+   pages, pricing items):
+   ```bash
+   npm run seed
+   ```
+5. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   - `http://localhost:3000` redirects to `http://localhost:3000/lv`
+     (the default locale — `/en` is the other supported locale)
+   - `http://localhost:3000/admin` — Payload admin panel; create your
+     first admin user on first visit
 
-### Clone
+### Routes
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+| Path | Page |
+| --- | --- |
+| `/{locale}` | Home |
+| `/{locale}/pakalpojumi` | Services |
+| `/{locale}/par-mums` | About |
+| `/{locale}/cenas-kontakti` | Prices & Contact (includes the booking form) |
 
-### Development
+`{locale}` is `lv` or `en`.
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+## Testing
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+- `npm run typecheck` — `tsc --noEmit` (TypeScript strict mode)
+- `npm run lint` — ESLint
+- `npm run test:unit` — Vitest unit tests (component rendering, the Resend
+  helper)
+- `npm run test:int` — the above plus Payload local-API integration tests
+  (requires local Postgres running, per step 3 above)
+- `npm run test:e2e` — Playwright smoke tests: the booking form happy
+  path, admin panel navigation, and the localized home page (requires a
+  running dev server — `npm run dev` — and seeded data; Playwright will
+  reuse an already-running server on port 3000 or start one itself)
+- `npm run test` — `test:int` followed by `test:e2e`
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+## Deployment
 
-#### Docker (Optional)
+Deploy to Vercel. Set the same environment variables from `.env.example`
+in the Vercel project settings (Production and Preview), using:
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+- A **Neon** Postgres connection string for `DATABASE_URL` (the
+  Vercel-Neon integration can provision this automatically)
+- A **Vercel Blob** store token for `BLOB_READ_WRITE_TOKEN`
+- A **Resend** API key for `RESEND_API_KEY`, and the staff inbox address
+  for `BOOKING_NOTIFICATION_EMAIL`
 
-To do so, follow these steps:
+After the first deploy, run `npm run seed` against the production
+database (or recreate content manually in `/admin`) and create an admin
+user via `/admin`.
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+## Scope notes
 
-## How it works
-
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+This is a small brochure-style site with a booking form — there is
+intentionally no blog, no payment processing, no appointment calendar,
+and no staff/specialist collection.
