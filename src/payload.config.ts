@@ -10,6 +10,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { PricingItems } from './collections/PricingItems'
+import { Bookings } from './collections/Bookings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,7 +37,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Services, PricingItems],
+  collections: [Users, Media, Services, PricingItems, Bookings],
   localization: {
     locales: ['lv', 'en'],
     defaultLocale: 'lv',
