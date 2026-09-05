@@ -25,7 +25,6 @@ export function Nav({ locale, navLabels, messages }: Props) {
   const [isOpen, setIsOpen] = useState(false)
 
   const links = [
-    { href: `/${locale}`, label: navLabels.home },
     { href: `/${locale}/specialisti`, label: navLabels.services },
     { href: `/${locale}/psihologi`, label: navLabels.psychologists },
     { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
