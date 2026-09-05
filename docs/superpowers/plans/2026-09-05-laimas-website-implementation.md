@@ -987,7 +987,15 @@ async function seed() {
   })
 
   // --- Home page ---
-  await payload.updateGlobal({
+  // NOTE: `stats` is an array field with localized subfields. Payload/Postgres
+  // treats each locale-scoped `updateGlobal` on an array field as
+  // authoritative for that locale's rows — writing a second locale without
+  // reusing the first write's row `id`s wipes the first locale's array data
+  // (verified directly; this is how the admin UI itself avoids the problem,
+  // by editing the same rows across a locale switch rather than recreating
+  // them). Capture the LV write's returned row ids and reuse them in the EN
+  // write below.
+  const homePageLv = await payload.updateGlobal({
     slug: 'home-page',
     locale: 'lv',
     data: {
@@ -1005,6 +1013,10 @@ async function seed() {
       ],
     },
   })
+  const homeStatsEn = [
+    { label: 'Years of experience and support' },
+    { label: 'Certified specialists' },
+  ]
   await payload.updateGlobal({
     slug: 'home-page',
     locale: 'en',
@@ -1017,15 +1029,20 @@ async function seed() {
         'We are a small center for families, big and small alike. For the little ones, to grow joyful in mind and body; for the grown-ups, so that life\'s joy and wisdom is enough both for themselves and those they are responsible for.',
       primaryCtaLabel: 'Our services',
       secondaryCtaLabel: 'The meaning of the Laima symbols',
-      stats: [
-        { value: '8+', label: 'Years of experience and support' },
-        { value: '100%', label: 'Certified specialists' },
-      ],
+      // Reuse the LV write's row ids so this update edits the same rows
+      // instead of replacing them (see NOTE above).
+      stats: (homePageLv.stats ?? []).map((row, i) => ({
+        id: row.id,
+        value: row.value,
+        label: homeStatsEn[i].label,
+      })),
     },
   })
 
   // --- About page ---
-  await payload.updateGlobal({
+  // Same locale-array-id caveat as home-page.stats above applies to
+  // philosophySymbols — capture LV's row ids and reuse them in the EN write.
+  const aboutPageLv = await payload.updateGlobal({
     slug: 'about-page',
     locale: 'lv',
     data: {
@@ -1052,6 +1069,19 @@ async function seed() {
       ],
     },
   })
+  const philosophySymbolsEn = [
+    {
+      name: 'Laimas zīme (The Sign of Laima)',
+      subtitle: 'Eternity and rhythm',
+      description: 'Symbolizes eternity and rhythm — the presence of fate and a blessing for every stage of life.',
+    },
+    {
+      name: 'Laimas slotiņa (The Broom of Laima)',
+      subtitle: 'Protection and new beginnings',
+      description:
+        'As if sweeping away the unwanted and guarding against harm. The vertical strokes in the pattern symbolize an ending and a beginning — one stage has closed and the next has begun.',
+    },
+  ]
   await payload.updateGlobal({
     slug: 'about-page',
     locale: 'en',
@@ -1063,19 +1093,14 @@ async function seed() {
       philosophyQuote: '"Laima - Fate. Life. Ordered, rhythmic time. Happiness, blessing, fortune."',
       philosophyIntro:
         'Laima\'s main role, in partnership with God, is the shaping and deciding of human life. Everything connected to life and fate falls under Laima\'s care; she is also the guardian of orphans, giving people guidance toward the right path to fortune and wellbeing.',
-      philosophySymbols: [
-        {
-          name: 'Laimas zīme (The Sign of Laima)',
-          subtitle: 'Eternity and rhythm',
-          description: 'Symbolizes eternity and rhythm — the presence of fate and a blessing for every stage of life.',
-        },
-        {
-          name: 'Laimas slotiņa (The Broom of Laima)',
-          subtitle: 'Protection and new beginnings',
-          description:
-            'As if sweeping away the unwanted and guarding against harm. The vertical strokes in the pattern symbolize an ending and a beginning — one stage has closed and the next has begun.',
-        },
-      ],
+      // Reuse the LV write's row ids so this update edits the same rows
+      // instead of replacing them (see NOTE above).
+      philosophySymbols: (aboutPageLv.philosophySymbols ?? []).map((row, i) => ({
+        id: row.id,
+        name: philosophySymbolsEn[i].name,
+        subtitle: philosophySymbolsEn[i].subtitle,
+        description: philosophySymbolsEn[i].description,
+      })),
     },
   })
 
