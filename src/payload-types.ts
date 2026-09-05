@@ -99,6 +99,7 @@ export interface Config {
     'about-page': AboutPage;
     'services-page': ServicesPage;
     'contact-page': ContactPage;
+    'pricing-page': PricingPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -106,6 +107,7 @@ export interface Config {
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
+    'pricing-page': PricingPageSelect<false> | PricingPageSelect<true>;
   };
   locale: 'lv' | 'en';
   widgets: {
@@ -473,6 +475,7 @@ export interface SiteSetting {
     sandTherapy?: string | null;
     montessori?: string | null;
     specialEducation?: string | null;
+    pricing?: string | null;
     contact: string;
   };
   updatedAt?: string | null;
@@ -544,6 +547,22 @@ export interface ContactPage {
   heading: string;
   introText: string;
   pricingPolicyText: string;
+  /**
+   * "Pie mums var nokļūt" — public transport lines, parking, etc.
+   */
+  directionsText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page".
+ */
+export interface PricingPage {
+  id: number;
+  eyebrow: string;
+  heading: string;
+  introText: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -574,6 +593,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         sandTherapy?: T;
         montessori?: T;
         specialEducation?: T;
+        pricing?: T;
         contact?: T;
       };
   updatedAt?: T;
@@ -645,6 +665,19 @@ export interface ContactPageSelect<T extends boolean = true> {
   heading?: T;
   introText?: T;
   pricingPolicyText?: T;
+  directionsText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page_select".
+ */
+export interface PricingPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  introText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

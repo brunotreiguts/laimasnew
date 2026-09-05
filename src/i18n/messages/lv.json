@@ -17,6 +17,13 @@
     "success": "Paldies! Mēs ar jums sazināsimies tuvākajā laikā.",
     "error": "Neizdevās nosūtīt pieteikumu. Lūdzu, mēģiniet vēlreiz vai zvaniet mums."
   },
+  "contactSection": {
+    "addressLabel": "Adrese",
+    "phoneLabel": "Tālrunis",
+    "emailLabel": "E-pasts",
+    "directionsLabel": "Pie mums var nokļūt",
+    "mapTitle": "Mūsu atrašanās vieta kartē"
+  },
   "footer": {
     "sections": "Sadaļas",
     "contacts": "Kontakti",

@@ -12,6 +12,7 @@ type Props = {
     sandTherapy: string
     montessori: string
     specialEducation: string
+    pricing: string
     contact: string
   }
   messages: Messages
@@ -25,7 +26,8 @@ export function Nav({ locale, logoLabel, navLabels, messages }: Props) {
     { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
     { href: `/${locale}/montesori-skolina`, label: navLabels.montessori },
     { href: `/${locale}/specialais-pedagogs`, label: navLabels.specialEducation },
-    { href: `/${locale}#cenas-kontakti`, label: navLabels.contact },
+    { href: `/${locale}/cenas`, label: navLabels.pricing },
+    { href: `/${locale}#kontakti`, label: navLabels.contact },
   ]
 
   return (
@@ -44,7 +46,7 @@ export function Nav({ locale, logoLabel, navLabels, messages }: Props) {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href={`/${locale}#cenas-kontakti`}
+              href={`/${locale}#kontakti`}
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all"
             >
               {messages.nav.cta}

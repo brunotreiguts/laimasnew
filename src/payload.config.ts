@@ -16,6 +16,7 @@ import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
 import { ServicesPage } from './globals/ServicesPage'
 import { ContactPage } from './globals/ContactPage'
+import { PricingPage } from './globals/PricingPage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,7 +44,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Services, PricingItems, Bookings],
-  globals: [SiteSettings, HomePage, AboutPage, ServicesPage, ContactPage],
+  globals: [SiteSettings, HomePage, AboutPage, ServicesPage, ContactPage, PricingPage],
   localization: {
     locales: ['lv', 'en'],
     defaultLocale: 'lv',

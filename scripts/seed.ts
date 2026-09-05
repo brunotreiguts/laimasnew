@@ -204,9 +204,9 @@ async function seed() {
     slug: 'site-settings',
     locale: 'lv',
     data: {
-      phone: '+371 29 123 456',
+      phone: '+371 28356402',
       email: 'info@laimas.lv',
-      address: 'Rīga, Klusais centrs / ērta sabiedriskā transporta satiksme',
+      address: 'Rīga, Meža iela 4, 5. stāvs, LV-1046',
       hoursLabel: 'P.-Pk. 09:00 - 19:00',
       navLabels: {
         home: 'Sākums',
@@ -215,7 +215,8 @@ async function seed() {
         sandTherapy: 'Smilšu terapija',
         montessori: 'Montesori skoliņa',
         specialEducation: 'Speciālais pedagogs',
-        contact: 'Cenas & Kontakti',
+        pricing: 'Cenas',
+        contact: 'Kontakti',
       },
     },
   })
@@ -223,7 +224,7 @@ async function seed() {
     slug: 'site-settings',
     locale: 'en',
     data: {
-      address: 'Riga, Quiet Center / convenient public transport access',
+      address: 'Riga, Meža iela 4, 5th floor, LV-1046',
       hoursLabel: 'Mon-Fri 09:00 - 19:00',
       navLabels: {
         home: 'Home',
@@ -232,7 +233,8 @@ async function seed() {
         sandTherapy: 'Sand Therapy',
         montessori: 'Montessori Nursery',
         specialEducation: 'Special Educator',
-        contact: 'Pricing & Contact',
+        pricing: 'Pricing',
+        contact: 'Contact',
       },
     },
   })
@@ -384,6 +386,8 @@ async function seed() {
       heading: 'Sazinieties ar mums vai piesakiet konsultāciju',
       introText: 'Mūsu mājīgās telpas ir pielāgotas tam, lai gan bērns, gan pieaugušais justos brīvi, mierīgi un pieņemti.',
       pricingPolicyText: 'Konsultācijas un nodarbības no 35 € / sesija',
+      directionsText:
+        'Tramvaji – 1, 2, 5\nAutobusi – 22, 32, 43, 3\nTrolejbuss – 9\nIr pieejama arī autostāvieta pie ieejas uz vienu stundu (Draudzīgs atgādinājums - noteikti norādiet laiku, kurā novietojāt auto!)',
     },
   })
   await payload.updateGlobal({
@@ -394,6 +398,28 @@ async function seed() {
       heading: 'Get in touch or book a consultation',
       introText: 'Our cozy space is designed so that both children and adults feel free, calm, and welcome.',
       pricingPolicyText: 'Consultations and sessions from €35 / session',
+      directionsText:
+        'Trams – 1, 2, 5\nBuses – 22, 32, 43, 3\nTrolleybus – 9\nParking is also available by the entrance for up to one hour (Friendly reminder — please note the time you parked!)',
+    },
+  })
+
+  // --- Pricing page ---
+  await payload.updateGlobal({
+    slug: 'pricing-page',
+    locale: 'lv',
+    data: {
+      eyebrow: 'Skaidra un godīga cenu politika',
+      heading: 'Pakalpojumu cenas',
+      introText: 'Konsultācijas un nodarbības no 35 € / sesija. Precīzu cenu par konkrētu pakalpojumu variet redzēt zemāk.',
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'pricing-page',
+    locale: 'en',
+    data: {
+      eyebrow: 'Clear, fair pricing',
+      heading: 'Service Pricing',
+      introText: 'Consultations and sessions from €35 / session. See the exact price for each service below.',
     },
   })
 
