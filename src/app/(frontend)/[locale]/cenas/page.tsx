@@ -24,7 +24,7 @@ export default async function PricingPage({ params }: Props) {
     <section className="py-20 bg-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{pricingPage.eyebrow}</span>
+          <span className="text-xs uppercase tracking-widest text-terracotta-700 font-bold">{pricingPage.eyebrow}</span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900 mt-2">{pricingPage.heading}</h1>
           <p className="mt-4 text-charcoal/70 text-sm sm:text-base">{pricingPage.introText}</p>
         </div>

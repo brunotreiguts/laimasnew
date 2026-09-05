@@ -25,23 +25,23 @@ export function SpecialistCard({ imageUrl, imageAlt, firstName, lastName, phone,
             </div>
           )}
         </div>
-        <h3 className="sm:hidden text-lg font-serif font-bold text-pine-900">
+        <h2 className="sm:hidden text-lg font-serif font-bold text-pine-900">
           {firstName} {lastName}
-        </h3>
+        </h2>
       </div>
       <div>
-        <h3 className="hidden sm:block text-lg font-serif font-bold text-pine-900">
+        <h2 className="hidden sm:block text-lg font-serif font-bold text-pine-900">
           {firstName} {lastName}
-        </h3>
+        </h2>
         {(phone || email) && (
-          <div className="mt-1 space-y-0.5 text-sm">
+          <div className="mt-1 space-y-1 text-sm">
             {phone && (
-              <a href={`tel:${phone.replace(/\s+/g, '')}`} className="block text-charcoal/70 hover:text-pine-800">
+              <a href={`tel:${phone.replace(/\s+/g, '')}`} className="block py-0.5 text-charcoal/70 hover:text-pine-800">
                 {phone}
               </a>
             )}
             {email && (
-              <a href={`mailto:${email}`} className="block text-charcoal/70 hover:text-pine-800">
+              <a href={`mailto:${email}`} className="block py-0.5 text-charcoal/70 hover:text-pine-800">
                 {email}
               </a>
             )}

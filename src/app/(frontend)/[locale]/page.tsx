@@ -83,7 +83,7 @@ export default async function HomePage({ params }: Props) {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{servicesPage.eyebrow}</span>
+            <span className="text-xs uppercase tracking-widest text-terracotta-700 font-bold">{servicesPage.eyebrow}</span>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900 mt-2">{servicesPage.heading}</h2>
             <p className="mt-4 text-charcoal/70 text-sm sm:text-base">{servicesPage.introText}</p>
           </div>
@@ -142,7 +142,7 @@ export default async function HomePage({ params }: Props) {
           <div className="bg-linen-100 rounded-3xl p-8 sm:p-12 border border-linen-200 shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
               <div className="lg:col-span-6 space-y-6">
-                <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{contactPage.eyebrow}</span>
+                <span className="text-xs uppercase tracking-widest text-terracotta-700 font-bold">{contactPage.eyebrow}</span>
                 <h2 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900">{contactPage.heading}</h2>
                 <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">{contactPage.introText}</p>
 

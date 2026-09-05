@@ -22,7 +22,7 @@ export default async function SpecialistsPage({ params }: Props) {
     <section className="py-20 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{specialistsPage.eyebrow}</span>
+          <span className="text-xs uppercase tracking-widest text-terracotta-700 font-bold">{specialistsPage.eyebrow}</span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900 mt-2">{specialistsPage.heading}</h1>
           <p className="mt-4 text-charcoal/70 text-sm sm:text-base">{specialistsPage.introText}</p>
         </div>
