@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import type { Messages } from '../i18n/getMessages'
 
-type Service = { id: string; title: string }
+type Service = { id: number; title: string }
 
 type Props = {
   services: Service[]
@@ -19,6 +19,7 @@ export function BookingForm({ services, messages }: Props) {
 
     const form = event.currentTarget
     const data = new FormData(form)
+    const serviceValue = data.get('service')
 
     try {
       const response = await fetch('/api/bookings', {
@@ -28,7 +29,7 @@ export function BookingForm({ services, messages }: Props) {
           name: data.get('name'),
           phone: data.get('phone'),
           email: data.get('email'),
-          service: data.get('service') || undefined,
+          service: serviceValue ? Number(serviceValue) : undefined,
           message: data.get('message') || undefined,
         }),
       })

@@ -5,19 +5,17 @@ import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/re
 import { BookingForm } from '../../src/components/BookingForm'
 import { getMessages } from '../../src/i18n/getMessages'
 
-// Throwaway runtime test for Task 19. BookingForm is not wired into any
-// route until Task 20, so this exercises the component in isolation:
-// renders the real form fields, drives a real submit through
-// react-dom/testing-library (not just a static render), mocks global
-// fetch, and asserts the exact request Task 20's live page (and Payload's
-// POST /api/bookings endpoint from Task 7) will receive, plus the
-// status-state transitions (idle -> submitting -> success/error) that
-// drive the role="status" / role="alert" elements Task 20's Playwright
-// test targets.
+// Runtime test for BookingForm: renders the real form fields, drives a
+// real submit through react-dom/testing-library (not just a static
+// render), mocks global fetch, and asserts the exact request the live
+// contact page (and Payload's POST /api/bookings endpoint) will receive,
+// plus the status-state transitions (idle -> submitting -> success/error)
+// that drive the role="status" / role="alert" elements the Playwright
+// e2e test targets.
 
 const services = [
-  { id: 'svc-1', title: 'Individual consultation' },
-  { id: 'svc-2', title: 'Group session' },
+  { id: 1, title: 'Individual consultation' },
+  { id: 2, title: 'Group session' },
 ]
 
 const messages = getMessages('en').bookingForm
@@ -26,11 +24,11 @@ function fillForm() {
   fireEvent.change(screen.getByLabelText(messages.name), { target: { value: 'Jane Doe' } })
   fireEvent.change(screen.getByLabelText(messages.phone), { target: { value: '+371 20000000' } })
   fireEvent.change(screen.getByLabelText(messages.email), { target: { value: 'jane@example.com' } })
-  fireEvent.change(screen.getByLabelText(messages.service), { target: { value: 'svc-2' } })
+  fireEvent.change(screen.getByLabelText(messages.service), { target: { value: '2' } })
   fireEvent.change(screen.getByLabelText(messages.message), { target: { value: 'Looking forward to it' } })
 }
 
-describe('Task 19 BookingForm', () => {
+describe('BookingForm', () => {
   const originalFetch = global.fetch
 
   beforeEach(() => {
@@ -57,7 +55,7 @@ describe('Task 19 BookingForm', () => {
     expect(screen.getByText('Group session')).toBeTruthy()
     expect(screen.getByText(messages.submit)).toBeTruthy()
 
-    // Field types/required-ness a real user (and Task 20's Playwright test) depends on.
+    // Field types/required-ness a real user (and the Playwright e2e test) depends on.
     const phoneInput = screen.getByLabelText(messages.phone) as HTMLInputElement
     const emailInput = screen.getByLabelText(messages.email) as HTMLInputElement
     const nameInput = screen.getByLabelText(messages.name) as HTMLInputElement
@@ -89,7 +87,7 @@ describe('Task 19 BookingForm', () => {
       name: 'Jane Doe',
       phone: '+371 20000000',
       email: 'jane@example.com',
-      service: 'svc-2',
+      service: 2,
       message: 'Looking forward to it',
     })
 
