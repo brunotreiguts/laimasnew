@@ -26,6 +26,9 @@
     "directionsLabel": "How to reach us",
     "mapTitle": "Our location on the map"
   },
+  "pricing": {
+    "startingAt": "Starting at"
+  },
   "footer": {
     "tagline": "Our goal is to provide safe, professional and caring support so that children and parents have enough wisdom and joy of life at every stage of life.",
     "sections": "Sections",
