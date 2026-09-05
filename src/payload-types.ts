@@ -258,6 +258,10 @@ export interface Specialist {
    */
   description: string;
   order: number;
+  /**
+   * Show this specialist at the bottom of the checked service pages.
+   */
+  sections?: ('psychology' | 'sand' | 'montessori' | 'special-ed')[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -445,6 +449,7 @@ export interface SpecialistsSelect<T extends boolean = true> {
   email?: T;
   description?: T;
   order?: T;
+  sections?: T;
   updatedAt?: T;
   createdAt?: T;
 }

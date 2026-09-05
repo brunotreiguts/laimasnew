@@ -49,6 +49,20 @@ export const Specialists: CollectionConfig = {
       required: true,
       defaultValue: 0,
     },
+    {
+      name: 'sections',
+      type: 'select',
+      hasMany: true,
+      options: [
+        { label: 'Psihologi', value: 'psychology' },
+        { label: 'Smilšu terapija', value: 'sand' },
+        { label: 'Montesori skoliņa', value: 'montessori' },
+        { label: 'Speciālais pedagogs', value: 'special-ed' },
+      ],
+      admin: {
+        description: 'Show this specialist at the bottom of the checked service pages.',
+      },
+    },
   ],
   defaultSort: 'order',
 }

@@ -39,6 +39,7 @@ export function Footer({ locale, navLabels, phone, email, address, messages }: P
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-pine-800/80">
           <div className="md:col-span-5 space-y-4">
             <Logo variant="dark" tagline={messages.nav.tagline} />
+            <p className="text-xs text-linen-200/80 leading-relaxed max-w-sm">{messages.footer.tagline}</p>
           </div>
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.sections}</h4>
