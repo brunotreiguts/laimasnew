@@ -7,12 +7,12 @@ import { Nav } from '../../src/components/Nav'
 import { Footer } from '../../src/components/Footer'
 import { getMessages } from '../../src/i18n/getMessages'
 
-// Throwaway runtime smoke test for Task 15 shared layout components.
-// These components are not wired into any route until Task 16, so this
-// confirms they render without runtime errors (undefined prop access,
-// bad JSX, mismatched message keys) that typecheck alone cannot catch.
+// Runtime smoke test for the shared layout components (TopUtilityBar, Nav,
+// Footer). Confirms they render without runtime errors (undefined prop
+// access, bad JSX, mismatched message keys) that typecheck alone cannot
+// catch.
 
-describe('Task 15 layout components render without runtime errors', () => {
+describe('layout components render without runtime errors', () => {
   const navLabels = { home: 'Sākums', about: 'Par centru', services: 'Pakalpojumi', contact: 'Kontakti' }
 
   it('renders TopUtilityBar', () => {
