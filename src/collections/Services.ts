@@ -35,6 +35,13 @@ export const Services: CollectionConfig = {
       admin: { description: 'e.g. "45-60 min"' },
     },
     {
+      name: 'pageContent',
+      type: 'textarea',
+      localized: true,
+      required: false,
+      admin: { description: 'Longer body text for this service\'s own detail page, if it has one.' },
+    },
+    {
       name: 'icon',
       type: 'select',
       required: true,

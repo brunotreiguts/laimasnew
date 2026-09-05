@@ -21,6 +21,15 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = getMessages(locale)
   const payload = await getPayloadClient()
   const siteSettings = await payload.findGlobal({ slug: 'site-settings', locale })
+  const navLabels = {
+    home: siteSettings.navLabels.home,
+    services: siteSettings.navLabels.services,
+    psychologists: siteSettings.navLabels.psychologists ?? '',
+    sandTherapy: siteSettings.navLabels.sandTherapy ?? '',
+    montessori: siteSettings.navLabels.montessori ?? '',
+    specialEducation: siteSettings.navLabels.specialEducation ?? '',
+    contact: siteSettings.navLabels.contact,
+  }
 
   return (
     <html lang={locale}>
@@ -34,14 +43,14 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Nav
           locale={locale}
           logoLabel="LAIMAS"
-          navLabels={siteSettings.navLabels}
+          navLabels={navLabels}
           messages={messages}
         />
         {children}
         <Footer
           locale={locale}
           logoLabel="LAIMAS"
-          navLabels={siteSettings.navLabels}
+          navLabels={navLabels}
           phone={siteSettings.phone}
           email={siteSettings.email}
           address={siteSettings.address}
