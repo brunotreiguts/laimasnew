@@ -1,7 +1,8 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type Plugin } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
@@ -10,6 +11,21 @@ import { Media } from './collections/Media'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// Only register Vercel Blob storage when a real token is configured (e.g. in
+// production/deployment). Locally, without BLOB_READ_WRITE_TOKEN, Payload
+// falls back to its default local-disk upload storage for the Media collection.
+const plugins: Plugin[] = []
+if (process.env.BLOB_READ_WRITE_TOKEN) {
+  plugins.push(
+    vercelBlobStorage({
+      collections: {
+        media: true,
+      },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  )
+}
 
 export default buildConfig({
   admin: {
@@ -35,5 +51,5 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  plugins,
 })
