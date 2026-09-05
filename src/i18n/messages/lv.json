@@ -26,6 +26,9 @@
     "directionsLabel": "Pie mums var nokļūt",
     "mapTitle": "Mūsu atrašanās vieta kartē"
   },
+  "pricing": {
+    "startingAt": "Sākot no"
+  },
   "footer": {
     "tagline": "Mūsu mērķis ir sniegt drošu, profesionālu un iejūtīgu atbalstu, lai bērniem un vecākiem pietiktu gudrības un dzīvesprieka katrā dzīves posmā.",
     "sections": "Sadaļas",

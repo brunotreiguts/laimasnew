@@ -1,7 +1,12 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import type { Locale } from '../i18n/locales'
 import type { Messages } from '../i18n/getMessages'
 import { Logo } from './Logo'
+import { WhatsAppIcon } from './WhatsAppIcon'
+import { whatsappLink, mapsLink } from '../lib/links'
 
 type Props = {
   locale: Locale
@@ -22,8 +27,12 @@ type Props = {
 }
 
 export function Footer({ locale, navLabels, phone, email, address, messages }: Props) {
+  const pathname = usePathname()
+  const homeHref = `/${locale}`
+  const isHome = pathname === homeHref
+
   const links = [
-    { href: `/${locale}`, label: navLabels.home },
+    { href: homeHref, label: navLabels.home },
     { href: `/${locale}/specialisti`, label: navLabels.services },
     { href: `/${locale}/psihologi`, label: navLabels.psychologists },
     { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
@@ -46,16 +55,49 @@ export function Footer({ locale, navLabels, phone, email, address, messages }: P
             <ul className="space-y-2 text-xs text-linen-200/80">
               {links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white transition-colors">{link.label}</Link>
+                  <Link
+                    href={link.href}
+                    onClick={(e) => {
+                      if (link.href === homeHref && isHome) {
+                        e.preventDefault()
+                        window.scrollTo({ top: 0, behavior: 'smooth' })
+                      }
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.contacts}</h4>
-            <p className="text-xs text-linen-200/80">{phone}</p>
-            <p className="text-xs text-linen-200/80">{email}</p>
-            <p className="text-xs text-linen-200/80">{address}</p>
+            <div className="flex items-center gap-2">
+              <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-xs text-linen-200/80 hover:text-white transition-colors">
+                {phone}
+              </a>
+              <a
+                href={whatsappLink(phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="text-[#25D366] hover:opacity-80 transition-opacity shrink-0"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <a href={`mailto:${email}`} className="block text-xs text-linen-200/80 hover:text-white transition-colors">
+              {email}
+            </a>
+            <a
+              href={mapsLink(address)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-xs text-linen-200/80 hover:text-white transition-colors"
+            >
+              {address}
+            </a>
           </div>
         </div>
         <div className="pt-8 text-xs text-linen-300/70">

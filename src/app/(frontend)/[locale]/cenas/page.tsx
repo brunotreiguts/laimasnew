@@ -1,6 +1,7 @@
 import { isLocale, type Locale } from '../../../../i18n/locales'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../../lib/payload'
+import { getMessages } from '../../../../i18n/getMessages'
 import { PricingTable } from '../../../../components/PricingTable'
 
 type Props = {
@@ -11,6 +12,7 @@ export default async function PricingPage({ params }: Props) {
   const { locale: rawLocale } = await params
   if (!isLocale(rawLocale)) notFound()
   const locale: Locale = rawLocale
+  const messages = getMessages(locale)
 
   const payload = await getPayloadClient()
   const [pricingPage, { docs: pricingItems }] = await Promise.all([
@@ -28,6 +30,7 @@ export default async function PricingPage({ params }: Props) {
         </div>
         <div className="p-6 sm:p-8 rounded-2xl bg-linen-50 border border-linen-200">
           <PricingTable
+            startingAtLabel={messages.pricing.startingAt}
             items={pricingItems.map((item) => ({
               id: String(item.id),
               label: item.label,
