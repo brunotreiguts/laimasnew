@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { sendBookingNotificationEmail } from '../lib/resend'
 
 export const Bookings: CollectionConfig = {
   slug: 'bookings',
@@ -40,4 +41,36 @@ export const Bookings: CollectionConfig = {
       required: false,
     },
   ],
+  hooks: {
+    afterChange: [
+      async ({ doc, operation, req }) => {
+        if (operation !== 'create') return
+
+        try {
+          let serviceName: string | undefined
+          if (doc.service) {
+            const serviceId = typeof doc.service === 'object' ? doc.service.id : doc.service
+            const service = await req.payload.findByID({
+              collection: 'services',
+              id: serviceId,
+            })
+            serviceName = service?.title
+          }
+
+          await sendBookingNotificationEmail({
+            name: doc.name,
+            phone: doc.phone,
+            email: doc.email,
+            message: doc.message,
+            serviceName,
+          })
+        } catch (err) {
+          req.payload.logger.error(
+            { err },
+            'Failed to send booking notification email; booking was still created successfully',
+          )
+        }
+      },
+    ],
+  },
 }
