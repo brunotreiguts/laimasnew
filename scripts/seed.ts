@@ -1,0 +1,383 @@
+// Load .env files. Unlike `next dev`, a standalone tsx script does not load
+// .env automatically, so PAYLOAD_SECRET/DATABASE_URL would otherwise be
+// undefined here (same pattern used in vitest.setup.ts).
+import 'dotenv/config'
+
+import { getPayload } from 'payload'
+import config from '../src/payload.config'
+
+async function seed() {
+  const payload = await getPayload({ config })
+
+  // --- Services ---
+  const servicesData = [
+    {
+      icon: 'sand',
+      order: 1,
+      lv: {
+        title: 'Smilšu spēles terapija',
+        description:
+          'Dziļa neverbāla metode bērniem un pieaugušajiem, kas palīdz izteikt emocijas, pārvarēt trauksmi un atrast iekšējo līdzsvaru caur simbolisku smilšu pasaules veidošanu.',
+        formatLabel: 'Individuālas sesijas',
+        durationLabel: '45-60 min',
+      },
+      en: {
+        title: 'Sand Play Therapy',
+        description:
+          'A deep non-verbal method for children and adults that helps express emotions, overcome anxiety, and find inner balance through symbolic sand-world building.',
+        formatLabel: 'Individual sessions',
+        durationLabel: '45-60 min',
+      },
+    },
+    {
+      icon: 'montessori',
+      order: 2,
+      lv: {
+        title: 'Montesorī skoliņa',
+        description:
+          'Attīstošas nodarbības bērniem, balstītas uz Marijas Montesorī pedagoģiskajiem principiem. Veicina patstāvību, loģisko domāšanu, radošumu un koncentrēšanos.',
+        formatLabel: 'Grupās un individuāli',
+        durationLabel: 'Vecums: 1.5 - 7 gadi',
+      },
+      en: {
+        title: 'Montessori Nursery',
+        description:
+          'Developmental classes for children based on Maria Montessori\'s educational principles. Builds independence, logical thinking, creativity, and focus.',
+        formatLabel: 'Group and individual',
+        durationLabel: 'Ages: 1.5 - 7',
+      },
+    },
+    {
+      icon: 'psychology',
+      order: 3,
+      lv: {
+        title: 'Bērnu un ģimenes psihologi',
+        description:
+          'Profesionāls atbalsts krīzes situācijās, uzvedības un saskarsmes grūtību risināšanā, attiecību veidošanā starp vecākiem un bērniem, kā arī pusaudžu vecumposma izaicinājumos.',
+        formatLabel: 'Konsultācijas',
+        durationLabel: 'Bērniem & Vecākiem',
+      },
+      en: {
+        title: 'Child & Family Psychologists',
+        description:
+          'Professional support in crisis situations, resolving behavioral and communication difficulties, building relationships between parents and children, and navigating teenage challenges.',
+        formatLabel: 'Consultations',
+        durationLabel: 'For children & parents',
+      },
+    },
+    {
+      icon: 'special-ed',
+      order: 4,
+      lv: {
+        title: 'Speciālais pedagogs',
+        description:
+          'Palīdzība mācīšanās grūtību novēršanā, uzmanības un uztveres trenēšanā, kā arī atbalsts bērniem ar īpašām mācību vajadzībām un sagatavošanās skolai.',
+        formatLabel: 'Individuāls plāns',
+        durationLabel: 'Regulāras nodarbības',
+      },
+      en: {
+        title: 'Special Education Teacher',
+        description:
+          'Help overcoming learning difficulties, training attention and perception, and support for children with special learning needs and school preparation.',
+        formatLabel: 'Individual plan',
+        durationLabel: 'Regular sessions',
+      },
+    },
+    {
+      icon: 'parent-groups',
+      order: 5,
+      lv: {
+        title: 'Vecāku sarunu grupas & kursi',
+        description:
+          'Pieredzes apmaiņa un praktiski padomi par bērnu audzināšanu, robežu noteikšanu, emociju vadīšanu un mierīgas, atbalstošas mājas vides radīšanu.',
+        formatLabel: 'Mazās grupas',
+        durationLabel: 'Vakaros & Brīvdienās',
+      },
+      en: {
+        title: 'Parent Discussion Groups & Courses',
+        description:
+          'Shared experience and practical advice on raising children, setting boundaries, managing emotions, and creating a calm, supportive home environment.',
+        formatLabel: 'Small groups',
+        durationLabel: 'Evenings & weekends',
+      },
+    },
+    {
+      icon: 'consultation',
+      order: 6,
+      lv: {
+        title: 'Pieteikties pirmajai sarunai',
+        description:
+          'Neesat pārliecināti, kurš virziens ir piemērotākais? Sazinieties ar mūsu koordinatoru, lai kopīgi izvērtētu situāciju un piemeklētu labāko speciālistu.',
+        formatLabel: 'Rakstīt mums',
+        durationLabel: 'Atbildam 24h laikā',
+      },
+      en: {
+        title: 'Book Your First Conversation',
+        description:
+          'Not sure which direction is right for you? Contact our coordinator so we can assess the situation together and find the best specialist for you.',
+        formatLabel: 'Write to us',
+        durationLabel: 'We reply within 24h',
+      },
+    },
+  ] as const
+
+  const createdServices: Record<string, number> = {}
+
+  for (const service of servicesData) {
+    const doc = await payload.create({
+      collection: 'services',
+      locale: 'lv',
+      data: {
+        title: service.lv.title,
+        description: service.lv.description,
+        formatLabel: service.lv.formatLabel,
+        durationLabel: service.lv.durationLabel,
+        icon: service.icon,
+        order: service.order,
+      },
+    })
+    await payload.update({
+      collection: 'services',
+      id: doc.id,
+      locale: 'en',
+      data: {
+        title: service.en.title,
+        description: service.en.description,
+        formatLabel: service.en.formatLabel,
+        durationLabel: service.en.durationLabel,
+      },
+    })
+    createdServices[service.icon] = doc.id
+  }
+
+  // --- Pricing items ---
+  const pricingData = [
+    { icon: 'sand', priceEur: 40, lv: 'Smilšu spēles terapija', en: 'Sand play therapy', order: 1 },
+    { icon: 'montessori', priceEur: 35, lv: 'Montesorī nodarbība', en: 'Montessori session', order: 2 },
+    { icon: 'psychology', priceEur: 45, lv: 'Psihologa konsultācija', en: 'Psychologist consultation', order: 3 },
+    { icon: 'special-ed', priceEur: 40, lv: 'Speciālā pedagoga nodarbība', en: 'Special education session', order: 4 },
+  ]
+
+  for (const item of pricingData) {
+    const doc = await payload.create({
+      collection: 'pricing-items',
+      locale: 'lv',
+      data: {
+        label: item.lv,
+        price: item.priceEur,
+        unitLabel: '/ sesija',
+        service: createdServices[item.icon],
+        order: item.order,
+      },
+    })
+    await payload.update({
+      collection: 'pricing-items',
+      id: doc.id,
+      locale: 'en',
+      data: {
+        label: item.en,
+        unitLabel: '/ session',
+      },
+    })
+  }
+
+  // --- Site settings ---
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    locale: 'lv',
+    data: {
+      phone: '+371 29 123 456',
+      email: 'info@laimas.lv',
+      address: 'Rīga, Klusais centrs / ērta sabiedriskā transporta satiksme',
+      hoursLabel: 'P.-Pk. 09:00 - 19:00',
+      navLabels: {
+        home: 'Sākums',
+        about: 'Par centru',
+        services: 'Pakalpojumi',
+        contact: 'Cenas & Kontakti',
+      },
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    locale: 'en',
+    data: {
+      address: 'Riga, Quiet Center / convenient public transport access',
+      hoursLabel: 'Mon-Fri 09:00 - 19:00',
+      navLabels: {
+        home: 'Home',
+        about: 'About',
+        services: 'Services',
+        contact: 'Pricing & Contact',
+      },
+    },
+  })
+
+  // --- Home page ---
+  // NOTE: `stats` is an array field with localized subfields. Payload/Postgres
+  // treats each locale-scoped `updateGlobal` on an array field as
+  // authoritative for that locale's rows — writing a second locale without
+  // reusing the first write's row `id`s wipes the first locale's array data
+  // (verified directly; this is how the admin UI itself avoids the problem,
+  // by editing the same rows across a locale switch rather than recreating
+  // them). Capture the LV write's returned row ids and reuse them in the EN
+  // write below.
+  const homePageLv = await payload.updateGlobal({
+    slug: 'home-page',
+    locale: 'lv',
+    data: {
+      eyebrow: 'Mājas lieliem un maziem',
+      heading: 'Vieta, kur bērniem un ģimenēm augt dzīvespriekā un harmonijā',
+      introText:
+        'Mūsu „LAIMAS" lai ir kā māju nosaukums. Nu jau teju astoņu gadu laikā zem viena jumta esam sapulcējušies dažādi speciālisti, kurus vieno vēlme un zināšanas palīdzēt gan bērniem, gan viņu vecākiem.',
+      secondaryText:
+        'Esam centriņš ģimenēm, tātad lielam un mazam. Mazam, lai augtu gan garīgi, gan fiziski dzīvespriecīgs, lielam, lai dzīves prieks un gudrība pietiktu gan pašam, gan tiem, par kuriem esam atbildīgi.',
+      primaryCtaLabel: 'Mūsu pakalpojumi',
+      secondaryCtaLabel: 'Laimas zīmju nozīme',
+      stats: [
+        { value: '8+', label: 'Gadu pieredze un atbalsts' },
+        { value: '100%', label: 'Sertificēti speciālisti' },
+      ],
+    },
+  })
+  const homeStatsEn = [
+    { label: 'Years of experience and support' },
+    { label: 'Certified specialists' },
+  ]
+  await payload.updateGlobal({
+    slug: 'home-page',
+    locale: 'en',
+    data: {
+      eyebrow: 'A home for the big and small',
+      heading: 'A place for children and families to grow in joy and harmony',
+      introText:
+        'Let our "LAIMAS" be like the name of a home. For nearly eight years now, various specialists united by the desire and knowledge to help both children and their parents have gathered under one roof.',
+      secondaryText:
+        'We are a small center for families, big and small alike. For the little ones, to grow joyful in mind and body; for the grown-ups, so that life\'s joy and wisdom is enough both for themselves and those they are responsible for.',
+      primaryCtaLabel: 'Our services',
+      secondaryCtaLabel: 'The meaning of the Laima symbols',
+      // Reuse the LV write's row ids so this update edits the same rows
+      // instead of replacing them (see NOTE above).
+      stats: (homePageLv.stats ?? []).map((row, i) => ({
+        id: row.id,
+        value: row.value,
+        label: homeStatsEn[i].label,
+      })),
+    },
+  })
+
+  // --- About page ---
+  // Same locale-array-id caveat as home-page.stats above applies to
+  // philosophySymbols — capture LV's row ids and reuse them in the EN write.
+  const aboutPageLv = await payload.updateGlobal({
+    slug: 'about-page',
+    locale: 'lv',
+    data: {
+      heading: 'Par centru "LAIMAS"',
+      introText:
+        'Esam atbalsta un attīstības centrs ģimenēm, kas apvieno dažādus speciālistus zem viena jumta, lai sniegtu cieņpilnu un profesionālu atbalstu katram bērnam un vecākam.',
+      philosophyEyebrow: 'Mūsu saknes un simbolika',
+      philosophyQuote: '„Laima - Liktenis. Mūžs. Sakārtots, ritmisks laiks. Laime svētība, veiksme."',
+      philosophyIntro:
+        'Laimas galvenā izpausme sadarbībā ar Dievu ir cilvēku mūža darināšana, likšana, vēlēšana, lemšana. Laimas ziņā ir viss, kas saistīts ar mūžu, likteni, viņa ir arī bāreņu aizbildne, dod ļaudīm padomu un rāda pareizo ceļu uz veiksmi un labklājību.',
+      philosophySymbols: [
+        {
+          name: 'Laimas zīme',
+          subtitle: 'Mūžība un ritms',
+          description:
+            'Simbolizē mūžību un ritmu. Likteņa klātbūtni un svētību katram dzīves posmam.',
+        },
+        {
+          name: 'Laimas slotiņa',
+          subtitle: 'Aizsardzība un jauns sākums',
+          description:
+            'It kā aizslauka nevēlamo un aizsargā no ļauna. Vertikālās svītras rakstā simbolizē sākumu un beigas - ir beidzies viens posms un sācies nākamais.',
+        },
+      ],
+    },
+  })
+  const philosophySymbolsEn = [
+    {
+      name: 'Laimas zīme (The Sign of Laima)',
+      subtitle: 'Eternity and rhythm',
+      description: 'Symbolizes eternity and rhythm — the presence of fate and a blessing for every stage of life.',
+    },
+    {
+      name: 'Laimas slotiņa (The Broom of Laima)',
+      subtitle: 'Protection and new beginnings',
+      description:
+        'As if sweeping away the unwanted and guarding against harm. The vertical strokes in the pattern symbolize an ending and a beginning — one stage has closed and the next has begun.',
+    },
+  ]
+  await payload.updateGlobal({
+    slug: 'about-page',
+    locale: 'en',
+    data: {
+      heading: 'About the "LAIMAS" Center',
+      introText:
+        'We are a support and development center for families, bringing together specialists from different fields under one roof to offer respectful, professional support to every child and parent.',
+      philosophyEyebrow: 'Our roots and symbolism',
+      philosophyQuote: '"Laima - Fate. Life. Ordered, rhythmic time. Happiness, blessing, fortune."',
+      philosophyIntro:
+        'Laima\'s main role, in partnership with God, is the shaping and deciding of human life. Everything connected to life and fate falls under Laima\'s care; she is also the guardian of orphans, giving people guidance toward the right path to fortune and wellbeing.',
+      // Reuse the LV write's row ids so this update edits the same rows
+      // instead of replacing them (see NOTE above).
+      philosophySymbols: (aboutPageLv.philosophySymbols ?? []).map((row, i) => ({
+        id: row.id,
+        name: philosophySymbolsEn[i].name,
+        subtitle: philosophySymbolsEn[i].subtitle,
+        description: philosophySymbolsEn[i].description,
+      })),
+    },
+  })
+
+  // --- Services page ---
+  await payload.updateGlobal({
+    slug: 'services-page',
+    locale: 'lv',
+    data: {
+      eyebrow: 'Zināšanas un sirsnība',
+      heading: 'Mūsu speciālistu pakalpojumi un nodarbības',
+      introText: 'Katram bērnam un vecākam nodrošinām individuāli pielāgotu, cieņpilnu un profesionālu pieeju.',
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'services-page',
+    locale: 'en',
+    data: {
+      eyebrow: 'Knowledge and warmth',
+      heading: 'Our specialists\' services and classes',
+      introText: 'We provide every child and parent with an individually tailored, respectful, and professional approach.',
+    },
+  })
+
+  // --- Contact page ---
+  await payload.updateGlobal({
+    slug: 'contact-page',
+    locale: 'lv',
+    data: {
+      eyebrow: 'Mēs jūs gaidām',
+      heading: 'Sazinieties ar mums vai piesakiet konsultāciju',
+      introText: 'Mūsu mājīgās telpas ir pielāgotas tam, lai gan bērns, gan pieaugušais justos brīvi, mierīgi un pieņemti.',
+      pricingPolicyText: 'Konsultācijas un nodarbības no 35 € / sesija',
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'contact-page',
+    locale: 'en',
+    data: {
+      eyebrow: 'We look forward to meeting you',
+      heading: 'Get in touch or book a consultation',
+      introText: 'Our cozy space is designed so that both children and adults feel free, calm, and welcome.',
+      pricingPolicyText: 'Consultations and sessions from €35 / session',
+    },
+  })
+
+  console.log('Seed complete.')
+  process.exit(0)
+}
+
+seed().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})
