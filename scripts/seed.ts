@@ -20,6 +20,8 @@ async function seed() {
           'Dziļa neverbāla metode bērniem un pieaugušajiem, kas palīdz izteikt emocijas, pārvarēt trauksmi un atrast iekšējo līdzsvaru caur simbolisku smilšu pasaules veidošanu.',
         formatLabel: 'Individuālas sesijas',
         durationLabel: '45-60 min',
+        pageContent:
+          'Smilšu spēles terapija ir maiga, neverbāla pieeja, kas ļauj bērniem un pieaugušajiem izteikt to, ko bieži ir grūti pateikt vārdos. Izmantojot smiltis un nelielas figūriņas, klients rada savu iekšējo pasauli redzamā veidā, kas palīdz terapeitam un klientam kopā izprast emocijas, bailes un konfliktus. Metode ir īpaši noderīga bērniem ar trauksmi, uzvedības grūtībām vai pārdzīvotu stresu, kā arī pieaugušajiem, kuri meklē dziļāku pašizpratni.',
       },
       en: {
         title: 'Sand Play Therapy',
@@ -27,6 +29,8 @@ async function seed() {
           'A deep non-verbal method for children and adults that helps express emotions, overcome anxiety, and find inner balance through symbolic sand-world building.',
         formatLabel: 'Individual sessions',
         durationLabel: '45-60 min',
+        pageContent:
+          'Sand play therapy is a gentle, non-verbal approach that lets children and adults express what is often hard to put into words. Using sand and small figures, the client shapes an inner world made visible, helping therapist and client together understand emotions, fears, and conflicts. The method is especially useful for children with anxiety, behavioral difficulties, or experienced stress, as well as adults seeking deeper self-understanding.',
       },
     },
     {
@@ -38,6 +42,8 @@ async function seed() {
           'Attīstošas nodarbības bērniem, balstītas uz Marijas Montesorī pedagoģiskajiem principiem. Veicina patstāvību, loģisko domāšanu, radošumu un koncentrēšanos.',
         formatLabel: 'Grupās un individuāli',
         durationLabel: 'Vecums: 1.5 - 7 gadi',
+        pageContent:
+          'Mūsu Montesorī skoliņa piedāvā rūpīgi sagatavotu vidi, kurā bērns pats izvēlas nodarbes atbilstoši savām interesēm un attīstības tempam. Pedagogi novēro katru bērnu individuāli, sniedzot atbalstu tieši tad, kad tas nepieciešams. Nodarbībās izmanto Montesorī materiālus, kas attīsta sīko motoriku, loģisko domāšanu, valodu un patstāvību, vienlaikus veidojot cieņpilnu attieksmi pret sevi, citiem un apkārtējo vidi.',
       },
       en: {
         title: 'Montessori Nursery',
@@ -45,6 +51,8 @@ async function seed() {
           'Developmental classes for children based on Maria Montessori\'s educational principles. Builds independence, logical thinking, creativity, and focus.',
         formatLabel: 'Group and individual',
         durationLabel: 'Ages: 1.5 - 7',
+        pageContent:
+          'Our Montessori nursery offers a carefully prepared environment where each child chooses activities suited to their own interests and pace of development. Teachers observe every child individually, stepping in with support exactly when it is needed. Classes use Montessori materials that build fine motor skills, logical thinking, language, and independence, while fostering a respectful attitude toward oneself, others, and the surrounding environment.',
       },
     },
     {
@@ -56,6 +64,8 @@ async function seed() {
           'Profesionāls atbalsts krīzes situācijās, uzvedības un saskarsmes grūtību risināšanā, attiecību veidošanā starp vecākiem un bērniem, kā arī pusaudžu vecumposma izaicinājumos.',
         formatLabel: 'Konsultācijas',
         durationLabel: 'Bērniem & Vecākiem',
+        pageContent:
+          'Mūsu psihologi strādā gan ar bērniem un pusaudžiem, gan ar vecākiem, palīdzot risināt uzvedības, emociju regulācijas un ģimenes attiecību jautājumus. Konsultācijās tiek izmantotas vecumam atbilstošas metodes — sarunas, spēles, zīmēšana un citi radoši paņēmieni, kas palīdz bērnam justies droši, izsakot savas domas un jūtas. Vecākiem piedāvājam praktiskus ieteikumus, kā atbalstīt bērnu ikdienā un mājās turpināt terapijā aizsākto darbu.',
       },
       en: {
         title: 'Child & Family Psychologists',
@@ -63,6 +73,8 @@ async function seed() {
           'Professional support in crisis situations, resolving behavioral and communication difficulties, building relationships between parents and children, and navigating teenage challenges.',
         formatLabel: 'Consultations',
         durationLabel: 'For children & parents',
+        pageContent:
+          'Our psychologists work with children, teenagers, and parents alike, helping resolve behavioral issues, emotional regulation, and family relationship challenges. Sessions use age-appropriate methods — conversation, play, drawing, and other creative techniques that help a child feel safe expressing their thoughts and feelings. For parents, we offer practical guidance on supporting their child day to day and continuing the work started in therapy at home.',
       },
     },
     {
@@ -74,6 +86,8 @@ async function seed() {
           'Palīdzība mācīšanās grūtību novēršanā, uzmanības un uztveres trenēšanā, kā arī atbalsts bērniem ar īpašām mācību vajadzībām un sagatavošanās skolai.',
         formatLabel: 'Individuāls plāns',
         durationLabel: 'Regulāras nodarbības',
+        pageContent:
+          'Speciālais pedagogs izstrādā katram bērnam individuālu atbalsta plānu, kas balstīts uz konkrētajām mācīšanās vajadzībām — vai tā būtu lasīšana, rakstīšana, matemātika, uzmanības noturība vai uztveres grūtības. Regulārās nodarbībās izmanto strukturētas, secīgas metodes, kas ļauj bērnam pakāpeniski apgūt jaunas prasmes un just panākumus. Cieša sadarbība ar vecākiem un, ja nepieciešams, ar skolu palīdz radīt vienotu, atbalstošu vidi bērna attīstībai.',
       },
       en: {
         title: 'Special Education Teacher',
@@ -81,6 +95,8 @@ async function seed() {
           'Help overcoming learning difficulties, training attention and perception, and support for children with special learning needs and school preparation.',
         formatLabel: 'Individual plan',
         durationLabel: 'Regular sessions',
+        pageContent:
+          'Our special education teacher builds an individual support plan for each child based on their specific learning needs — whether that\'s reading, writing, math, attention, or perception difficulties. Regular sessions use structured, sequential methods that let the child gradually master new skills and feel a sense of progress. Close cooperation with parents, and with school when needed, helps create a consistent, supportive environment for the child\'s development.',
       },
     },
     {
@@ -132,6 +148,7 @@ async function seed() {
         description: service.lv.description,
         formatLabel: service.lv.formatLabel,
         durationLabel: service.lv.durationLabel,
+        pageContent: 'pageContent' in service.lv ? service.lv.pageContent : undefined,
         icon: service.icon,
         order: service.order,
       },
@@ -145,6 +162,7 @@ async function seed() {
         description: service.en.description,
         formatLabel: service.en.formatLabel,
         durationLabel: service.en.durationLabel,
+        pageContent: 'pageContent' in service.en ? service.en.pageContent : undefined,
       },
     })
     createdServices[service.icon] = doc.id
@@ -192,8 +210,11 @@ async function seed() {
       hoursLabel: 'P.-Pk. 09:00 - 19:00',
       navLabels: {
         home: 'Sākums',
-        about: 'Par centru',
-        services: 'Pakalpojumi',
+        services: 'Speciālisti',
+        psychologists: 'Psihologi',
+        sandTherapy: 'Smilšu terapija',
+        montessori: 'Montesori skoliņa',
+        specialEducation: 'Speciālais pedagogs',
         contact: 'Cenas & Kontakti',
       },
     },
@@ -206,8 +227,11 @@ async function seed() {
       hoursLabel: 'Mon-Fri 09:00 - 19:00',
       navLabels: {
         home: 'Home',
-        about: 'About',
-        services: 'Services',
+        services: 'Specialists',
+        psychologists: 'Psychologists',
+        sandTherapy: 'Sand Therapy',
+        montessori: 'Montessori Nursery',
+        specialEducation: 'Special Educator',
         contact: 'Pricing & Contact',
       },
     },

@@ -13,7 +13,15 @@ import { getMessages } from '../../src/i18n/getMessages'
 // catch.
 
 describe('layout components render without runtime errors', () => {
-  const navLabels = { home: 'Sākums', about: 'Par centru', services: 'Pakalpojumi', contact: 'Kontakti' }
+  const navLabels = {
+    home: 'Sākums',
+    services: 'Speciālisti',
+    psychologists: 'Psihologi',
+    sandTherapy: 'Smilšu terapija',
+    montessori: 'Montesori skoliņa',
+    specialEducation: 'Speciālais pedagogs',
+    contact: 'Kontakti',
+  }
 
   it('renders TopUtilityBar', () => {
     const html = renderToStaticMarkup(

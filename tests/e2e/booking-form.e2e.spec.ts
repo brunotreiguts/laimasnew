@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('booking form happy path', async ({ page }) => {
-  await page.goto('/lv/cenas-kontakti')
+  await page.goto('/lv#cenas-kontakti')
 
   await page.getByLabel('Vārds un Uzvārds').fill('Anna Bērziņa')
   await page.getByLabel('Tālruņa numurs').fill('+371 20000000')

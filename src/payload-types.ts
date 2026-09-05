@@ -195,6 +195,10 @@ export interface Service {
    * e.g. "45-60 min"
    */
   durationLabel?: string | null;
+  /**
+   * Longer body text for this service's own detail page, if it has one.
+   */
+  pageContent?: string | null;
   icon: 'sand' | 'montessori' | 'psychology' | 'special-ed' | 'parent-groups' | 'consultation';
   image?: (number | null) | Media;
   order: number;
@@ -367,6 +371,7 @@ export interface ServicesSelect<T extends boolean = true> {
   description?: T;
   formatLabel?: T;
   durationLabel?: T;
+  pageContent?: T;
   icon?: T;
   image?: T;
   order?: T;
@@ -459,8 +464,15 @@ export interface SiteSetting {
     | null;
   navLabels: {
     home: string;
-    about: string;
+    /**
+     * Unused since About stopped being a standalone page — kept to avoid an ambiguous column rename.
+     */
+    about?: string | null;
     services: string;
+    psychologists?: string | null;
+    sandTherapy?: string | null;
+    montessori?: string | null;
+    specialEducation?: string | null;
     contact: string;
   };
   updatedAt?: string | null;
@@ -558,6 +570,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         home?: T;
         about?: T;
         services?: T;
+        psychologists?: T;
+        sandTherapy?: T;
+        montessori?: T;
+        specialEducation?: T;
         contact?: T;
       };
   updatedAt?: T;

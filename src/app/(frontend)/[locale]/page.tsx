@@ -2,9 +2,23 @@ import Link from 'next/link'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../lib/payload'
+import { getMessages } from '../../../i18n/getMessages'
+import { ServiceCard } from '../../../components/ServiceCard'
+import { PhilosophySymbol } from '../../../components/PhilosophySymbol'
+import { PricingTable } from '../../../components/PricingTable'
+import { BookingForm } from '../../../components/BookingForm'
 
 type Props = {
   params: Promise<{ locale: string }>
+}
+
+const philosophyVariants: Array<'zime' | 'slotina'> = ['zime', 'slotina']
+
+const servicePagePathByIcon: Partial<Record<string, string>> = {
+  psychology: 'psihologi',
+  sand: 'smilsu-terapija',
+  montessori: 'montesori-skolina',
+  'special-ed': 'specialais-pedagogs',
 }
 
 export default async function HomePage({ params }: Props) {
@@ -12,49 +26,148 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(rawLocale)) notFound()
   const locale: Locale = rawLocale
 
+  const messages = getMessages(locale)
   const payload = await getPayloadClient()
-  const homePage = await payload.findGlobal({ slug: 'home-page', locale })
+
+  const [homePage, servicesPage, aboutPage, contactPage, { docs: services }, { docs: pricingItems }] =
+    await Promise.all([
+      payload.findGlobal({ slug: 'home-page', locale }),
+      payload.findGlobal({ slug: 'services-page', locale }),
+      payload.findGlobal({ slug: 'about-page', locale }),
+      payload.findGlobal({ slug: 'contact-page', locale }),
+      payload.find({ collection: 'services', locale, sort: 'order', limit: 100 }),
+      payload.find({ collection: 'pricing-items', locale, sort: 'order', limit: 100 }),
+    ])
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-linen-100 to-linen-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-100/70 border border-pine-200 text-pine-800 text-xs font-semibold uppercase tracking-wider">
-              {homePage.eyebrow}
+    <>
+      <section className="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-linen-100 to-linen-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-100/70 border border-pine-200 text-pine-800 text-xs font-semibold uppercase tracking-wider">
+                {homePage.eyebrow}
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-pine-900 leading-tight text-balance">
+                {homePage.heading}
+              </h1>
+              <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-linen-200 shadow-soft">
+                <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed">{homePage.introText}</p>
+                {homePage.secondaryText && (
+                  <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">{homePage.secondaryText}</p>
+                )}
+              </div>
+              <div className="pt-2 flex flex-wrap gap-4 items-center">
+                <Link href={`/${locale}#specialisti`} className="px-7 py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition-all">
+                  {homePage.primaryCtaLabel}
+                </Link>
+                <Link href={`/${locale}#cenas-kontakti`} className="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all">
+                  {homePage.secondaryCtaLabel}
+                </Link>
+              </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-pine-900 leading-tight text-balance">
-              {homePage.heading}
-            </h1>
-            <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-linen-200 shadow-soft">
-              <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed">{homePage.introText}</p>
-              {homePage.secondaryText && (
-                <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">{homePage.secondaryText}</p>
-              )}
-            </div>
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
-              <Link href={`/${locale}/pakalpojumi`} className="px-7 py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition-all">
-                {homePage.primaryCtaLabel}
-              </Link>
-              <Link href={`/${locale}/par-mums#filozofija`} className="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all">
-                {homePage.secondaryCtaLabel}
-              </Link>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md bg-white rounded-3xl p-8 shadow-hover border border-linen-200">
-              <div className="grid grid-cols-2 gap-4">
-                {homePage.stats?.map((stat, index) => (
-                  <div key={index} className="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
-                    <span className="block font-serif text-3xl font-bold text-pine-800">{stat.value}</span>
-                    <span className="text-xs text-charcoal/70 font-medium">{stat.label}</span>
-                  </div>
-                ))}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md bg-white rounded-3xl p-8 shadow-hover border border-linen-200">
+                <div className="grid grid-cols-2 gap-4">
+                  {homePage.stats?.map((stat, index) => (
+                    <div key={index} className="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
+                      <span className="block font-serif text-3xl font-bold text-pine-800">{stat.value}</span>
+                      <span className="text-xs text-charcoal/70 font-medium">{stat.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="specialisti" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{servicesPage.eyebrow}</span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900 mt-2">{servicesPage.heading}</h2>
+            <p className="mt-4 text-charcoal/70 text-sm sm:text-base">{servicesPage.introText}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service) => {
+              const pagePath = servicePagePathByIcon[service.icon]
+              return (
+                <ServiceCard
+                  key={service.id}
+                  title={service.title}
+                  description={service.description}
+                  formatLabel={service.formatLabel ?? undefined}
+                  durationLabel={service.durationLabel ?? undefined}
+                  href={pagePath ? `/${locale}/${pagePath}` : undefined}
+                />
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-linen-100/70 border-y border-linen-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-pine-900">{aboutPage.heading}</h2>
+            <p className="mt-4 text-charcoal/80 text-sm sm:text-base leading-relaxed">{aboutPage.introText}</p>
+          </div>
+          <div className="text-center space-y-4 mb-14">
+            <span className="inline-block text-xs uppercase tracking-widest text-pine-700 font-bold bg-white px-3 py-1 rounded-full border border-linen-300/60 shadow-sm">
+              {aboutPage.philosophyEyebrow}
+            </span>
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-pine-900 leading-snug">
+              {aboutPage.philosophyQuote}
+            </h3>
+            <p className="max-w-3xl mx-auto text-charcoal/80 text-sm sm:text-base leading-relaxed text-balance pt-2">
+              {aboutPage.philosophyIntro}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {aboutPage.philosophySymbols?.map((symbol, index) => (
+              <PhilosophySymbol
+                key={index}
+                variant={philosophyVariants[index] ?? 'zime'}
+                name={symbol.name}
+                subtitle={symbol.subtitle}
+                description={symbol.description}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="cenas-kontakti" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-linen-100 rounded-3xl p-8 sm:p-12 border border-linen-200 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <div className="lg:col-span-6 space-y-6">
+                <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{contactPage.eyebrow}</span>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-pine-900">{contactPage.heading}</h2>
+                <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">{contactPage.introText}</p>
+                <div className="p-4 rounded-xl bg-white/70 border border-linen-200 mt-6">
+                  <p className="text-xs text-charcoal/70 mb-3">{contactPage.pricingPolicyText}</p>
+                  <PricingTable
+                    items={pricingItems.map((item) => ({
+                      id: String(item.id),
+                      label: item.label,
+                      price: item.price,
+                      unitLabel: item.unitLabel ?? undefined,
+                    }))}
+                  />
+                </div>
+              </div>
+              <div className="lg:col-span-6 bg-white p-7 sm:p-9 rounded-2xl border border-linen-200 shadow-soft">
+                <BookingForm
+                  services={services.map((service) => ({ id: service.id, title: service.title }))}
+                  messages={messages.bookingForm}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

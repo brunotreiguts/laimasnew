@@ -7,8 +7,11 @@ type Props = {
   logoLabel: string
   navLabels: {
     home: string
-    about: string
     services: string
+    psychologists: string
+    sandTherapy: string
+    montessori: string
+    specialEducation: string
     contact: string
   }
   phone: string
@@ -18,6 +21,16 @@ type Props = {
 }
 
 export function Footer({ locale, logoLabel, navLabels, phone, email, address, messages }: Props) {
+  const links = [
+    { href: `/${locale}`, label: navLabels.home },
+    { href: `/${locale}#specialisti`, label: navLabels.services },
+    { href: `/${locale}/psihologi`, label: navLabels.psychologists },
+    { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
+    { href: `/${locale}/montesori-skolina`, label: navLabels.montessori },
+    { href: `/${locale}/specialais-pedagogs`, label: navLabels.specialEducation },
+    { href: `/${locale}#cenas-kontakti`, label: navLabels.contact },
+  ]
+
   return (
     <footer className="bg-pine-900 text-linen-100 pt-16 pb-12 border-t border-pine-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,10 +41,11 @@ export function Footer({ locale, logoLabel, navLabels, phone, email, address, me
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.sections}</h4>
             <ul className="space-y-2 text-xs text-linen-200/80">
-              <li><Link href={`/${locale}`} className="hover:text-white transition-colors">{navLabels.home}</Link></li>
-              <li><Link href={`/${locale}/par-mums`} className="hover:text-white transition-colors">{navLabels.about}</Link></li>
-              <li><Link href={`/${locale}/pakalpojumi`} className="hover:text-white transition-colors">{navLabels.services}</Link></li>
-              <li><Link href={`/${locale}/cenas-kontakti`} className="hover:text-white transition-colors">{navLabels.contact}</Link></li>
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white transition-colors">{link.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div className="md:col-span-4 space-y-3">
