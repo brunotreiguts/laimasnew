@@ -10,12 +10,22 @@ type Props = {
 
 export async function ServiceDetailContent({ locale, icon }: Props) {
   const payload = await getPayloadClient()
-  const { docs } = await payload.find({
-    collection: 'services',
-    locale,
-    where: { icon: { equals: icon } },
-    limit: 1,
-  })
+  const [{ docs }, { docs: specialists }] = await Promise.all([
+    payload.find({
+      collection: 'services',
+      locale,
+      where: { icon: { equals: icon } },
+      limit: 1,
+    }),
+    payload.find({
+      collection: 'specialists',
+      locale,
+      where: { sections: { contains: icon } },
+      sort: 'order',
+      limit: 50,
+      depth: 1,
+    }),
+  ])
   const service = docs[0]
   if (!service) notFound()
 
@@ -37,6 +47,47 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
         {service.pageContent && (
           <div className="mt-8 pt-8 border-t border-linen-200 text-base text-charcoal/80 leading-relaxed whitespace-pre-line">
             {service.pageContent}
+          </div>
+        )}
+        {specialists.length > 0 && (
+          <div className="mt-12 pt-8 border-t border-linen-200">
+            <div className="flex flex-wrap gap-6">
+              {specialists.map((specialist) => {
+                const image = typeof specialist.image === 'object' ? specialist.image : null
+                return (
+                  <div key={specialist.id} className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
+                      {image?.url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={image.url}
+                          alt={image.alt ?? `${specialist.firstName} ${specialist.lastName}`}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-lg font-serif">
+                          {specialist.firstName[0]}
+                          {specialist.lastName[0]}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <p className="font-serif font-bold text-pine-900">
+                        {specialist.firstName} {specialist.lastName}
+                      </p>
+                      {specialist.phone && (
+                        <a
+                          href={`tel:${specialist.phone.replace(/\s+/g, '')}`}
+                          className="text-sm text-charcoal/70 hover:text-pine-800"
+                        >
+                          {specialist.phone}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         )}
       </div>

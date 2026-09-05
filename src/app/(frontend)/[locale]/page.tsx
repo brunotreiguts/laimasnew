@@ -54,7 +54,7 @@ export default async function HomePage({ params }: Props) {
                 {homePage.heading}
               </h1>
               <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-linen-200 shadow-soft">
-                <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed">{homePage.introText}</p>
+                <p className="text-sm sm:text-base text-charcoal/90 leading-relaxed">{homePage.introText}</p>
                 {homePage.secondaryText && (
                   <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">{homePage.secondaryText}</p>
                 )}
