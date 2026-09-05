@@ -5,6 +5,10 @@ import React from 'react'
 import { fileURLToPath } from 'url'
 
 import config from '@/payload.config'
+import { getMessages } from '@/i18n/getMessages'
+import { TopUtilityBar } from '@/components/TopUtilityBar'
+import { Nav } from '@/components/Nav'
+import { Footer } from '@/components/Footer'
 import './styles.css'
 
 export default async function HomePage() {
@@ -35,6 +39,31 @@ export default async function HomePage() {
           <p className="font-sans text-sm">This div uses: bg-pine-800, text-linen-50, font-serif, shadow-soft, p-4, rounded-lg</p>
         </div>
         {/* End verification test */}
+        {/* Task 15 layout components render verification test */}
+        <div className="mt-8">
+          <TopUtilityBar
+            phone="+371 20 000 000"
+            email="info@laimas.lv"
+            hoursLabel="P.-Pt. 9:00-18:00"
+            locationLabel="Rīga, Latvija"
+          />
+          <Nav
+            locale="lv"
+            logoLabel="LAIMAS"
+            navLabels={{ home: 'Sākums', about: 'Par centru', services: 'Pakalpojumi', contact: 'Kontakti' }}
+            messages={getMessages('lv')}
+          />
+          <Footer
+            locale="lv"
+            logoLabel="LAIMAS"
+            navLabels={{ home: 'Sākums', about: 'Par centru', services: 'Pakalpojumi', contact: 'Kontakti' }}
+            phone="+371 20 000 000"
+            email="info@laimas.lv"
+            address="Rīga, Latvija"
+            messages={getMessages('lv')}
+          />
+        </div>
+        {/* End layout components verification test */}
         <div className="links">
           <a
             className="admin"
