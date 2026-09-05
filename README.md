@@ -29,9 +29,15 @@ booking request from the Contact page.
    - `BLOB_READ_WRITE_TOKEN` — a Vercel Blob read/write token (only needed
      for media uploads; the site runs without it for most local work)
    - `RESEND_API_KEY` and `BOOKING_NOTIFICATION_EMAIL` — needed for the
-     booking form to send a real notification email; without a
-     `RESEND_API_KEY`, Payload logs emails to the console instead of
-     sending them
+     booking form to send a real staff notification email. Booking
+     submissions always succeed regardless of these being set — if the
+     notification send fails (missing/invalid key, misconfigured
+     recipient), the error is caught and logged via Payload's logger, not
+     silently lost, but no email content is printed anywhere. Note: the
+     `from` address (`bookings@laimas.lv`, hardcoded in
+     `src/lib/resend.ts`) must belong to a domain verified in Resend
+     before real deployment, or messages won't deliver even with a valid
+     API key.
 3. Start local Postgres in its own terminal (leave it running, `Ctrl+C` to
    stop):
    ```bash
@@ -92,6 +98,10 @@ in the Vercel project settings (Production and Preview), using:
 After the first deploy, run `npm run seed` against the production
 database (or recreate content manually in `/admin`) and create an admin
 user via `/admin`.
+
+**Warning:** only run `npm run seed` once — re-running it will duplicate
+services and pricing items, since it does not check for existing records
+before creating new ones.
 
 ## Scope notes
 
