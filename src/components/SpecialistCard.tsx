@@ -19,7 +19,7 @@ export function SpecialistCard({ imageUrl, imageAlt, firstName, lastName, phone,
             // eslint-disable-next-line @next/next/no-img-element
             <img src={imageUrl} alt={imageAlt} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-2xl font-serif">
+            <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-2xl font-sans">
               {firstName[0]}
               {lastName[0]}
             </div>

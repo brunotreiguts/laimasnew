@@ -65,7 +65,7 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-lg font-serif">
+                        <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-lg font-sans">
                           {specialist.firstName[0]}
                           {specialist.lastName[0]}
                         </div>
