@@ -1,0 +1,53 @@
+import type { ReactNode } from 'react'
+import { notFound } from 'next/navigation'
+import { isLocale, type Locale } from '../../../i18n/locales'
+import { getMessages } from '../../../i18n/getMessages'
+import { getPayloadClient } from '../../../lib/payload'
+import { TopUtilityBar } from '../../../components/TopUtilityBar'
+import { Nav } from '../../../components/Nav'
+import { Footer } from '../../../components/Footer'
+import '../globals.css'
+
+type Props = {
+  children: ReactNode
+  params: Promise<{ locale: string }>
+}
+
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale: rawLocale } = await params
+  if (!isLocale(rawLocale)) notFound()
+  const locale: Locale = rawLocale
+
+  const messages = getMessages(locale)
+  const payload = await getPayloadClient()
+  const siteSettings = await payload.findGlobal({ slug: 'site-settings', locale })
+
+  return (
+    <html lang={locale}>
+      <body>
+        <TopUtilityBar
+          phone={siteSettings.phone}
+          email={siteSettings.email}
+          hoursLabel={siteSettings.hoursLabel}
+          locationLabel={messages.topBar.location}
+        />
+        <Nav
+          locale={locale}
+          logoLabel="LAIMAS"
+          navLabels={siteSettings.navLabels}
+          messages={messages}
+        />
+        {children}
+        <Footer
+          locale={locale}
+          logoLabel="LAIMAS"
+          navLabels={siteSettings.navLabels}
+          phone={siteSettings.phone}
+          email={siteSettings.email}
+          address={siteSettings.address}
+          messages={messages}
+        />
+      </body>
+    </html>
+  )
+}
