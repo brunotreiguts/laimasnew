@@ -29,8 +29,8 @@ export default {
         charcoal: '#2D312E',
       },
       fontFamily: {
-        serif: ['"EB Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-eb-garamond)', 'Georgia', 'serif'],
+        sans: ['var(--font-plus-jakarta-sans)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 8px 30px rgba(27, 61, 34, 0.05)',
