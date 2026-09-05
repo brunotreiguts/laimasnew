@@ -41,7 +41,7 @@ export function Nav({ locale, navLabels, messages }: Props) {
           <Link href={`/${locale}`} aria-label="LAIMAS" onClick={() => setIsOpen(false)}>
             <Logo variant="light" tagline={messages.nav.tagline} />
           </Link>
-          <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 -translate-y-1.5">
+          <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 -translate-y-1">
             {links.map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-pine-800 transition-colors">
                 {link.label}
