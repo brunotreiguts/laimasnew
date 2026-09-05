@@ -54,7 +54,7 @@ export default async function ContactPage({ params }: Props) {
             </div>
             <div className="lg:col-span-6 bg-white p-7 sm:p-9 rounded-2xl border border-linen-200 shadow-soft">
               <BookingForm
-                services={services.map((service) => ({ id: String(service.id), title: service.title }))}
+                services={services.map((service) => ({ id: service.id, title: service.title }))}
                 messages={messages.bookingForm}
               />
             </div>
