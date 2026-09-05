@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../lib/payload'
@@ -59,14 +58,6 @@ export default async function HomePage({ params }: Props) {
                 {homePage.secondaryText && (
                   <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">{homePage.secondaryText}</p>
                 )}
-              </div>
-              <div className="pt-2 flex flex-wrap gap-4 items-center">
-                <Link href={`/${locale}#specialisti`} className="px-7 py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition-all">
-                  {homePage.primaryCtaLabel}
-                </Link>
-                <Link href={`/${locale}#kontakti`} className="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all">
-                  {homePage.secondaryCtaLabel}
-                </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
