@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type { Locale } from '../i18n/locales'
 import type { Messages } from '../i18n/getMessages'
+import { Logo } from './Logo'
 
 type Props = {
   locale: Locale
-  logoLabel: string
   navLabels: {
     home: string
     services: string
@@ -18,7 +18,7 @@ type Props = {
   messages: Messages
 }
 
-export function Nav({ locale, logoLabel, navLabels, messages }: Props) {
+export function Nav({ locale, navLabels, messages }: Props) {
   const links = [
     { href: `/${locale}`, label: navLabels.home },
     { href: `/${locale}/specialisti`, label: navLabels.services },
@@ -34,8 +34,8 @@ export function Nav({ locale, logoLabel, navLabels, messages }: Props) {
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-linen-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24">
-          <Link href={`/${locale}`} className="text-2xl font-serif font-bold tracking-wider text-pine-800">
-            {logoLabel}
+          <Link href={`/${locale}`} aria-label="LAIMAS">
+            <Logo variant="light" tagline={messages.nav.tagline} />
           </Link>
           <div className="hidden xl:flex items-center space-x-6 text-sm font-medium text-charcoal/80">
             {links.map((link) => (

@@ -43,14 +43,12 @@ export default async function LocaleLayout({ children, params }: Props) {
         />
         <Nav
           locale={locale}
-          logoLabel="LAIMAS"
           navLabels={navLabels}
           messages={messages}
         />
         {children}
         <Footer
           locale={locale}
-          logoLabel="LAIMAS"
           navLabels={navLabels}
           phone={siteSettings.phone}
           email={siteSettings.email}
