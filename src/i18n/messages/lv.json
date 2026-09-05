@@ -1,0 +1,25 @@
+{
+  "topBar": {
+    "location": "Rīga, Latvija"
+  },
+  "nav": {
+    "cta": "Pieteikt vizīti"
+  },
+  "bookingForm": {
+    "title": "Pieteikt konsultāciju vai nodarbību",
+    "subtitle": "Aizpildiet īso formu un mēs ar jums sazināsimies tuvākajā laikā.",
+    "name": "Vārds un Uzvārds",
+    "phone": "Tālruņa numurs",
+    "email": "E-pasts",
+    "service": "Interesējošais pakalpojums",
+    "message": "Komentārs vai jautājums (pēc izvēles)",
+    "submit": "Nosūtīt pieteikumu",
+    "success": "Paldies! Mēs ar jums sazināsimies tuvākajā laikā.",
+    "error": "Neizdevās nosūtīt pieteikumu. Lūdzu, mēģiniet vēlreiz vai zvaniet mums."
+  },
+  "footer": {
+    "sections": "Sadaļas",
+    "contacts": "Kontakti",
+    "copyright": "Autortiesības www.laimas.lv © 2026"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topBar": {
+    "location": "Riga, Latvia"
+  },
+  "nav": {
+    "cta": "Book an appointment"
+  },
+  "bookingForm": {
+    "title": "Book a consultation or session",
+    "subtitle": "Fill out the short form and we'll get back to you shortly.",
+    "name": "Full name",
+    "phone": "Phone number",
+    "email": "Email",
+    "service": "Service you're interested in",
+    "message": "Comment or question (optional)",
+    "submit": "Submit request",
+    "success": "Thank you! We'll be in touch with you shortly.",
+    "error": "Couldn't send your request. Please try again or call us."
+  },
+  "footer": {
+    "sections": "Sections",
+    "contacts": "Contact",
+    "copyright": "Copyright www.laimas.lv © 2026"
+  }
+}
