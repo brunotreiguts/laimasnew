@@ -41,7 +41,6 @@ describe('layout components render without runtime errors', () => {
     const html = renderToStaticMarkup(
       React.createElement(Nav, {
         locale: 'lv',
-        logoLabel: 'LAIMAS',
         navLabels,
         messages: getMessages('lv'),
       }),
@@ -55,7 +54,6 @@ describe('layout components render without runtime errors', () => {
     const html = renderToStaticMarkup(
       React.createElement(Nav, {
         locale: 'en',
-        logoLabel: 'LAIMAS',
         navLabels,
         messages: getMessages('en'),
       }),
@@ -67,7 +65,6 @@ describe('layout components render without runtime errors', () => {
     const html = renderToStaticMarkup(
       React.createElement(Footer, {
         locale: 'lv',
-        logoLabel: 'LAIMAS',
         navLabels,
         phone: '+371 20 000 000',
         email: 'info@laimas.lv',
