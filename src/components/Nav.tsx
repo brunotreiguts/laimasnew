@@ -21,7 +21,7 @@ type Props = {
 export function Nav({ locale, logoLabel, navLabels, messages }: Props) {
   const links = [
     { href: `/${locale}`, label: navLabels.home },
-    { href: `/${locale}#specialisti`, label: navLabels.services },
+    { href: `/${locale}/specialisti`, label: navLabels.services },
     { href: `/${locale}/psihologi`, label: navLabels.psychologists },
     { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
     { href: `/${locale}/montesori-skolina`, label: navLabels.montessori },

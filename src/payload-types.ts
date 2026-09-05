@@ -72,6 +72,7 @@ export interface Config {
     services: Service;
     'pricing-items': PricingItem;
     bookings: Booking;
+    specialists: Specialist;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     'pricing-items': PricingItemsSelect<false> | PricingItemsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    specialists: SpecialistsSelect<false> | SpecialistsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -100,6 +102,7 @@ export interface Config {
     'services-page': ServicesPage;
     'contact-page': ContactPage;
     'pricing-page': PricingPage;
+    'specialists-page': SpecialistsPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -108,6 +111,7 @@ export interface Config {
     'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'pricing-page': PricingPageSelect<false> | PricingPageSelect<true>;
+    'specialists-page': SpecialistsPageSelect<false> | SpecialistsPageSelect<true>;
   };
   locale: 'lv' | 'en';
   widgets: {
@@ -240,6 +244,25 @@ export interface Booking {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "specialists".
+ */
+export interface Specialist {
+  id: number;
+  image?: (number | null) | Media;
+  firstName: string;
+  lastName: string;
+  phone?: string | null;
+  email?: string | null;
+  /**
+   * One item per line — rendered as a bullet list.
+   */
+  description: string;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -281,6 +304,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'bookings';
         value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'specialists';
+        value: number | Specialist;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -403,6 +430,21 @@ export interface BookingsSelect<T extends boolean = true> {
   email?: T;
   service?: T;
   message?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "specialists_select".
+ */
+export interface SpecialistsSelect<T extends boolean = true> {
+  image?: T;
+  firstName?: T;
+  lastName?: T;
+  phone?: T;
+  email?: T;
+  description?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -568,6 +610,18 @@ export interface PricingPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "specialists-page".
+ */
+export interface SpecialistsPage {
+  id: number;
+  eyebrow: string;
+  heading: string;
+  introText: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -675,6 +729,18 @@ export interface ContactPageSelect<T extends boolean = true> {
  * via the `definition` "pricing-page_select".
  */
 export interface PricingPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  introText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "specialists-page_select".
+ */
+export interface SpecialistsPageSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   introText?: T;

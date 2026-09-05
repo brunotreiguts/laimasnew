@@ -76,7 +76,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="specialisti" className="py-20 bg-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs uppercase tracking-widest text-terracotta-600 font-bold">{servicesPage.eyebrow}</span>
