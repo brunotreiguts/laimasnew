@@ -1,0 +1,61 @@
+import type { GlobalConfig } from 'payload'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  fields: [
+    {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+      required: false,
+    },
+    {
+      name: 'phone',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'email',
+      type: 'email',
+      required: true,
+    },
+    {
+      name: 'address',
+      type: 'text',
+      localized: true,
+      required: true,
+    },
+    {
+      name: 'hoursLabel',
+      type: 'text',
+      localized: true,
+      required: true,
+    },
+    {
+      name: 'socialLinks',
+      type: 'array',
+      fields: [
+        {
+          name: 'platform',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'url',
+          type: 'text',
+          required: true,
+        },
+      ],
+    },
+    {
+      name: 'navLabels',
+      type: 'group',
+      fields: [
+        { name: 'home', type: 'text', localized: true, required: true },
+        { name: 'about', type: 'text', localized: true, required: true },
+        { name: 'services', type: 'text', localized: true, required: true },
+        { name: 'contact', type: 'text', localized: true, required: true },
+      ],
+    },
+  ],
+}

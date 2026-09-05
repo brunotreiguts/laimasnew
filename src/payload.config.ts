@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { PricingItems } from './collections/PricingItems'
 import { Bookings } from './collections/Bookings'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,6 +39,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Services, PricingItems, Bookings],
+  globals: [SiteSettings],
   localization: {
     locales: ['lv', 'en'],
     defaultLocale: 'lv',
