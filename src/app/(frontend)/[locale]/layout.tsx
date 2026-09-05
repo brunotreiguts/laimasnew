@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
+import { Cinzel, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { getMessages } from '../../../i18n/getMessages'
 import { getPayloadClient } from '../../../lib/payload'
@@ -7,6 +8,28 @@ import { TopUtilityBar } from '../../../components/TopUtilityBar'
 import { Nav } from '../../../components/Nav'
 import { Footer } from '../../../components/Footer'
 import '../globals.css'
+
+const cinzel = Cinzel({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['600', '700', '800'],
+  variable: '--font-cinzel',
+  display: 'swap',
+})
+
+const ebGaramond = EB_Garamond({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-eb-garamond',
+  display: 'swap',
+})
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plus-jakarta-sans',
+  display: 'swap',
+})
 
 type Props = {
   children: ReactNode
@@ -33,7 +56,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   }
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${cinzel.variable} ${ebGaramond.variable} ${plusJakartaSans.variable}`}>
       <body>
         <TopUtilityBar
           phone={siteSettings.phone}
