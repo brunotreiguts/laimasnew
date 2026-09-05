@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="lv" style=""><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAIMAS — Zīmola &amp; Mājaslapas Logo Resursi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .font-brand-sub {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* Checkerboard pattern to prove transparency */
+    .bg-checker {
+      background-color: #f8fafc;
+      background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+                        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAF6] text-[#2D3748] min-h-screen py-10 px-6 sm:px-12 antialiased selection:bg-[#224727] selection:text-white">
+
+  <div class="max-w-6xl mx-auto space-y-12">
+    <!-- Header info -->
+    <header class="border-b border-[#D8E2D4] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#E7EFE4] text-[#224727] mb-2 tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-[#224727] animate-pulse"></span> Gatavs integrācijai mājaslapā
+        </div>
+        <h1 class="text-3xl font-bold font-brand-title text-[#1C3F21] tracking-wide">LAIMAS — Logo &amp; Web Komponentes</h1>
+        <p class="text-sm font-brand-sub text-[#556E58] mt-1">Caurspīdīgs fons (transparent SVG/PNG), dzīvs atlasāms teksts un reālistiski pielietojuma paraugi</p>
+      </div>
+      <div class="text-xs text-[#6B806E] font-medium bg-white px-4 py-2.5 rounded-lg border border-[#E0E8DC] shadow-sm">
+        Formāts: <strong class="text-[#1C3F21]">Inline SVG + HTML/CSS Text</strong>
+      </div>
+    </header>
+
+    <!-- SECTION 1: Pure transparent header bar (Selectable Text Demo) -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-[#1C3F21] flex items-center gap-2">
+            <span class="">1. Mājaslapas galvene ar pilnībā atlasāmu tekstu</span>
+          </h2>
+          <p class="text-xs text-[#5F7862]">Iezīmējiet tekstu ar peli (Select &amp; Copy) — tas ir īsts HTML teksts ar precīzu zīmola šriftu un atstarpēm.</p>
+        </div>
+        <span class="text-xs bg-[#EAF2E7] text-[#27532D] px-2.5 py-1 rounded font-mono font-medium">user-select: text</span>
+      </div>
+
+      <!-- Navigation Bar Example with Transparent Background -->
+      <nav class="bg-white/90 backdrop-blur-md rounded-2xl p-4 sm:px-8 sm:py-5 border border-[#DFE7DB] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 transition-all hover:shadow-md">
+        <!-- Logo block: SVG emblem + HTML selectable text -->
+        <a href="#home" class="group flex items-center gap-5 select-text focus:outline-none" title="LAIMAS — Uz sākumlapu">
+          <!-- Vector Emblem (Transparent) -->
+          <div class="relative shrink-0 flex items-center justify-center w-20 h-16 sm:w-24 sm:h-20 transition-transform group-hover:scale-105 duration-200">
+            <svg viewBox="0 0 145 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" class="overflow-visible drop-shadow-sm">
+              <!-- Crossed Spāres (Jumis) Roof -->
+              <path d="M 12 76 L 60 22 L 108 76" fill="none" stroke="#224727" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M 46 22 L 34 8 M 74 22 L 86 8" fill="none" stroke="#224727" stroke-width="4" stroke-linecap="round"></path>
+              <!-- House walls -->
+              <path d="M 22 72 L 22 104 L 98 104 L 98 72" fill="none" stroke="#224727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- 8-petal Rosette inside gable -->
+              <g transform="translate(60, 52)">
+                <circle cx="0" cy="0" r="3.8" fill="#4B7750"></circle>
+                <ellipse cx="0" cy="-9.5" rx="2.6" ry="4.8" fill="#4B7750"></ellipse>
+                <ellipse cx="0" cy="9.5" rx="2.6" ry="4.8" fill="#4B7750"></ellipse>
+                <ellipse cx="-9.5" cy="0" rx="4.8" ry="2.6" fill="#4B7750"></ellipse>
+                <ellipse cx="9.5" cy="0" rx="4.8" ry="2.6" fill="#4B7750"></ellipse>
+                <ellipse cx="-6.7" cy="-6.7" rx="4.4" ry="2.4" transform="rotate(45 -6.7 -6.7)" fill="#6B9670"></ellipse>
+                <ellipse cx="6.7" cy="-6.7" rx="4.4" ry="2.4" transform="rotate(-45 6.7 -6.7)" fill="#6B9670"></ellipse>
+                <ellipse cx="-6.7" cy="6.7" rx="4.4" ry="2.4" transform="rotate(-45 -6.7 6.7)" fill="#6B9670"></ellipse>
+                <ellipse cx="6.7" cy="6.7" rx="4.4" ry="2.4" transform="rotate(45 6.7 6.7)" fill="#6B9670"></ellipse>
+              </g>
+              <!-- Austras koks (Tree of Life sprig) -->
+              <g transform="translate(116, 48)">
+                <path d="M 9 56 L 9 4" stroke="#224727" stroke-width="4" stroke-linecap="round"></path>
+                <!-- Tiers -->
+                <path d="M 9 18 C 0 16 -3 9 0 5 C 6 7 8 11 9 18 Z" fill="#4B7750"></path>
+                <path d="M 9 18 C 18 16 21 9 18 5 C 12 7 10 11 9 18 Z" fill="#4B7750"></path>
+                <path d="M 9 34 C -2 31 -7 22 -2 18 C 4 20 8 27 9 34 Z" fill="#3D6A42"></path>
+                <path d="M 9 34 C 20 31 25 22 20 18 C 14 20 10 27 9 34 Z" fill="#3D6A42"></path>
+                <path d="M 9 50 C -4 47 -9 35 -4 31 C 4 33 8 42 9 50 Z" fill="#2E5A33"></path>
+                <path d="M 9 50 C 22 47 27 35 22 31 C 14 33 10 42 9 50 Z" fill="#2E5A33"></path>
+                <!-- Seed -->
+                <circle cx="9" cy="2" r="3" fill="#BF974B"></circle>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Pure Selectable HTML Text Lockup -->
+          <div class="flex flex-col justify-center select-text">
+            <span class="font-brand-title text-2xl sm:text-3xl font-extrabold tracking-[0.16em] text-[#1C3F21] leading-none select-text">
+              LAIMAS
+            </span>
+            <span class="font-brand-sub text-[10px] sm:text-[11.5px] font-bold tracking-[0.18em] text-[#3D6643] uppercase mt-1.5 leading-tight select-text">
+              Atbalsta un attīstības centrs ģimenēm
+            </span>
+            <div class="h-[1.5px] w-full bg-gradient-to-r from-[#CADAC4] via-[#759C78] to-transparent mt-1.5"></div>
+          </div>
+        </a>
+
+        <!-- Demo Nav Links -->
+        <div class="flex items-center gap-6 text-sm font-medium text-[#4A634E]">
+          <a href="#" class="text-[#1C3F21] font-semibold border-b-2 border-[#224727] pb-1">Sākums</a>
+          <a href="#" class="hover:text-[#1C3F21] transition-colors">Pakalpojumi</a>
+          <a href="#" class="hover:text-[#1C3F21] transition-colors">Speciālisti</a>
+          <a href="#" class="hover:text-[#1C3F21] transition-colors">Kontakti</a>
+          <button class="bg-[#224727] hover:bg-[#18351C] text-white px-4 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all shadow-sm">
+            Pieteikt vizīti
+          </button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- SECTION 2: Checkerboard Transparency Inspection & Multi-Background Verification -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-[#1C3F21]">2. Caurspīdīgā fona pārbaude (Transparency Test)</h2>
+        <p class="text-xs text-[#5F7862]">Pārliecinieties, ka logo nav balta vai pelēka fona rāmja — tas lieliski izskatās uz jebkura fona toņa vai tekstūras.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Checkered Transparency Canvas -->
+        <div class="rounded-2xl border border-slate-300 p-6 flex flex-col justify-between relative overflow-hidden group shadow-sm bg-checker">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-4 bg-white/90 backdrop-blur-xs w-fit px-2 py-0.5 rounded border border-slate-200">
+            Caurspīdīgs (Alfa kanāls)
+          </div>
+          <div class="py-6 flex items-center justify-center">
+            <!-- Inline SVG Logo with Transparent Background -->
+            <div class="flex items-center gap-4 select-text">
+              <svg viewBox="0 0 145 110" width="80" height="60" fill="none" class="shrink-0">
+                <path d="M 12 70 L 60 18 L 108 70" stroke="#224727" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 46 18 L 34 6 M 74 18 L 86 6" stroke="#224727" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M 22 66 L 22 98 L 98 98 L 98 66" stroke="#224727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g transform="translate(60, 48)">
+                  <circle cx="0" cy="0" r="3.5" fill="#4B7750"></circle>
+                  <ellipse cx="0" cy="-8.5" rx="2.4" ry="4.2" fill="#4B7750"></ellipse>
+                  <ellipse cx="0" cy="8.5" rx="2.4" ry="4.2" fill="#4B7750"></ellipse>
+                  <ellipse cx="-8.5" cy="0" rx="4.2" ry="2.4" fill="#4B7750"></ellipse>
+                  <ellipse cx="8.5" cy="0" rx="4.2" ry="2.4" fill="#4B7750"></ellipse>
+                </g>
+                <g transform="translate(116, 44)">
+                  <path d="M 8 50 L 8 4" stroke="#224727" stroke-width="3.8" stroke-linecap="round"></path>
+                  <path d="M 8 16 C 0 14 -3 8 0 4 C 5 6 7 10 8 16 Z" fill="#4B7750"></path>
+                  <path d="M 8 16 C 16 14 19 8 16 4 C 11 6 9 10 8 16 Z" fill="#4B7750"></path>
+                  <path d="M 8 30 C -2 28 -6 20 -2 16 C 4 18 7 24 8 30 Z" fill="#3D6A42"></path>
+                  <path d="M 8 30 C 18 28 22 20 18 16 C 12 18 9 24 8 30 Z" fill="#3D6A42"></path>
+                  <circle cx="8" cy="2" r="2.5" fill="#BF974B"></circle>
+                </g>
+              </svg>
+              <div class="flex flex-col">
+                <span class="font-brand-title text-xl font-bold tracking-[0.14em] text-[#1C3F21] leading-none">LAIMAS</span>
+                <span class="font-brand-sub text-[9.5px] font-semibold tracking-wider text-[#3D6643] uppercase mt-1">Atbalsta un attīstības centrs ģimenēm</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500 text-center font-mono">Fons: transparent</div>
+        </div>
+
+        <!-- Card 2: Warm Natural Wood/Linen Background -->
+        <div class="rounded-2xl border border-[#D5C9B3] p-6 flex flex-col justify-between bg-[#F4EFE6] shadow-sm">
+          <div class="text-[11px] font-semibold text-[#827156] uppercase tracking-wider mb-4 bg-white/60 w-fit px-2 py-0.5 rounded">
+            Dabīgais lins / Siltais smilšu fons
+          </div>
+          <div class="py-6 flex items-center justify-center">
+            <div class="flex items-center gap-4 select-text">
+              <svg viewBox="0 0 145 110" width="80" height="60" fill="none" class="shrink-0">
+                <path d="M 12 70 L 60 18 L 108 70" stroke="#224727" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 46 18 L 34 6 M 74 18 L 86 6" stroke="#224727" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M 22 66 L 22 98 L 98 98 L 98 66" stroke="#224727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g transform="translate(60, 48)">
+                  <circle cx="0" cy="0" r="3.5" fill="#4B7750"></circle>
+                  <ellipse cx="0" cy="-8.5" rx="2.4" ry="4.2" fill="#4B7750"></ellipse>
+                  <ellipse cx="0" cy="8.5" rx="2.4" ry="4.2" fill="#4B7750"></ellipse>
+                  <ellipse cx="-8.5" cy="0" rx="4.2" ry="2.4" fill="#4B7750"></ellipse>
+                  <ellipse cx="8.5" cy="0" rx="4.2" ry="2.4" fill="#4B7750"></ellipse>
+                </g>
+                <g transform="translate(116, 44)">
+                  <path d="M 8 50 L 8 4" stroke="#224727" stroke-width="3.8" stroke-linecap="round"></path>
+                  <path d="M 8 16 C 0 14 -3 8 0 4 C 5 6 7 10 8 16 Z" fill="#4B7750"></path>
+                  <path d="M 8 16 C 16 14 19 8 16 4 C 11 6 9 10 8 16 Z" fill="#4B7750"></path>
+                  <path d="M 8 30 C -2 28 -6 20 -2 16 C 4 18 7 24 8 30 Z" fill="#3D6A42"></path>
+                  <path d="M 8 30 C 18 28 22 20 18 16 C 12 18 9 24 8 30 Z" fill="#3D6A42"></path>
+                  <circle cx="8" cy="2" r="2.5" fill="#BF974B"></circle>
+                </g>
+              </svg>
+              <div class="flex flex-col">
+                <span class="font-brand-title text-xl font-bold tracking-[0.14em] text-[#1C3F21] leading-none">LAIMAS</span>
+                <span class="font-brand-sub text-[9.5px] font-semibold tracking-wider text-[#3D6643] uppercase mt-1">Atbalsta un attīstības centrs ģimenēm</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#827156] text-center font-mono">Fons: #F4EFE6</div>
+        </div>
+
+        <!-- Card 3: Deep Forest Dark Mode / Footer inversion -->
+        <div class="rounded-2xl border border-[#142A17] p-6 flex flex-col justify-between bg-[#152B19] text-white shadow-sm">
+          <div class="text-[11px] font-semibold text-[#8FB593] uppercase tracking-wider mb-4 bg-white/10 w-fit px-2 py-0.5 rounded">
+            Tumšais režīms / Kājene (Footer)
+          </div>
+          <div class="py-6 flex items-center justify-center">
+            <div class="flex items-center gap-4 select-text">
+              <svg viewBox="0 0 145 110" width="80" height="60" fill="none" class="shrink-0">
+                <path d="M 12 70 L 60 18 L 108 70" stroke="#F1F8EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 46 18 L 34 6 M 74 18 L 86 6" stroke="#F1F8EE" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M 22 66 L 22 98 L 98 98 L 98 66" stroke="#F1F8EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g transform="translate(60, 48)">
+                  <circle cx="0" cy="0" r="3.5" fill="#D4AF37"></circle>
+                  <ellipse cx="0" cy="-8.5" rx="2.4" ry="4.2" fill="#A4C8A6"></ellipse>
+                  <ellipse cx="0" cy="8.5" rx="2.4" ry="4.2" fill="#A4C8A6"></ellipse>
+                  <ellipse cx="-8.5" cy="0" rx="4.2" ry="2.4" fill="#A4C8A6"></ellipse>
+                  <ellipse cx="8.5" cy="0" rx="4.2" ry="2.4" fill="#A4C8A6"></ellipse>
+                </g>
+                <g transform="translate(116, 44)">
+                  <path d="M 8 50 L 8 4" stroke="#F1F8EE" stroke-width="3.8" stroke-linecap="round"></path>
+                  <path d="M 8 16 C 0 14 -3 8 0 4 C 5 6 7 10 8 16 Z" fill="#A4C8A6"></path>
+                  <path d="M 8 16 C 16 14 19 8 16 4 C 11 6 9 10 8 16 Z" fill="#A4C8A6"></path>
+                  <path d="M 8 30 C -2 28 -6 20 -2 16 C 4 18 7 24 8 30 Z" fill="#88B28B"></path>
+                  <path d="M 8 30 C 18 28 22 20 18 16 C 12 18 9 24 8 30 Z" fill="#88B28B"></path>
+                  <circle cx="8" cy="2" r="2.5" fill="#E8C568"></circle>
+                </g>
+              </svg>
+              <div class="flex flex-col">
+                <span class="font-brand-title text-xl font-bold tracking-[0.14em] text-white leading-none">LAIMAS</span>
+                <span class="font-brand-sub text-[9.5px] font-semibold tracking-wider text-[#A4C8A6] uppercase mt-1">Atbalsta un attīstības centrs ģimenēm</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#8FB593] text-center font-mono">Fons: #152B19</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Code Snippets & Copyable Embeds -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#DFE7DB] shadow-sm space-y-6">
+      <div class="border-b border-gray-100 pb-4">
+        <h2 class="text-lg font-bold text-[#1C3F21]">3. Kods mājaslapas izstrādātājam (Kopējiet un ielīmējiet)</h2>
+        <p class="text-xs text-[#5F7862] mt-0.5">Semantisks HTML5 ar atlasāmu tekstu, optimizēts SEO un ekrāna lasītājiem (Screen Readers).</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+          <span class="">index.html / HeaderComponent.jsx</span>
+          <span class="text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded">SEO draudzīgs &amp; Atlasāms</span>
+        </div>
+        <pre class="bg-[#1E293B] text-slate-100 p-4 rounded-xl text-xs overflow-x-auto font-mono leading-relaxed select-all"><code>&lt;!-- LAIMAS Logo ar caurspīdīgu fonu un atlasāmu tekstu --&gt;
+&lt;a href="/" class="laimas-logo" aria-label="LAIMAS Atbalsta un attīstības centrs ģimenēm"&gt;
+  &lt;!-- Vektoru emblēma (caurspīdīgs SVG) --&gt;
+  &lt;svg viewBox="0 0 145 120" width="80" height="66" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;
+    &lt;path d="M 12 76 L 60 22 L 108 76" stroke="#224727" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/&gt;
+    &lt;path d="M 46 22 L 34 8 M 74 22 L 86 8" stroke="#224727" stroke-width="4" stroke-linecap="round"/&gt;
+    &lt;path d="M 22 72 L 22 104 L 98 104 L 98 72" stroke="#224727" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/&gt;
+    &lt;g transform="translate(60, 52)"&gt;
+      &lt;circle cx="0" cy="0" r="3.8" fill="#4B7750"/&gt;
+      &lt;ellipse cx="0" cy="-9.5" rx="2.6" ry="4.8" fill="#4B7750"/&gt;
+      &lt;ellipse cx="0" cy="9.5" rx="2.6" ry="4.8" fill="#4B7750"/&gt;
+      &lt;ellipse cx="-9.5" cy="0" rx="4.8" ry="2.6" fill="#4B7750"/&gt;
+      &lt;ellipse cx="9.5" cy="0" rx="4.8" ry="2.6" fill="#4B7750"/&gt;
+      &lt;ellipse cx="-6.7" cy="-6.7" rx="4.4" ry="2.4" transform="rotate(45 -6.7 -6.7)" fill="#6B9670"/&gt;
+      &lt;ellipse cx="6.7" cy="-6.7" rx="4.4" ry="2.4" transform="rotate(-45 6.7 -6.7)" fill="#6B9670"/&gt;
+    &lt;/g&gt;
+    &lt;g transform="translate(116, 48)"&gt;
+      &lt;path d="M 9 56 L 9 4" stroke="#224727" stroke-width="4" stroke-linecap="round"/&gt;
+      &lt;path d="M 9 18 C 0 16 -3 9 0 5 C 6 7 8 11 9 18 Z" fill="#4B7750"/&gt;
+      &lt;path d="M 9 18 C 18 16 21 9 18 5 C 12 7 10 11 9 18 Z" fill="#4B7750"/&gt;
+      &lt;path d="M 9 34 C -2 31 -7 22 -2 18 C 4 20 8 27 9 34 Z" fill="#3D6A42"/&gt;
+      &lt;path d="M 9 34 C 20 31 25 22 20 18 C 14 20 10 27 9 34 Z" fill="#3D6A42"/&gt;
+      &lt;circle cx="9" cy="2" r="3" fill="#BF974B"/&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;!-- Atlasāms teksts (Selectable Text) --&gt;
+  &lt;div class="laimas-text"&gt;
+    &lt;span class="brand-name"&gt;LAIMAS&lt;/span&gt;
+    &lt;span class="brand-tagline"&gt;ATBALSTA UN ATTĪSTĪBAS CENTRS ĢIMENĒM&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/a&gt;</code></pre>
+      </div>
+
+      <!-- Color Palette Specification -->
+      <div class="pt-4 border-t border-gray-100">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Zīmola krāsu kodi (Hex)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="flex items-center gap-2 p-2 rounded-lg border border-[#E0E8DC] bg-[#FAFDF9]">
+            <div class="w-6 h-6 rounded bg-[#1C3F21] shrink-0"></div>
+            <div>
+              <div class="font-bold text-[#1C3F21]">#1C3F21</div>
+              <div class="text-[10px] text-gray-500">Meža tumšzaļš (Teksts/Jumts)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 p-2 rounded-lg border border-[#E0E8DC] bg-[#FAFDF9]">
+            <div class="w-6 h-6 rounded bg-[#4B7750] shrink-0"></div>
+            <div>
+              <div class="font-bold text-[#4B7750]">#4B7750</div>
+              <div class="text-[10px] text-gray-500">Sūnu zaļš (Rozete/Lapas)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 p-2 rounded-lg border border-[#E0E8DC] bg-[#FAFDF9]">
+            <div class="w-6 h-6 rounded bg-[#BF974B] shrink-0"></div>
+            <div>
+              <div class="font-bold text-[#BF974B]">#BF974B</div>
+              <div class="text-[10px] text-gray-500">Zelta saule (Austras koka pumpurs)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 p-2 rounded-lg border border-[#E0E8DC] bg-[#FAFDF9]">
+            <div class="w-6 h-6 rounded border border-gray-300 bg-transparent shrink-0 flex items-center justify-center text-[10px] text-gray-400 font-bold">Ø</div>
+            <div>
+              <div class="font-bold text-gray-700">rgba(0,0,0,0)</div>
+              <div class="text-[10px] text-gray-500">100% Caurspīdīgs fons</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+
+</body></html>

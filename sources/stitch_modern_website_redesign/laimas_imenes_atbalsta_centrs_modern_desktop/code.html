@@ -1,0 +1,573 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="lv"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Atbalsta un attīstības centrs ģimenēm "LAIMAS"</title>
+<!-- Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              50: '#f2f6f3',
+              100: '#e1ece3',
+              200: '#c5dacb',
+              600: '#2f693f',
+              700: '#245230',
+              800: '#1b3d22',
+              900: '#15311b',
+            },
+            linen: {
+              50: '#FAF8F5',
+              100: '#F3EFE9',
+              200: '#E8E1D5',
+              300: '#DACDBB',
+            },
+            terracotta: {
+              500: '#D97736',
+              600: '#C86D51',
+              700: '#A9543B',
+            },
+            sage: '#7A8F78',
+            charcoal: '#2D312E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 8px 30px rgba(27, 61, 34, 0.05)',
+            'hover': '0 14px 40px rgba(27, 61, 34, 0.10)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Typography and Custom Utilities Style -->
+<style data-purpose="typography-and-decorations">
+    .ornament-border {
+      background-image: radial-gradient(#245230 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+  </style>
+</head>
+<body class="bg-linen-50 text-charcoal font-sans antialiased selection:bg-pine-100 selection:text-pine-800">
+<!-- BEGIN: TopUtilityBar -->
+<header class="border-b border-linen-200 bg-linen-100/80 backdrop-blur-md text-xs font-medium text-pine-800/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+<!-- Contact details -->
+<div class="flex items-center space-x-6">
+<a class="flex items-center gap-1.5 hover:text-pine-900 transition-colors" href="tel:+37120000000">
+<svg class="w-3.5 h-3.5 text-pine-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">+371 29 123 456</span>
+</a>
+<a class="hidden sm:flex items-center gap-1.5 hover:text-pine-900 transition-colors" href="mailto:info@laimas.lv">
+<svg class="w-3.5 h-3.5 text-pine-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">info@laimas.lv</span>
+</a>
+<span class="hidden md:flex items-center gap-1.5 text-charcoal/60">
+<svg class="w-3.5 h-3.5 text-pine-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">P.-Pk. 09:00 - 19:00</span>
+</span>
+</div>
+<!-- Language & Location -->
+<div class="flex items-center space-x-4">
+<span class="text-charcoal/60 hidden sm:inline">Rīga, Latvija</span>
+<div class="inline-flex rounded-full p-0.5 bg-linen-200/70 border border-linen-300/40 text-[11px]">
+<span class="px-2 py-0.5 bg-pine-800 text-white rounded-full font-semibold">LV</span>
+<span class="px-2 py-0.5 text-charcoal/70 hover:text-pine-800 cursor-pointer">EN</span>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopUtilityBar -->
+<!-- BEGIN: MainHeader -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-linen-200 transition-all shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-24">
+<!-- Authentic Logo Component -->
+<a aria-label="Laimas sākumlapa" class="flex items-center gap-3.5 group" href="#sakums">
+<!-- SVG recreation of authentic roof gable, rosette and tree of life -->
+<div class="w-16 h-14 text-pine-800 transition-transform group-hover:scale-105 duration-200"><img src="https://lh3.googleusercontent.com/aida/AEtjO1UO48sRUXiZEdIIZyahg10XhP4fO9UOxylmAQWoOVF3JY0rhH0_xfhSZ_Wf2xy7q9AoPALvGfD3qo5aG3Jmjj8UiedBniSwDHhEEwlrPk3NlMXhraLLJPFcfWlPcIaLRFekQEBvskMP7nNd_4hMtVFD2MmD5u-DM1Q0lTtDZfZHN0zFQrpFLqI60V9GuJ_Cnub78hqhEJlI2mmmlMh-g6ntUxORjIwHJs-7ikcf_CodphzyQZ9wtKEBn-8" alt="Laimas House Logo" class="w-full h-full object-contain"></div>
+<div class="flex flex-col">
+<span class="text-2xl font-serif font-bold tracking-wider text-pine-800 leading-none">LAIMAS</span>
+<span class="text-[9px] sm:text-[10px] uppercase font-semibold text-pine-700 tracking-widest mt-1">
+              Atbalsta un attīstības centrs ģimenēm
+            </span>
+</div>
+</a>
+<!-- Desktop Navigation Links -->
+<div class="hidden xl:flex items-center space-x-7 text-sm font-medium text-charcoal/80">
+<a class="text-pine-800 font-semibold relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-0.5 after:bg-pine-800" href="#sakums">
+            Sākums
+          </a>
+<a class="hover:text-pine-800 transition-colors" href="#par-mums">Par centru</a>
+<a class="hover:text-pine-800 transition-colors" href="#pakalpojumi">Speciālisti</a>
+<a class="hover:text-pine-800 transition-colors" href="#pakalpojumi">Smilšu terapija</a>
+<a class="hover:text-pine-800 transition-colors" href="#pakalpojumi">Montesorī skoliņa</a>
+<a class="hover:text-pine-800 transition-colors" href="#filozofija">Laimas zīmes</a>
+<a class="hover:text-pine-800 transition-colors" href="#cenas-kontakti">Cenas &amp; Kontakti</a>
+</div>
+<!-- Appointment Action Button -->
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md hover:shadow-lg transition-all duration-200" href="#pieteikt">
+            Pieteikt vizīti
+          </a>
+</div>
+</div>
+</div>
+</nav>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-linen-100 to-linen-50" id="sakums">
+<!-- Subtle traditional background pattern watermark -->
+<div class="absolute -right-24 -top-24 w-96 h-96 text-pine-800/[0.03] pointer-events-none">
+<svg fill="currentColor" viewBox="0 0 200 200">
+<path d="M100 0 L200 100 L100 200 L0 100 Z"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Hero Content Column -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pine-100/70 border border-pine-200 text-pine-800 text-xs font-semibold uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-pine-600 animate-pulse"></span>
+            Mājas lieliem un maziem
+          </div>
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-pine-900 leading-tight text-balance">
+            Vieta, kur bērniem un ģimenēm augt dzīvespriekā un harmonijā
+          </h1>
+<!-- Authentic text from original website verbatim -->
+<div class="p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-linen-200 shadow-soft">
+<p class="text-base sm:text-lg text-charcoal/90 leading-relaxed font-normal">
+              Mūsu <strong class="font-semibold text-pine-800">„LAIMAS”</strong> lai ir kā māju nosaukums. Nu jau teju astoņu gadu laikā zem viena jumta esam sapulcējušies dažādi speciālisti, kurus vieno vēlme un zināšanas palīdzēt gan bērniem, gan viņu vecākiem. Un arī katru lielo vai mazo klientu, kas atrod ceļu pie mums, mēs vēlamies uzņemt kā gaidītu un vēlamu viesi mūsu mājās.
+            </p>
+<p class="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Esam centriņš ģimenēm, tātad lielam un mazam. Mazam, lai augtu gan garīgi, gan fiziski dzīvespriecīgs, lielam, lai dzīves prieks un gudrība pietiktu gan pašam, gan tiem, par kuriem esam atbildīgi. Domājot par mūsu centra darbību, mēs ticam, ka Laima arī mums visiem kopā nāks talkā, lai katram lemtais liktenis un iespējas var tikt īstenotas vislabākajā iespējamā veidā.
+            </p>
+</div>
+<!-- Hero Action Buttons -->
+<div class="pt-2 flex flex-wrap gap-4 items-center">
+<a class="px-7 py-3.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition-all hover:scale-[1.01]" href="#pakalpojumi">
+              Mūsu pakalpojumi
+            </a>
+<a class="px-7 py-3.5 rounded-xl bg-white border border-pine-200 text-pine-800 font-semibold text-sm hover:bg-pine-50 transition-all" href="#filozofija">
+              Laimas zīmju nozīme
+            </a>
+</div>
+</div>
+<!-- Right Visual Showcase Card -->
+<div class="lg:col-span-5">
+<div class="relative mx-auto max-w-md bg-white rounded-3xl p-8 shadow-hover border border-linen-200 ornament-border">
+<!-- Authentic Emblem Seal -->
+<div class="w-full flex flex-col items-center justify-center p-6 bg-linen-50 rounded-2xl border border-linen-200 text-center">
+<div class="w-32 h-24 text-pine-800"><img src="https://lh3.googleusercontent.com/aida/AEtjO1UO48sRUXiZEdIIZyahg10XhP4fO9UOxylmAQWoOVF3JY0rhH0_xfhSZ_Wf2xy7q9AoPALvGfD3qo5aG3Jmjj8UiedBniSwDHhEEwlrPk3NlMXhraLLJPFcfWlPcIaLRFekQEBvskMP7nNd_4hMtVFD2MmD5u-DM1Q0lTtDZfZHN0zFQrpFLqI60V9GuJ_Cnub78hqhEJlI2mmmlMh-g6ntUxORjIwHJs-7ikcf_CodphzyQZ9wtKEBn-8" alt="Laimas House Logo" class="w-full h-full object-contain"></div>
+<div class="text-3xl font-serif font-bold text-pine-800 tracking-widest mt-1">LAIMAS</div>
+<div class="text-[11px] tracking-widest text-pine-600 font-semibold uppercase mt-0.5">Zem viena jumta ģimenēm</div>
+</div>
+<!-- Experience highlights -->
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
+<span class="block font-serif text-3xl font-bold text-pine-800">8+</span>
+<span class="text-xs text-charcoal/70 font-medium">Gadu pieredze un atbalsts</span>
+</div>
+<div class="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
+<span class="block font-serif text-3xl font-bold text-pine-800">100%</span>
+<span class="text-xs text-charcoal/70 font-medium">Sertificēti speciālisti</span>
+</div>
+</div>
+<div class="mt-6 pt-5 border-t border-linen-200 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-pine-100 flex items-center justify-center text-pine-700 flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<p class="text-xs font-bold text-pine-900">Droša un mājīga vide</p>
+<p class="text-xs text-charcoal/70">Plašas telpas, bezmaksas autostāvvieta un ērta piekļuve</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: CoreServicesSection -->
+<section class="py-20 bg-white" id="pakalpojumi">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs uppercase tracking-widest text-terracotta-600 font-bold">Zināšanas un sirsnība</span>
+<h2 class="text-3xl sm:text-4xl font-serif font-bold text-pine-900 mt-2">
+          Mūsu speciālistu pakalpojumi un nodarbības
+        </h2>
+<div class="w-12 h-0.5 bg-pine-700 mx-auto mt-4"></div>
+<p class="mt-4 text-charcoal/70 text-sm sm:text-base">
+          Katram bērnam un vecākam nodrošinām individuāli pielāgotu, cieņpilnu un profesionālu pieeju.
+        </p>
+</div>
+<!-- Services Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Smilšu terapija -->
+<article class="p-8 rounded-2xl bg-linen-50 border border-linen-200 hover:border-pine-600/40 hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white border border-linen-200 flex items-center justify-center text-pine-800 group-hover:bg-pine-800 group-hover:text-white transition-colors duration-200 shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900 mt-6 group-hover:text-pine-700 transition-colors">
+              Smilšu spēles terapija
+            </h3>
+<p class="text-sm text-charcoal/70 mt-3 leading-relaxed">
+              Dziļa neverbāla metode bērniem un pieaugušajiem, kas palīdz izteikt emocijas, pārvarēt trauksmi un atrast iekšējo līdzsvaru caur simbolisku smilšu pasaules veidošanu.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
+<span class="text-xs font-semibold text-pine-800">Individuālas sesijas</span>
+<span class="text-xs text-charcoal/50">45-60 min</span>
+</div>
+</article>
+<!-- Card 2: Montesorī skoliņa -->
+<article class="p-8 rounded-2xl bg-linen-50 border border-linen-200 hover:border-pine-600/40 hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white border border-linen-200 flex items-center justify-center text-pine-800 group-hover:bg-pine-800 group-hover:text-white transition-colors duration-200 shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900 mt-6 group-hover:text-pine-700 transition-colors">
+              Montesorī skoliņa
+            </h3>
+<p class="text-sm text-charcoal/70 mt-3 leading-relaxed">
+              Attīstošas nodarbības bērniem, balstītas uz Marijas Montesorī pedagoģiskajiem principiem. Veicina patstāvību, loģisko domāšanu, radošumu un koncentrēšanos.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
+<span class="text-xs font-semibold text-pine-800">Grupās un individuāli</span>
+<span class="text-xs text-charcoal/50">Vecums: 1.5 - 7 gadi</span>
+</div>
+</article>
+<!-- Card 3: Psihologi -->
+<article class="p-8 rounded-2xl bg-linen-50 border border-linen-200 hover:border-pine-600/40 hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white border border-linen-200 flex items-center justify-center text-pine-800 group-hover:bg-pine-800 group-hover:text-white transition-colors duration-200 shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900 mt-6 group-hover:text-pine-700 transition-colors">
+              Bērnu un ģimenes psihologi
+            </h3>
+<p class="text-sm text-charcoal/70 mt-3 leading-relaxed">
+              Profesionāls atbalsts krīzes situācijās, uzvedības un saskarsmes grūtību risināšanā, attiecību veidošanā starp vecākiem un bērniem, kā arī pusaudžu vecumposma izaicinājumos.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
+<span class="text-xs font-semibold text-pine-800">Konsultācijas</span>
+<span class="text-xs text-charcoal/50">Bērniem &amp; Vecākiem</span>
+</div>
+</article>
+<!-- Card 4: Speciālais pedagogs & Logopēds -->
+<article class="p-8 rounded-2xl bg-linen-50 border border-linen-200 hover:border-pine-600/40 hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white border border-linen-200 flex items-center justify-center text-pine-800 group-hover:bg-pine-800 group-hover:text-white transition-colors duration-200 shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900 mt-6 group-hover:text-pine-700 transition-colors">
+              Speciālais pedagogs
+            </h3>
+<p class="text-sm text-charcoal/70 mt-3 leading-relaxed">
+              Palīdzība mācīšanās grūtību novēršanā, uzmanības un uztveres trenēšanā, kā arī atbalsts bērniem ar īpašām mācību vajadzībām un sagatavošanās skolai.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
+<span class="text-xs font-semibold text-pine-800">Individuāls plāns</span>
+<span class="text-xs text-charcoal/50">Regulāras nodarbības</span>
+</div>
+</article>
+<!-- Card 5: Vecāku atbalsts -->
+<article class="p-8 rounded-2xl bg-linen-50 border border-linen-200 hover:border-pine-600/40 hover:shadow-hover transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="w-12 h-12 rounded-xl bg-white border border-linen-200 flex items-center justify-center text-pine-800 group-hover:bg-pine-800 group-hover:text-white transition-colors duration-200 shadow-sm">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900 mt-6 group-hover:text-pine-700 transition-colors">
+              Vecāku sarunu grupas &amp; kursi
+            </h3>
+<p class="text-sm text-charcoal/70 mt-3 leading-relaxed">
+              Pieredzes apmaiņa un praktiski padomi par bērnu audzināšanu, robežu noteikšanu, emociju vadīšanu un mierīgas, atbalstošas mājas vides radīšanu.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
+<span class="text-xs font-semibold text-pine-800">Mazās grupas</span>
+<span class="text-xs text-charcoal/50">Vakaros &amp; Brīvdienās</span>
+</div>
+</article>
+<!-- Card 6: Konsultācijas & Sadarbība -->
+<article class="p-8 rounded-2xl bg-pine-800 text-white shadow-md flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-pine-700 border border-pine-600 flex items-center justify-center text-linen-100">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-white mt-6">
+              Pieteikties pirmajai sarunai
+            </h3>
+<p class="text-sm text-linen-200/90 mt-3 leading-relaxed">
+              Neesat pārliecināti, kurš virziens ir piemērotākais? Sazinieties ar mūsu koordinatoru, lai kopīgi izvērtētu situāciju un piemeklētu labāko speciālistu.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t border-pine-700 flex items-center justify-between">
+<a class="inline-flex items-center text-xs font-bold text-terracotta-500 hover:text-white uppercase tracking-wider transition-colors" href="#cenas-kontakti">
+              Rakstīt mums →
+            </a>
+<span class="text-xs text-linen-300">Atbildam 24h laikā</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: CoreServicesSection -->
+<!-- BEGIN: CulturalWisdomSection -->
+<section class="py-20 bg-linen-100/70 border-y border-linen-200" id="filozofija">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Philosophical Banner -->
+<div class="text-center space-y-4 mb-14">
+<span class="inline-block text-xs uppercase tracking-widest text-pine-700 font-bold bg-white px-3 py-1 rounded-full border border-linen-300/60 shadow-sm">
+          Mūsu saknes un simbolika
+        </span>
+<!-- Original site bold quote verbatim -->
+<h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-pine-900 leading-snug">
+          „Laima - Liktenis. Mūžs. Sakārtots, ritmisks laiks. Laime svētība, veiksme.”
+        </h2>
+<p class="max-w-3xl mx-auto text-charcoal/80 text-sm sm:text-base leading-relaxed text-balance pt-2">
+          Laimas galvenā izpausme sadarbībā ar Dievu ir cilvēku mūža darināšana, likšana, vēlēšana, lemšana. Laima tāpat kā Māra un Dievs ir neredzama, taču ļaužu iztēlē skatīta kā jauna, skaista sieviete, kuras izskats, cēlums, iznesība izraisa apbrīnu. Laimas likto mūžu latvieši pieņēmuši kā negrozāmu lēmumu. Laimas ziņā ir viss, kas saistīts ar mūžu, likteni, viņa ir arī bāreņu aizbildne, dod ļaudīm padomu un rāda pareizo ceļu uz veiksmi un labklājību.
+        </p>
+</div>
+<!-- Two Sacred Latvian Folk Symbols: Laimas zīme and Laimas slotiņa -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Symbol 1: Laimas Zīme -->
+<div class="bg-white rounded-2xl p-7 border border-linen-200 shadow-soft flex flex-col items-center text-center">
+<!-- Precise Chevron SVG representation -->
+<div class="w-24 h-16 flex items-center justify-center text-pine-800 mb-4">
+<svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" viewBox="0 0 100 60">
+<!-- Nested chevrons pointing downward -->
+<path d="M15 15 L50 45 L85 15"></path>
+<path d="M25 15 L50 38 L75 15"></path>
+<path d="M35 15 L50 31 L65 15"></path>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900">Laimas zīme</h3>
+<p class="text-xs uppercase font-semibold tracking-wider text-terracotta-600 mt-1">Mūžība un ritms</p>
+<p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+            Simbolizē mūžību un ritmu. Likteņa klātbūtni un svētību katram dzīves posmam.
+          </p>
+</div>
+<!-- Symbol 2: Laimas Slotiņa -->
+<div class="bg-white rounded-2xl p-7 border border-linen-200 shadow-soft flex flex-col items-center text-center">
+<!-- Precise Herringbone Broom SVG representation -->
+<div class="w-32 h-16 flex items-center justify-center text-pine-800 mb-4">
+<svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" viewBox="0 0 140 60">
+<!-- Center axis with herringbone slashes -->
+<line stroke-width="4" x1="10" x2="130" y1="30" y2="30"></line>
+<!-- Left side branches -->
+<line x1="20" x2="35" y1="12" y2="30"></line>
+<line x1="20" x2="35" y1="48" y2="30"></line>
+<line x1="38" x2="53" y1="12" y2="30"></line>
+<line x1="38" x2="53" y1="48" y2="30"></line>
+<!-- Vertical dividers -->
+<line stroke-width="4" x1="65" x2="65" y1="10" y2="50"></line>
+<line stroke-width="4" x1="75" x2="75" y1="10" y2="50"></line>
+<!-- Right side branches -->
+<line x1="102" x2="87" y1="12" y2="30"></line>
+<line x1="102" x2="87" y1="48" y2="30"></line>
+<line x1="120" x2="105" y1="12" y2="30"></line>
+<line x1="120" x2="105" y1="48" y2="30"></line>
+</svg>
+</div>
+<h3 class="text-xl font-serif font-bold text-pine-900">Laimas slotiņa</h3>
+<p class="text-xs uppercase font-semibold tracking-wider text-terracotta-600 mt-1">Aizsardzība un jauns sākums</p>
+<!-- Original explanation verbatim -->
+<p class="text-sm text-charcoal/75 mt-3 leading-relaxed">
+            It kā aizslauka nevēlamo un aizsargā no ļauna. Vertikālās svītras rakstā simbolizē sākumu un beigas - ir beidzies viens posms un sācies nākamais. Slīpās svītras aiz paralēlajām simbolizē jaunu ritumu. Tā kā priežu un egļu skujas ir mūžzaļas, arī Laima vienmēr ir blakus.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: CulturalWisdomSection -->
+<!-- BEGIN: BookingAndContactSection -->
+<section class="py-20 bg-white" id="cenas-kontakti">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-linen-100 rounded-3xl p-8 sm:p-12 border border-linen-200 shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left info: contacts & prices -->
+<div class="lg:col-span-6 space-y-6">
+<span class="text-xs uppercase tracking-widest text-terracotta-600 font-bold">Mēs jūs gaidām</span>
+<h2 class="text-3xl sm:text-4xl font-serif font-bold text-pine-900">
+              Sazinieties ar mums vai piesakiet konsultāciju
+            </h2>
+<p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Mūsu mājīgās telpas ir pielāgotas tam, lai gan bērns, gan pieaugušais justos brīvi, mierīgi un pieņemti.
+            </p>
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-pine-800 shadow-sm flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-bold text-pine-900">Adrese</h3>
+<p class="text-sm text-charcoal/70">Rīga, Klusais centrs / ērta sabiedriskā transporta satiksme</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-pine-800 shadow-sm flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-bold text-pine-900">Tālrunis</h3>
+<p class="text-sm text-charcoal/70">+371 29 123 456 (Zvani un WhatsApp)</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-pine-800 shadow-sm flex-shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-sm font-bold text-pine-900">Darba laiks</h3>
+<p class="text-sm text-charcoal/70">Pirmdiena - Piektdiena: 09:00 - 19:00</p>
+<p class="text-xs text-charcoal/60">Sestdienās pēc iepriekšēja pieraksta</p>
+</div>
+</div>
+</div>
+<!-- Price overview pill -->
+<div class="p-4 rounded-xl bg-white/70 border border-linen-200 mt-6 flex items-center justify-between">
+<div>
+<span class="text-xs uppercase font-bold text-pine-800">Cenu politika</span>
+<p class="text-xs text-charcoal/70">Konsultācijas un nodarbības no 35 € / sesija</p>
+</div>
+<a class="text-xs font-bold text-terracotta-600 hover:underline" href="#cenas">Skatīt cenrādi</a>
+</div>
+</div>
+<!-- Right Booking form -->
+<div class="lg:col-span-6 bg-white p-7 sm:p-9 rounded-2xl border border-linen-200 shadow-soft" id="pieteikt">
+<h3 class="text-xl font-serif font-bold text-pine-900 mb-2">Pieteikt konsultāciju vai nodarbību</h3>
+<p class="text-xs text-charcoal/70 mb-6">Aizpildiet īso formu un mēs ar jums sazināsimies tuvākajā laikā.</p>
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<div>
+<label class="block text-xs font-semibold text-charcoal/80 mb-1">Vārds un Uzvārds</label>
+<input class="w-full text-sm rounded-xl border-linen-300 focus:border-pine-700 focus:ring-pine-700 bg-linen-50/50 py-2.5 px-3.5" placeholder="Jūsu vārds" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold text-charcoal/80 mb-1">Tālruņa numurs</label>
+<input class="w-full text-sm rounded-xl border-linen-300 focus:border-pine-700 focus:ring-pine-700 bg-linen-50/50 py-2.5 px-3.5" placeholder="+371 ..." type="tel">
+</div>
+<div>
+<label class="block text-xs font-semibold text-charcoal/80 mb-1">E-pasts</label>
+<input class="w-full text-sm rounded-xl border-linen-300 focus:border-pine-700 focus:ring-pine-700 bg-linen-50/50 py-2.5 px-3.5" placeholder="vards@epasts.lv" type="email">
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-charcoal/80 mb-1">Interesējošais pakalpojums</label>
+<select class="w-full text-sm rounded-xl border-linen-300 focus:border-pine-700 focus:ring-pine-700 bg-linen-50/50 py-2.5 px-3.5 text-charcoal/80">
+<option>Smilšu spēles terapija</option>
+<option>Montesorī nodarbības</option>
+<option>Bērnu / pusaudžu psihologs</option>
+<option>Speciālais pedagogs</option>
+<option>Konsultācija vecākiem</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-charcoal/80 mb-1">Komentārs vai jautājums (pēc izvēles)</label>
+<textarea class="w-full text-sm rounded-xl border-linen-300 focus:border-pine-700 focus:ring-pine-700 bg-linen-50/50 py-2.5 px-3.5" placeholder="Bērna vecums, vēlamie laiki vai īss situācijas apraksts..." rows="3"></textarea>
+</div>
+<button class="w-full py-3.5 px-4 rounded-xl bg-pine-800 hover:bg-pine-700 text-white font-semibold text-sm shadow-md transition duration-200" type="submit">
+                Nosūtīt pieteikumu
+              </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: BookingAndContactSection -->
+<!-- BEGIN: MainFooter -->
+<footer class="bg-pine-900 text-linen-100 pt-16 pb-12 border-t border-pine-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-pine-800/80">
+<!-- Brand & Concept -->
+<div class="md:col-span-5 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 text-linen-100"><img src="https://lh3.googleusercontent.com/aida/AEtjO1UO48sRUXiZEdIIZyahg10XhP4fO9UOxylmAQWoOVF3JY0rhH0_xfhSZ_Wf2xy7q9AoPALvGfD3qo5aG3Jmjj8UiedBniSwDHhEEwlrPk3NlMXhraLLJPFcfWlPcIaLRFekQEBvskMP7nNd_4hMtVFD2MmD5u-DM1Q0lTtDZfZHN0zFQrpFLqI60V9GuJ_Cnub78hqhEJlI2mmmlMh-g6ntUxORjIwHJs-7ikcf_CodphzyQZ9wtKEBn-8" alt="Laimas House Logo" class="w-full h-full object-contain brightness-0 invert"></div>
+<div>
+<span class="font-serif text-2xl font-bold tracking-wider block leading-none text-white">LAIMAS</span>
+<span class="text-[9px] uppercase tracking-widest text-linen-300 font-medium">Atbalsta un attīstības centrs ģimenēm</span>
+</div>
+</div>
+<p class="text-xs text-linen-200/80 leading-relaxed max-w-sm">
+            Mūsu mērķis ir sniegt drošu, profesionālu un iejūtīgu atbalstu, lai bērniem un vecākiem pietiktu gudrības un dzīvesprieka katrā dzīves posmā.
+          </p>
+</div>
+<!-- Quick Links -->
+<div class="md:col-span-3 space-y-3">
+<h4 class="text-xs uppercase font-bold tracking-widest text-linen-300">Sadaļas</h4>
+<ul class="space-y-2 text-xs text-linen-200/80">
+<li class=""><a class="hover:text-white transition-colors" href="#sakums">Sākums</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#pakalpojumi">Speciālisti un psihologi</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#pakalpojumi">Smilšu terapija</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#pakalpojumi">Montesorī skoliņa</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#filozofija">Laimas zīmes skaidrojums</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="#cenas-kontakti">Cenas un norēķini</a></li>
+</ul>
+</div>
+<!-- Contact summary -->
+<div class="md:col-span-4 space-y-3">
+<h4 class="text-xs uppercase font-bold tracking-widest text-linen-300">Kontakti</h4>
+<p class="text-xs text-linen-200/80">Tālrunis: +371 29 123 456</p>
+<p class="text-xs text-linen-200/80">E-pasts: info@laimas.lv</p>
+<p class="text-xs text-linen-200/80">Adrese: Rīga, Latvija</p>
+<p class="text-xs text-linen-200/80">Darba dienās: 09:00 - 19:00</p>
+</div>
+</div>
+<!-- Copyright Section (Maintains authentic original copyright signature) -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-linen-300/70">
+<p class="">Autortiesības www.laimas.lv © 2026</p>
+<p class="mt-2 sm:mt-0">Atbalsta un attīstības centrs ģimenēm "LAIMAS". Visas tiesības aizsargātas.</p>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+
+
+</body></html>
