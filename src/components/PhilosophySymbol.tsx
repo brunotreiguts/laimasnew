@@ -39,7 +39,7 @@ export function PhilosophySymbol({ variant, name, subtitle, description }: Props
         <SymbolIcon variant={variant} />
       </div>
       <h3 className="text-xl font-serif font-bold text-pine-900">{name}</h3>
-      <p className="text-xs uppercase font-semibold tracking-wider text-terracotta-600 mt-1">{subtitle}</p>
+      <p className="text-xs uppercase font-semibold tracking-wider text-terracotta-700 mt-1">{subtitle}</p>
       <p className="text-sm text-charcoal/75 mt-3 leading-relaxed">{description}</p>
     </div>
   )

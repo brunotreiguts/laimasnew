@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { Cinzel, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
@@ -36,6 +37,22 @@ type Props = {
   params: Promise<{ locale: string }>
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale: rawLocale } = await params
+  if (!isLocale(rawLocale)) notFound()
+  const locale: Locale = rawLocale
+
+  const messages = getMessages(locale)
+
+  return {
+    title: {
+      template: `%s — LAIMAS`,
+      default: `LAIMAS — ${messages.nav.tagline}`,
+    },
+    description: messages.footer.tagline,
+  }
+}
+
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale: rawLocale } = await params
   if (!isLocale(rawLocale)) notFound()
@@ -69,7 +86,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           navLabels={navLabels}
           messages={messages}
         />
-        {children}
+        <main>{children}</main>
         <Footer
           locale={locale}
           navLabels={navLabels}
