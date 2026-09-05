@@ -11,12 +11,14 @@ import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { PricingItems } from './collections/PricingItems'
 import { Bookings } from './collections/Bookings'
+import { Specialists } from './collections/Specialists'
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
 import { ServicesPage } from './globals/ServicesPage'
 import { ContactPage } from './globals/ContactPage'
 import { PricingPage } from './globals/PricingPage'
+import { SpecialistsPage } from './globals/SpecialistsPage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,8 +45,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Services, PricingItems, Bookings],
-  globals: [SiteSettings, HomePage, AboutPage, ServicesPage, ContactPage, PricingPage],
+  collections: [Users, Media, Services, PricingItems, Bookings, Specialists],
+  globals: [SiteSettings, HomePage, AboutPage, ServicesPage, ContactPage, PricingPage, SpecialistsPage],
   localization: {
     locales: ['lv', 'en'],
     defaultLocale: 'lv',
