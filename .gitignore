@@ -33,3 +33,7 @@ yarn-error.log*
 
 .vercel
 .env*
+
+# IDE / local tooling
+.idea/
+.codegraph/
