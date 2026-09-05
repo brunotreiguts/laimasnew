@@ -4,7 +4,8 @@
   },
   "nav": {
     "cta": "Book an appointment",
-    "tagline": "Support and development centre for families"
+    "tagline": "Support and development centre for families",
+    "menu": "Menu"
   },
   "bookingForm": {
     "title": "Book a consultation or session",
