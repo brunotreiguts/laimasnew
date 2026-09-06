@@ -14,12 +14,9 @@ test.describe('Frontend', () => {
     )
   })
 
-  test('english locale renders the real home page', async ({ page }) => {
-    await page.goto('http://localhost:3000/en')
+  test('the disabled /en locale redirects to its /lv equivalent, not a 404', async ({ page }) => {
+    await page.goto('http://localhost:3000/en/cenas')
 
-    const heading = page.locator('h1').first()
-    await expect(heading).toHaveText(
-      'A place for children and families to grow in joy and harmony',
-    )
+    await expect(page).toHaveURL('http://localhost:3000/lv/cenas')
   })
 })

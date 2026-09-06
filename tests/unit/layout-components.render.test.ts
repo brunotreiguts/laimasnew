@@ -47,18 +47,17 @@ describe('layout components render without runtime errors', () => {
     )
     expect(html).toContain('LAIMAS')
     expect(html).toContain('Pieteikt vizīti') // messages.nav.cta from lv.json
-    expect(html).toContain('EN') // language switch link
   })
 
-  it('renders Nav for en locale using real messages', () => {
+  it('does not render a language switcher (English is disabled)', () => {
     const html = renderToStaticMarkup(
       React.createElement(Nav, {
-        locale: 'en',
+        locale: 'lv',
         navLabels,
-        messages: getMessages('en'),
+        messages: getMessages('lv'),
       }),
     )
-    expect(html).toContain('LV') // language switch link
+    expect(html).not.toContain('>EN<')
   })
 
   it('renders Footer using real messages', () => {
