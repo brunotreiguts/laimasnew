@@ -37,3 +37,6 @@ yarn-error.log*
 # IDE / local tooling
 .idea/
 .codegraph/
+
+# Local backups (database dumps, blob files) — contain PII and credential hashes
+/backups/
