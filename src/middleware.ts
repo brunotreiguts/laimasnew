@@ -8,13 +8,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  const [, maybeLocale] = pathname.split('/')
+  const [, maybeLocale, ...rest] = pathname.split('/')
   if (isLocale(maybeLocale)) {
     return NextResponse.next()
   }
 
+  // Strip a disabled/removed locale prefix (e.g. old /en links) instead of
+  // doubling it up under the default locale.
+  const remainder = maybeLocale === 'en' ? `/${rest.join('/')}` : pathname
+
   const url = request.nextUrl.clone()
-  url.pathname = `/${defaultLocale}${pathname === '/' ? '' : pathname}`
+  url.pathname = `/${defaultLocale}${remainder === '/' ? '' : remainder}`
   return NextResponse.redirect(url)
 }
 

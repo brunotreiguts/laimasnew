@@ -13,6 +13,7 @@ describe('isLocale', () => {
     expect(isLocale('de')).toBe(false)
     expect(isLocale('')).toBe(false)
     expect(isLocale('LV')).toBe(false) // case-sensitive
+    expect(isLocale('en')).toBe(false) // English is currently disabled
   })
 
   it('has a default locale that is itself valid', () => {

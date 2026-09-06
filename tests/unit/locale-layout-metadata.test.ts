@@ -26,12 +26,10 @@ describe('locale layout generateMetadata', () => {
     expect(metadata.description).toBe(messages.footer.tagline)
   })
 
-  it('builds locale-specific metadata for en', async () => {
-    const metadata = await generateMetadata({ children: null, params: Promise.resolve({ locale: 'en' }) })
-    const messages = getMessages('en')
-
-    expect((metadata.title as { default: string }).default).toBe(`LAIMAS — ${messages.nav.tagline}`)
-    expect(metadata.description).toBe(messages.footer.tagline)
+  it('404s for the disabled English locale', async () => {
+    await expect(
+      generateMetadata({ children: null, params: Promise.resolve({ locale: 'en' }) }),
+    ).rejects.toThrow()
   })
 
   it('404s for an unsupported locale', async () => {

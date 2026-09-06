@@ -18,7 +18,7 @@ const services = [
   { id: 2, title: 'Group session' },
 ]
 
-const messages = getMessages('en').bookingForm
+const messages = getMessages('lv').bookingForm
 
 function fillForm() {
   fireEvent.change(screen.getByLabelText(messages.name), { target: { value: 'Jane Doe' } })
