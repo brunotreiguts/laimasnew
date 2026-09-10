@@ -23,5 +23,8 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico|icon.svg).*)'],
+  // Skip _next assets and any static file (has a dot in its last segment,
+  // e.g. favicon.ico, icon.svg, waze-icon.png, robots.txt) — only page
+  // routes need the locale-prefix redirect.
+  matcher: ['/((?!_next|.*\\..*).*)'],
 }

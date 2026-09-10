@@ -1,14 +1,16 @@
-import { whatsappLink } from '../lib/links'
+import { whatsappLink, wazeLink } from '../lib/links'
 import { WhatsAppIcon } from './WhatsAppIcon'
+import { WazeIcon } from './WazeIcon'
 
 type Props = {
   phone: string
   email: string
   hoursLabel: string
   locationLabel: string
+  address: string
 }
 
-export function TopUtilityBar({ phone, email, hoursLabel, locationLabel }: Props) {
+export function TopUtilityBar({ phone, email, hoursLabel, locationLabel, address }: Props) {
   return (
     <header className="border-b border-linen-200 bg-linen-100/80 backdrop-blur-md text-xs font-medium text-pine-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
@@ -25,6 +27,15 @@ export function TopUtilityBar({ phone, email, hoursLabel, locationLabel }: Props
               className="text-[#25D366] hover:opacity-80 transition-opacity"
             >
               <WhatsAppIcon className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={wazeLink(address)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Waze"
+              className="hover:opacity-80 transition-opacity"
+            >
+              <WazeIcon className="w-3.5 h-3.5" />
             </a>
           </div>
           <a className="hidden sm:inline hover:text-pine-900 transition-colors" href={`mailto:${email}`}>
