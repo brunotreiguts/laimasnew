@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { Cinzel, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { getMessages } from '../../../i18n/getMessages'
 import { getPayloadClient } from '../../../lib/payload'
@@ -96,6 +97,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           messages={messages}
         />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   )
 }
