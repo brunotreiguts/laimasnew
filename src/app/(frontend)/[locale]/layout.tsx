@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
 import { Cinzel, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { getMessages } from '../../../i18n/getMessages'
 import { getPayloadClient } from '../../../lib/payload'
@@ -95,6 +96,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           address={siteSettings.address}
           messages={messages}
         />
+        <Analytics />
       </body>
     </html>
   )
