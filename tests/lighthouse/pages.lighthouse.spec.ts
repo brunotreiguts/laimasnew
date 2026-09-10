@@ -18,9 +18,9 @@ const THRESHOLDS = {
 }
 
 const pages = [
-  { path: '/lv', name: 'homepage' },
-  { path: '/lv/specialisti', name: 'specialists list' },
-  { path: '/lv/cenas', name: 'pricing page' },
+  { path: '/', name: 'homepage' },
+  { path: '/specialisti', name: 'specialists list' },
+  { path: '/cenas', name: 'pricing page' },
 ]
 
 for (const { path, name } of pages) {

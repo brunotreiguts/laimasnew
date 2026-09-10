@@ -98,7 +98,7 @@ export default async function HomePage({ params }: Props) {
                   description={service.description}
                   formatLabel={service.formatLabel ?? undefined}
                   durationLabel={service.durationLabel ?? undefined}
-                  href={pagePath ? `/${locale}/${pagePath}` : undefined}
+                  href={pagePath ? `/${pagePath}` : undefined}
                 />
               )
             })}

@@ -2,12 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import type { Locale } from '../i18n/locales'
 import type { Messages } from '../i18n/getMessages'
 import { Logo } from './Logo'
 
 type Props = {
-  locale: Locale
   navLabels: {
     home: string
     services: string
@@ -21,24 +19,24 @@ type Props = {
   messages: Messages
 }
 
-export function Nav({ locale, navLabels, messages }: Props) {
+export function Nav({ navLabels, messages }: Props) {
   const [isOpen, setIsOpen] = useState(false)
 
   const links = [
-    { href: `/${locale}/specialisti`, label: navLabels.services },
-    { href: `/${locale}/psihologi`, label: navLabels.psychologists },
-    { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
-    { href: `/${locale}/montesori-skolina`, label: navLabels.montessori },
-    { href: `/${locale}/specialais-pedagogs`, label: navLabels.specialEducation },
-    { href: `/${locale}/cenas`, label: navLabels.pricing },
-    { href: `/${locale}#kontakti`, label: navLabels.contact },
+    { href: '/specialisti', label: navLabels.services },
+    { href: '/psihologi', label: navLabels.psychologists },
+    { href: '/smilsu-terapija', label: navLabels.sandTherapy },
+    { href: '/montesori-skolina', label: navLabels.montessori },
+    { href: '/specialais-pedagogs', label: navLabels.specialEducation },
+    { href: '/cenas', label: navLabels.pricing },
+    { href: '/#kontakti', label: navLabels.contact },
   ]
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-linen-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24">
-          <Link href={`/${locale}`} onClick={() => setIsOpen(false)}>
+          <Link href="/" onClick={() => setIsOpen(false)}>
             <Logo variant="light" tagline={messages.nav.tagline} />
           </Link>
           <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 translate-y-4">
@@ -50,7 +48,7 @@ export function Nav({ locale, navLabels, messages }: Props) {
           </div>
           <div className="hidden xl:flex items-center gap-3">
             <Link
-              href={`/${locale}#kontakti`}
+              href="/#kontakti"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all translate-y-4"
             >
               {messages.nav.cta}
@@ -87,7 +85,7 @@ export function Nav({ locale, navLabels, messages }: Props) {
             ))}
             <div className="flex items-center gap-3 pt-4">
               <Link
-                href={`/${locale}#kontakti`}
+                href="/#kontakti"
                 onClick={() => setIsOpen(false)}
                 className="inline-flex items-center justify-center flex-1 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all"
               >
