@@ -27,8 +27,10 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Skip _next assets and any static file (has a dot in its last segment,
-  // e.g. favicon.ico, icon.svg, waze-icon.png, robots.txt) — only page
-  // routes need locale handling.
-  matcher: ['/((?!_next|.*\\..*).*)'],
+  // Skip _next assets, any static file (has a dot in its last segment, e.g.
+  // favicon.ico, icon.svg, waze-icon.png, robots.txt), and Next's generated
+  // opengraph-image/twitter-image routes (served without a file extension,
+  // so the dot check above doesn't catch them) — only page routes need
+  // locale handling.
+  matcher: ['/((?!_next|opengraph-image|twitter-image|.*\\..*).*)'],
 }

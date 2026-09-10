@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../lib/payload'
 import type { Locale } from '../i18n/locales'
@@ -8,15 +9,24 @@ type Props = {
   icon: Service['icon']
 }
 
+// Shared by generateMetadata and the page component (via the four
+// icon-specific routes) so switching locale/icon doesn't re-run the same
+// Payload query twice per request.
+export const getServiceByIcon = cache(async (locale: Locale, icon: Service['icon']) => {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'services',
+    locale,
+    where: { icon: { equals: icon } },
+    limit: 1,
+  })
+  return docs[0]
+})
+
 export async function ServiceDetailContent({ locale, icon }: Props) {
   const payload = await getPayloadClient()
-  const [{ docs }, { docs: specialists }] = await Promise.all([
-    payload.find({
-      collection: 'services',
-      locale,
-      where: { icon: { equals: icon } },
-      limit: 1,
-    }),
+  const [service, { docs: specialists }] = await Promise.all([
+    getServiceByIcon(locale, icon),
     payload.find({
       collection: 'specialists',
       locale,
@@ -26,7 +36,6 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
       depth: 1,
     }),
   ])
-  const service = docs[0]
   if (!service) notFound()
 
   return (
