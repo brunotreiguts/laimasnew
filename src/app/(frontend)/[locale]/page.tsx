@@ -6,8 +6,9 @@ import { ServiceCard } from '../../../components/ServiceCard'
 import { PhilosophySymbol } from '../../../components/PhilosophySymbol'
 import { BookingForm } from '../../../components/BookingForm'
 import { WhatsAppIcon } from '../../../components/WhatsAppIcon'
+import { WazeIcon } from '../../../components/WazeIcon'
 import { LatvianSignWatermark } from '../../../components/LatvianSignWatermark'
-import { whatsappLink, mapsLink } from '../../../lib/links'
+import { whatsappLink, mapsLink, wazeLink } from '../../../lib/links'
 
 const MAP_ADDRESS = 'Meža iela 4, Rīga, LV-1046'
 
@@ -151,14 +152,25 @@ export default async function HomePage({ params }: Props) {
                     <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
                       {messages.contactSection.addressLabel}
                     </span>
-                    <a
-                      href={mapsLink(MAP_ADDRESS)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-charcoal/80 hover:text-pine-800 transition-colors"
-                    >
-                      {siteSettings.address}
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={mapsLink(MAP_ADDRESS)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-charcoal/80 hover:text-pine-800 transition-colors"
+                      >
+                        {siteSettings.address}
+                      </a>
+                      <a
+                        href={wazeLink(MAP_ADDRESS)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Waze"
+                        className="hover:opacity-80 transition-opacity shrink-0"
+                      >
+                        <WazeIcon className="w-4 h-4" />
+                      </a>
+                    </div>
                   </div>
                   <div>
                     <span className="block text-xs font-semibold uppercase tracking-wide text-pine-800">
