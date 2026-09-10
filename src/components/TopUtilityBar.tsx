@@ -33,7 +33,7 @@ export function TopUtilityBar({ phone, email, hoursLabel, locationLabel, address
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Waze"
-              className="hover:opacity-80 transition-opacity"
+              className="sm:hidden hover:opacity-80 transition-opacity"
             >
               <WazeIcon className="w-3.5 h-3.5" />
             </a>
