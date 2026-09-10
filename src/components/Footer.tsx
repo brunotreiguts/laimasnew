@@ -49,7 +49,7 @@ export function Footer({ navLabels, phone, email, address, messages }: Props) {
             <p className="text-xs text-linen-200/80 leading-relaxed max-w-sm">{messages.footer.tagline}</p>
           </div>
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.sections}</h4>
+            <h2 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.sections}</h2>
             <ul className="space-y-2 text-xs text-linen-200/80">
               {links.map((link) => (
                 <li key={link.href}>
@@ -78,7 +78,7 @@ export function Footer({ navLabels, phone, email, address, messages }: Props) {
             </ul>
           </div>
           <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.contacts}</h4>
+            <h2 className="text-xs uppercase font-bold tracking-widest text-linen-300">{messages.footer.contacts}</h2>
             <div className="flex items-center gap-2">
               <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-xs text-linen-200/80 hover:text-white transition-colors">
                 {phone}

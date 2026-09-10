@@ -21,7 +21,7 @@ function CardContent({ title, description, formatLabel, durationLabel }: Omit<Pr
       {(formatLabel || durationLabel) && (
         <div className="mt-6 pt-4 border-t border-linen-200 flex items-center justify-between">
           {formatLabel && <span className="text-xs font-semibold text-pine-800">{formatLabel}</span>}
-          {durationLabel && <span className="text-xs text-charcoal/50">{durationLabel}</span>}
+          {durationLabel && <span className="text-xs text-charcoal/70">{durationLabel}</span>}
         </div>
       )}
     </>

@@ -49,7 +49,7 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
               <span className="text-sm font-semibold text-pine-800">{service.formatLabel}</span>
             )}
             {service.durationLabel && (
-              <span className="text-sm text-charcoal/50">{service.durationLabel}</span>
+              <span className="text-sm text-charcoal/70">{service.durationLabel}</span>
             )}
           </div>
         )}
