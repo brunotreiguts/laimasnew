@@ -89,6 +89,8 @@ export default async function LocaleLayout({ children, params }: Props) {
     telephone: siteSettings.phone,
     email: siteSettings.email,
     address: siteSettings.address,
+    logo: `${SITE_URL}/logo.png`,
+    image: `${SITE_URL}/logo.png`,
     sameAs: [whatsappLink(siteSettings.phone)],
   }
 
