@@ -1,10 +1,27 @@
+import type { Metadata } from 'next'
 import { isLocale, type Locale } from '../../../../i18n/locales'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../../lib/payload'
 import { SpecialistCard } from '../../../../components/SpecialistCard'
+import { buildSocialMetadata } from '../../../../lib/seo'
 
 type Props = {
   params: Promise<{ locale: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale: rawLocale } = await params
+  if (!isLocale(rawLocale)) notFound()
+  const locale: Locale = rawLocale
+
+  const payload = await getPayloadClient()
+  const specialistsPage = await payload.findGlobal({ slug: 'specialists-page', locale })
+
+  return {
+    title: specialistsPage.heading,
+    description: specialistsPage.introText,
+    ...buildSocialMetadata(specialistsPage.heading, specialistsPage.introText),
+  }
 }
 
 export default async function SpecialistsPage({ params }: Props) {

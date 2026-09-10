@@ -6,6 +6,9 @@ import { Analytics } from '@vercel/analytics/next'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { getMessages } from '../../../i18n/getMessages'
 import { getPayloadClient } from '../../../lib/payload'
+import { whatsappLink } from '../../../lib/links'
+import { SITE_URL } from '../../../lib/site'
+import { buildSocialMetadata } from '../../../lib/seo'
 import { TopUtilityBar } from '../../../components/TopUtilityBar'
 import { Nav } from '../../../components/Nav'
 import { Footer } from '../../../components/Footer'
@@ -44,13 +47,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale: Locale = rawLocale
 
   const messages = getMessages(locale)
+  const title = `LAIMAS — ${messages.nav.tagline}`
+  const description = messages.footer.tagline
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
       template: `%s — LAIMAS`,
-      default: `LAIMAS — ${messages.nav.tagline}`,
+      default: title,
     },
-    description: messages.footer.tagline,
+    description,
+    ...buildSocialMetadata(title, description),
   }
 }
 
@@ -73,9 +80,25 @@ export default async function LocaleLayout({ children, params }: Props) {
     contact: siteSettings.navLabels.contact,
   }
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'LAIMAS',
+    description: messages.footer.tagline,
+    url: SITE_URL,
+    telephone: siteSettings.phone,
+    email: siteSettings.email,
+    address: siteSettings.address,
+    sameAs: [whatsappLink(siteSettings.phone)],
+  }
+
   return (
     <html lang={locale} className={`${cinzel.variable} ${ebGaramond.variable} ${plusJakartaSans.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
         <TopUtilityBar
           phone={siteSettings.phone}
           email={siteSettings.email}
