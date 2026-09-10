@@ -9,22 +9,26 @@ export function middleware(request: NextRequest) {
   }
 
   const [, maybeLocale, ...rest] = pathname.split('/')
-  if (isLocale(maybeLocale)) {
-    return NextResponse.next()
+
+  // Collapse locale-prefixed URLs (old indexed /lv/... links, disabled
+  // /en/... links) down to the bare path — the locale segment is served
+  // from internally, not exposed in the public URL.
+  if (isLocale(maybeLocale) || maybeLocale === 'en') {
+    const url = request.nextUrl.clone()
+    url.pathname = `/${rest.join('/')}`
+    return NextResponse.redirect(url, 308)
   }
 
-  // Strip a disabled/removed locale prefix (e.g. old /en links) instead of
-  // doubling it up under the default locale.
-  const remainder = maybeLocale === 'en' ? `/${rest.join('/')}` : pathname
-
+  // Serve every bare path from the default locale's route tree without
+  // exposing the locale segment in the URL.
   const url = request.nextUrl.clone()
-  url.pathname = `/${defaultLocale}${remainder === '/' ? '' : remainder}`
-  return NextResponse.redirect(url)
+  url.pathname = `/${defaultLocale}${pathname === '/' ? '' : pathname}`
+  return NextResponse.rewrite(url)
 }
 
 export const config = {
   // Skip _next assets and any static file (has a dot in its last segment,
   // e.g. favicon.ico, icon.svg, waze-icon.png, robots.txt) — only page
-  // routes need the locale-prefix redirect.
+  // routes need locale handling.
   matcher: ['/((?!_next|.*\\..*).*)'],
 }

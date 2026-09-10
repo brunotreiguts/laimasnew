@@ -28,7 +28,6 @@ const navLabels = {
 function renderFooter() {
   return render(
     React.createElement(Footer, {
-      locale: 'lv',
       navLabels,
       phone: '+371 28356402',
       email: 'info@laimas.lv',
@@ -45,7 +44,7 @@ describe('Footer home link', () => {
   })
 
   it('scrolls to top instead of navigating when already on the home page', () => {
-    mockUsePathname.mockReturnValue('/lv')
+    mockUsePathname.mockReturnValue('/')
     const scrollTo = vi.fn()
     window.scrollTo = scrollTo
 
@@ -59,7 +58,7 @@ describe('Footer home link', () => {
   })
 
   it('does not intercept the click when on a different page (lets normal navigation happen)', () => {
-    mockUsePathname.mockReturnValue('/lv/cenas')
+    mockUsePathname.mockReturnValue('/cenas')
     const scrollTo = vi.fn()
     window.scrollTo = scrollTo
 
@@ -72,10 +71,10 @@ describe('Footer home link', () => {
   })
 
   it('every other footer link still points to its real href', () => {
-    mockUsePathname.mockReturnValue('/lv')
+    mockUsePathname.mockReturnValue('/')
     renderFooter()
     // "Kontakti" also appears as the contacts-column heading, so scope to the link role.
-    expect(screen.getByRole('link', { name: 'Cenas' }).getAttribute('href')).toBe('/lv/cenas')
-    expect(screen.getByRole('link', { name: 'Kontakti' }).getAttribute('href')).toBe('/lv#kontakti')
+    expect(screen.getByRole('link', { name: 'Cenas' }).getAttribute('href')).toBe('/cenas')
+    expect(screen.getByRole('link', { name: 'Kontakti' }).getAttribute('href')).toBe('/#kontakti')
   })
 })

@@ -40,7 +40,6 @@ describe('layout components render without runtime errors', () => {
   it('renders Nav for lv locale using real messages', () => {
     const html = renderToStaticMarkup(
       React.createElement(Nav, {
-        locale: 'lv',
         navLabels,
         messages: getMessages('lv'),
       }),
@@ -52,7 +51,6 @@ describe('layout components render without runtime errors', () => {
   it('does not render a language switcher (English is disabled)', () => {
     const html = renderToStaticMarkup(
       React.createElement(Nav, {
-        locale: 'lv',
         navLabels,
         messages: getMessages('lv'),
       }),
@@ -63,7 +61,6 @@ describe('layout components render without runtime errors', () => {
   it('renders Footer using real messages', () => {
     const html = renderToStaticMarkup(
       React.createElement(Footer, {
-        locale: 'lv',
         navLabels,
         phone: '+371 20 000 000',
         email: 'info@laimas.lv',

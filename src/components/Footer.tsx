@@ -2,14 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import type { Locale } from '../i18n/locales'
 import type { Messages } from '../i18n/getMessages'
 import { Logo } from './Logo'
 import { WhatsAppIcon } from './WhatsAppIcon'
 import { whatsappLink, mapsLink } from '../lib/links'
 
 type Props = {
-  locale: Locale
   navLabels: {
     home: string
     services: string
@@ -26,20 +24,20 @@ type Props = {
   messages: Messages
 }
 
-export function Footer({ locale, navLabels, phone, email, address, messages }: Props) {
+export function Footer({ navLabels, phone, email, address, messages }: Props) {
   const pathname = usePathname()
-  const homeHref = `/${locale}`
+  const homeHref = '/'
   const isHome = pathname === homeHref
 
   const links = [
     { href: homeHref, label: navLabels.home },
-    { href: `/${locale}/specialisti`, label: navLabels.services },
-    { href: `/${locale}/psihologi`, label: navLabels.psychologists },
-    { href: `/${locale}/smilsu-terapija`, label: navLabels.sandTherapy },
-    { href: `/${locale}/montesori-skolina`, label: navLabels.montessori },
-    { href: `/${locale}/specialais-pedagogs`, label: navLabels.specialEducation },
-    { href: `/${locale}/cenas`, label: navLabels.pricing },
-    { href: `/${locale}#kontakti`, label: navLabels.contact },
+    { href: '/specialisti', label: navLabels.services },
+    { href: '/psihologi', label: navLabels.psychologists },
+    { href: '/smilsu-terapija', label: navLabels.sandTherapy },
+    { href: '/montesori-skolina', label: navLabels.montessori },
+    { href: '/specialais-pedagogs', label: navLabels.specialEducation },
+    { href: '/cenas', label: navLabels.pricing },
+    { href: '/#kontakti', label: navLabels.contact },
   ]
 
   return (
