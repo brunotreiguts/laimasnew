@@ -80,7 +80,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           email={siteSettings.email}
           hoursLabel={siteSettings.hoursLabel}
           locationLabel={messages.topBar.location}
-          address={siteSettings.address}
         />
         <Nav
           locale={locale}

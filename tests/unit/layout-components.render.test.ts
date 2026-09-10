@@ -31,12 +31,10 @@ describe('layout components render without runtime errors', () => {
         email: 'info@laimas.lv',
         hoursLabel: 'P.-Pt. 9:00-18:00',
         locationLabel: 'Rīga, Latvija',
-        address: 'Meža iela 4, Rīga, LV-1046',
       }),
     )
     expect(html).toContain('tel:+37120000000')
     expect(html).toContain('info@laimas.lv')
-    expect(html).toContain('waze.com')
   })
 
   it('renders Nav for lv locale using real messages', () => {
