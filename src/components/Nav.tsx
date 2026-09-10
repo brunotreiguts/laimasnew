@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import type { Messages } from '../i18n/getMessages'
 import { Logo } from './Logo'
@@ -32,6 +32,19 @@ export function Nav({ navLabels, messages }: Props) {
     { href: '/#kontakti', label: navLabels.contact },
   ]
 
+  // A same-page "/#kontakti" link only auto-scrolls the first time — once the
+  // URL already ends in that hash, clicking it again doesn't fire a
+  // hash-change event, so nothing re-scrolls even after scrolling away.
+  // Scroll manually whenever we're already on the home page.
+  function handleContactClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (window.location.pathname === '/') {
+      event.preventDefault()
+      document.getElementById('kontakti')?.scrollIntoView({ behavior: 'smooth' })
+      window.history.replaceState(null, '', '/#kontakti')
+    }
+    setIsOpen(false)
+  }
+
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-linen-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,7 +54,12 @@ export function Nav({ navLabels, messages }: Props) {
           </Link>
           <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 translate-y-4">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-pine-800 transition-colors">
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={link.href === '/#kontakti' ? handleContactClick : undefined}
+                className="hover:text-pine-800 transition-colors"
+              >
                 {link.label}
               </Link>
             ))}
@@ -49,6 +67,7 @@ export function Nav({ navLabels, messages }: Props) {
           <div className="hidden xl:flex items-center gap-3">
             <Link
               href="/#kontakti"
+              onClick={handleContactClick}
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all translate-y-4"
             >
               {messages.nav.cta}
@@ -77,7 +96,7 @@ export function Nav({ navLabels, messages }: Props) {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setIsOpen(false)}
+                onClick={link.href === '/#kontakti' ? handleContactClick : () => setIsOpen(false)}
                 className="py-2.5 border-b border-linen-200 hover:text-pine-800 transition-colors"
               >
                 {link.label}
@@ -86,7 +105,7 @@ export function Nav({ navLabels, messages }: Props) {
             <div className="flex items-center gap-3 pt-4">
               <Link
                 href="/#kontakti"
-                onClick={() => setIsOpen(false)}
+                onClick={handleContactClick}
                 className="inline-flex items-center justify-center flex-1 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all"
               >
                 {messages.nav.cta}

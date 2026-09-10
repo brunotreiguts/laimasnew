@@ -59,6 +59,14 @@ export function Footer({ navLabels, phone, email, address, messages }: Props) {
                       if (link.href === homeHref && isHome) {
                         e.preventDefault()
                         window.scrollTo({ top: 0, behavior: 'smooth' })
+                      } else if (link.href === '/#kontakti' && isHome) {
+                        // A same-page "/#kontakti" link only auto-scrolls the
+                        // first time — once the URL already ends in that
+                        // hash, clicking it again doesn't fire a hash-change
+                        // event, so nothing re-scrolls. Scroll manually.
+                        e.preventDefault()
+                        document.getElementById('kontakti')?.scrollIntoView({ behavior: 'smooth' })
+                        window.history.replaceState(null, '', '/#kontakti')
                       }
                     }}
                     className="hover:text-white transition-colors"
