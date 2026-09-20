@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 type Props = {
   variant?: 'light' | 'dark'
   tagline: string
@@ -6,14 +8,6 @@ type Props = {
 
 const palettes = {
   light: {
-    stroke: '#224727',
-    rosetteCenter: '#4B7750',
-    rosettePetal: '#6B9670',
-    treeTop: '#4B7750',
-    treeMid: '#3D6A42',
-    treeBottom: '#2E5A33',
-    seed: '#BF974B',
-    title: '#1C3F21',
     tagline: '#3D6643',
   },
   dark: {
@@ -30,7 +24,28 @@ const palettes = {
 } as const
 
 export function Logo({ variant = 'light', tagline, className }: Props) {
-  const c = palettes[variant]
+  if (variant === 'light') {
+    return (
+      <span className={`group flex items-center gap-3 sm:gap-4 ${className ?? ''}`}>
+        <Image
+          src="/logo-mark.png"
+          alt="LAIMAS"
+          width={863}
+          height={395}
+          priority
+          className="h-10 sm:h-12 w-auto shrink-0 transition-transform group-hover:scale-105 duration-200"
+        />
+        <span
+          className="font-brand-sub text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase leading-none"
+          style={{ color: palettes.light.tagline }}
+        >
+          {tagline}
+        </span>
+      </span>
+    )
+  }
+
+  const c = palettes.dark
 
   return (
     <span className={`group flex items-center gap-3 sm:gap-4 ${className ?? ''}`}>

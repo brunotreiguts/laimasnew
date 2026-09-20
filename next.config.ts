@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/waze-icon.png',
       },
+      {
+        pathname: '/logo-mark.png',
+      },
     ],
   },
   webpack: (webpackConfig) => {
