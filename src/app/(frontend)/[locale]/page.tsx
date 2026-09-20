@@ -69,12 +69,28 @@ export default async function HomePage({ params }: Props) {
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md bg-white rounded-3xl p-8 shadow-hover border border-linen-200">
                 <div className="grid grid-cols-2 gap-4">
-                  {homePage.stats?.map((stat, index) => (
-                    <div key={index} className="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
-                      <span className="block break-words font-serif text-3xl font-bold text-pine-800">{stat.value}</span>
-                      <span className="text-xs text-charcoal/70 font-medium">{stat.label}</span>
-                    </div>
-                  ))}
+                  {homePage.stats?.map((stat, index) => {
+                    // A long single word (e.g. "Speciālisti") has no space to
+                    // wrap at, and Safari renders it noticeably wider than
+                    // Chrome at the same font size — enough to overflow the
+                    // card. Give long values less padding and a smaller size
+                    // so there's enough slack to still fit on one line even
+                    // if a browser renders it wider than Chrome does here.
+                    const isLongValue = stat.value.length > 9
+                    return (
+                      <div
+                        key={index}
+                        className={`py-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center ${isLongValue ? 'px-1' : 'px-4'}`}
+                      >
+                        <span
+                          className={`block whitespace-nowrap font-serif font-bold text-pine-800 ${isLongValue ? 'text-2xl' : 'text-3xl'}`}
+                        >
+                          {stat.value}
+                        </span>
+                        <span className="text-xs text-charcoal/70 font-medium">{stat.label}</span>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </div>
