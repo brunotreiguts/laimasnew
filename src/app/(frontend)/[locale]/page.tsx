@@ -71,7 +71,7 @@ export default async function HomePage({ params }: Props) {
                 <div className="grid grid-cols-2 gap-4">
                   {homePage.stats?.map((stat, index) => (
                     <div key={index} className="p-4 rounded-xl bg-linen-100/60 border border-linen-200 text-center">
-                      <span className="block font-serif text-3xl font-bold text-pine-800">{stat.value}</span>
+                      <span className="block break-words font-serif text-3xl font-bold text-pine-800">{stat.value}</span>
                       <span className="text-xs text-charcoal/70 font-medium">{stat.label}</span>
                     </div>
                   ))}
