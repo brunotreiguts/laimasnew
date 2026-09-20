@@ -50,6 +50,7 @@ export const Services: CollectionConfig = {
         { label: 'Montessori', value: 'montessori' },
         { label: 'Psychology', value: 'psychology' },
         { label: 'Special education', value: 'special-ed' },
+        { label: 'Speech therapy', value: 'speech-therapy' },
         { label: 'Parent groups', value: 'parent-groups' },
         { label: 'Consultation', value: 'consultation' },
       ],

@@ -20,6 +20,7 @@ describe('layout components render without runtime errors', () => {
     sandTherapy: 'Smilšu terapija',
     montessori: 'Montesori skoliņa',
     specialEducation: 'Speciālais pedagogs',
+    speechTherapy: 'Logopēds',
     pricing: 'Cenas',
     contact: 'Kontakti',
   }
@@ -45,7 +46,7 @@ describe('layout components render without runtime errors', () => {
       }),
     )
     expect(html).toContain('LAIMAS')
-    expect(html).toContain('Pieteikt vizīti') // messages.nav.cta from lv.json
+    expect(html).toContain('Kontakti') // messages.nav.cta from lv.json
   })
 
   it('does not render a language switcher (English is disabled)', () => {

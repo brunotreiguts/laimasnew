@@ -58,6 +58,7 @@ export const Specialists: CollectionConfig = {
         { label: 'Smilšu terapija', value: 'sand' },
         { label: 'Montesori skoliņa', value: 'montessori' },
         { label: 'Speciālais pedagogs', value: 'special-ed' },
+        { label: 'Logopēds', value: 'speech-therapy' },
       ],
       admin: {
         description: 'Show this specialist at the bottom of the checked service pages.',

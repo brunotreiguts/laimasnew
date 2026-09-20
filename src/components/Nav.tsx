@@ -13,8 +13,8 @@ type Props = {
     sandTherapy: string
     montessori: string
     specialEducation: string
+    speechTherapy: string
     pricing: string
-    contact: string
   }
   messages: Messages
 }
@@ -28,8 +28,8 @@ export function Nav({ navLabels, messages }: Props) {
     { href: '/smilsu-terapija', label: navLabels.sandTherapy },
     { href: '/montesori-skolina', label: navLabels.montessori },
     { href: '/specialais-pedagogs', label: navLabels.specialEducation },
+    { href: '/logopedi', label: navLabels.speechTherapy },
     { href: '/cenas', label: navLabels.pricing },
-    { href: '/#kontakti', label: navLabels.contact },
   ]
 
   // A same-page "/#kontakti" link only auto-scrolls the first time — once the
@@ -57,7 +57,6 @@ export function Nav({ navLabels, messages }: Props) {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={link.href === '/#kontakti' ? handleContactClick : undefined}
                 className="hover:text-pine-800 transition-colors"
               >
                 {link.label}
@@ -96,7 +95,7 @@ export function Nav({ navLabels, messages }: Props) {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={link.href === '/#kontakti' ? handleContactClick : () => setIsOpen(false)}
+                onClick={() => setIsOpen(false)}
                 className="py-2.5 border-b border-linen-200 hover:text-pine-800 transition-colors"
               >
                 {link.label}

@@ -23,6 +23,7 @@ const servicePagePathByIcon: Partial<Record<string, string>> = {
   sand: 'smilsu-terapija',
   montessori: 'montesori-skolina',
   'special-ed': 'specialais-pedagogs',
+  'speech-therapy': 'logopedi',
 }
 
 export default async function HomePage({ params }: Props) {

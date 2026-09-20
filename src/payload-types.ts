@@ -205,7 +205,7 @@ export interface Service {
    * Longer body text for this service's own detail page, if it has one.
    */
   pageContent?: string | null;
-  icon: 'sand' | 'montessori' | 'psychology' | 'special-ed' | 'parent-groups' | 'consultation';
+  icon: 'sand' | 'montessori' | 'psychology' | 'special-ed' | 'speech-therapy' | 'parent-groups' | 'consultation';
   image?: (number | null) | Media;
   order: number;
   updatedAt: string;
@@ -261,7 +261,7 @@ export interface Specialist {
   /**
    * Show this specialist at the bottom of the checked service pages.
    */
-  sections?: ('psychology' | 'sand' | 'montessori' | 'special-ed')[] | null;
+  sections?: ('psychology' | 'sand' | 'montessori' | 'special-ed' | 'speech-therapy')[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -522,6 +522,7 @@ export interface SiteSetting {
     sandTherapy?: string | null;
     montessori?: string | null;
     specialEducation?: string | null;
+    speechTherapy?: string | null;
     pricing?: string | null;
     contact: string;
   };
@@ -652,6 +653,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         sandTherapy?: T;
         montessori?: T;
         specialEducation?: T;
+        speechTherapy?: T;
         pricing?: T;
         contact?: T;
       };

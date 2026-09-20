@@ -15,6 +15,7 @@ type Props = {
     sandTherapy: string
     montessori: string
     specialEducation: string
+    speechTherapy: string
     pricing: string
     contact: string
   }
@@ -36,6 +37,7 @@ export function Footer({ navLabels, phone, email, address, messages }: Props) {
     { href: '/smilsu-terapija', label: navLabels.sandTherapy },
     { href: '/montesori-skolina', label: navLabels.montessori },
     { href: '/specialais-pedagogs', label: navLabels.specialEducation },
+    { href: '/logopedi', label: navLabels.speechTherapy },
     { href: '/cenas', label: navLabels.pricing },
     { href: '/#kontakti', label: navLabels.contact },
   ]
