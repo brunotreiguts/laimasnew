@@ -21,6 +21,7 @@ const navLabels = {
   sandTherapy: 'Smilšu terapija',
   montessori: 'Montesori skoliņa',
   specialEducation: 'Speciālais pedagogs',
+  speechTherapy: 'Logopēds',
   pricing: 'Cenas',
   contact: 'Kontakti',
 }
