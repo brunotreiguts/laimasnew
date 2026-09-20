@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/logo-mark.png',
       },
+      {
+        pathname: '/logo-mark-light.png',
+      },
     ],
   },
   webpack: (webpackConfig) => {
