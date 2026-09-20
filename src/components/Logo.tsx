@@ -4,6 +4,7 @@ type Props = {
   variant?: 'light' | 'dark'
   tagline: string
   className?: string
+  taglineClassName?: string
 }
 
 const palettes = {
@@ -17,7 +18,7 @@ const palettes = {
   },
 } as const
 
-export function Logo({ variant = 'light', tagline, className }: Props) {
+export function Logo({ variant = 'light', tagline, className, taglineClassName }: Props) {
   const c = palettes[variant]
 
   return (
@@ -31,7 +32,7 @@ export function Logo({ variant = 'light', tagline, className }: Props) {
         className="h-10 sm:h-12 w-auto shrink-0 transition-transform group-hover:scale-105 duration-200"
       />
       <span
-        className="font-brand-sub text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase leading-none"
+        className={`font-brand-sub text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase leading-none ${taglineClassName ?? ''}`}
         style={{ color: c.tagline }}
       >
         {tagline}
