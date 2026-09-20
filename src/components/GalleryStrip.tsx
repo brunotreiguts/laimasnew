@@ -83,7 +83,7 @@ export function GalleryStrip({ images, closeLabel, prevLabel, nextLabel }: Props
                 type="button"
                 onClick={() => setOpenIndex(index)}
                 onKeyDown={(e) => handleThumbKeyDown(e, index)}
-                className="relative shrink-0 w-64 h-44 sm:w-80 sm:h-56 rounded-xl overflow-hidden bg-linen-100 border border-linen-200 cursor-zoom-in"
+                className="relative shrink-0 w-64 h-44 sm:w-80 sm:h-[336px] rounded-xl overflow-hidden bg-linen-100 border border-linen-200 cursor-zoom-in"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.url} alt={img.alt} className="w-full h-full object-cover" draggable={false} />
@@ -157,11 +157,13 @@ export function GalleryStrip({ images, closeLabel, prevLabel, nextLabel }: Props
             </>
           )}
 
-          <div className="max-w-5xl max-h-full flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <div className="relative w-[min(85vw,900px)] h-[min(75vh,700px)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={active.url} alt={active.alt} className="w-full h-full object-contain" />
-            </div>
+          <div className="max-w-[92vw] max-h-[85vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={active.url}
+              alt={active.alt}
+              className="max-w-[85vw] max-h-[70vh] sm:max-h-[75vh] w-auto h-auto object-contain rounded"
+            />
             {active.caption && <p className="text-sm text-linen-100/90 text-center">{active.caption}</p>}
           </div>
         </div>
