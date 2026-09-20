@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../lib/payload'
@@ -9,11 +10,16 @@ import { WhatsAppIcon } from '../../../components/WhatsAppIcon'
 import { WazeIcon } from '../../../components/WazeIcon'
 import { LatvianSignWatermark } from '../../../components/LatvianSignWatermark'
 import { whatsappLink, mapsLink, wazeLink } from '../../../lib/links'
+import { SITE_URL } from '../../../lib/site'
 
 const MAP_ADDRESS = 'Meža iela 4, Rīga, LV-1046'
 
 type Props = {
   params: Promise<{ locale: string }>
+}
+
+export function generateMetadata(): Metadata {
+  return { alternates: { canonical: SITE_URL } }
 }
 
 const philosophyVariants: Array<'zime' | 'slotina'> = ['zime', 'slotina']

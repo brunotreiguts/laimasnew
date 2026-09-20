@@ -5,6 +5,7 @@ import { getPayloadClient } from '../../../../lib/payload'
 import { SpecialistCard } from '../../../../components/SpecialistCard'
 import { buildSocialMetadata } from '../../../../lib/seo'
 import { mediaSizeUrl } from '../../../../lib/media'
+import { SITE_URL } from '../../../../lib/site'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: specialistsPage.heading,
     description: specialistsPage.introText,
     ...buildSocialMetadata(specialistsPage.heading, specialistsPage.introText),
+    alternates: { canonical: `${SITE_URL}/specialisti` },
   }
 }
 

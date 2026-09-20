@@ -5,6 +5,7 @@ import { getPayloadClient } from '../../../../lib/payload'
 import { getMessages } from '../../../../i18n/getMessages'
 import { PricingTable } from '../../../../components/PricingTable'
 import { buildSocialMetadata } from '../../../../lib/seo'
+import { SITE_URL } from '../../../../lib/site'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pricingPage.heading,
     description: pricingPage.introText,
     ...buildSocialMetadata(pricingPage.heading, pricingPage.introText),
+    alternates: { canonical: `${SITE_URL}/cenas` },
   }
 }
 
