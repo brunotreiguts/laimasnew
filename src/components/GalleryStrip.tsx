@@ -5,7 +5,8 @@ import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaCarouselType } from 'embla-carousel'
 
 type GalleryImage = {
-  url: string
+  thumbUrl: string
+  fullUrl: string
   alt: string
   caption?: string
 }
@@ -86,7 +87,7 @@ export function GalleryStrip({ images, closeLabel, prevLabel, nextLabel }: Props
                 className="relative shrink-0 w-64 h-44 sm:w-80 sm:h-[336px] rounded-xl overflow-hidden bg-linen-100 border border-linen-200 cursor-zoom-in"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.url} alt={img.alt} className="w-full h-full object-cover" draggable={false} />
+                <img src={img.thumbUrl} alt={img.alt} className="w-full h-full object-cover" draggable={false} />
               </button>
             ))}
           </div>
@@ -160,7 +161,7 @@ export function GalleryStrip({ images, closeLabel, prevLabel, nextLabel }: Props
           <div className="max-w-[92vw] max-h-[85vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={active.url}
+              src={active.fullUrl}
               alt={active.alt}
               className="max-w-[85vw] max-h-[70vh] sm:max-h-[75vh] w-auto h-auto object-contain rounded"
             />

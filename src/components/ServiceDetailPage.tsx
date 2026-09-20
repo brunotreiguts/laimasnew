@@ -1,6 +1,7 @@
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../lib/payload'
+import { mediaSizeUrl } from '../lib/media'
 import type { Locale } from '../i18n/locales'
 import type { Service } from '../payload-types'
 
@@ -63,14 +64,15 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
             <div className="flex flex-wrap gap-6">
               {specialists.map((specialist) => {
                 const image = typeof specialist.image === 'object' ? specialist.image : null
+                const imageUrl = mediaSizeUrl(image, 'thumbnail')
                 return (
                   <div key={specialist.id} className="flex items-center gap-4">
                     <div className="w-16 h-16 rounded-full overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
-                      {image?.url ? (
+                      {imageUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={image.url}
-                          alt={image.alt ?? `${specialist.firstName} ${specialist.lastName}`}
+                          src={imageUrl}
+                          alt={image?.alt ?? `${specialist.firstName} ${specialist.lastName}`}
                           className="w-full h-full object-cover"
                         />
                       ) : (

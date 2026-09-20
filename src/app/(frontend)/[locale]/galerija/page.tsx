@@ -5,6 +5,7 @@ import { getPayloadClient } from '../../../../lib/payload'
 import { getMessages } from '../../../../i18n/getMessages'
 import { GalleryStrip } from '../../../../components/GalleryStrip'
 import { buildSocialMetadata } from '../../../../lib/seo'
+import { mediaSizeUrl } from '../../../../lib/media'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -36,8 +37,9 @@ export default async function GalerijaPage({ params }: Props) {
 
   const images = (galleryPage.images ?? []).flatMap((row) => {
     const media = typeof row.image === 'object' ? row.image : null
-    if (!media?.url) return []
-    return [{ url: media.url, alt: media.alt ?? galleryPage.heading, caption: row.caption ?? undefined }]
+    const thumbUrl = mediaSizeUrl(media, 'gallery')
+    if (!thumbUrl || !media?.url) return []
+    return [{ thumbUrl, fullUrl: media.url, alt: media.alt ?? galleryPage.heading, caption: row.caption ?? undefined }]
   })
 
   return (

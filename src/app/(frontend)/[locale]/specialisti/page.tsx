@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../../../../lib/payload'
 import { SpecialistCard } from '../../../../components/SpecialistCard'
 import { buildSocialMetadata } from '../../../../lib/seo'
+import { mediaSizeUrl } from '../../../../lib/media'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -49,7 +50,7 @@ export default async function SpecialistsPage({ params }: Props) {
             return (
               <SpecialistCard
                 key={specialist.id}
-                imageUrl={image?.url ?? undefined}
+                imageUrl={mediaSizeUrl(image, 'thumbnail')}
                 imageAlt={image?.alt ?? `${specialist.firstName} ${specialist.lastName}`}
                 firstName={specialist.firstName}
                 lastName={specialist.lastName}
