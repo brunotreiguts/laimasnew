@@ -10,6 +10,11 @@
   font-family: 'EB Garamond Macron Fix';
   src: local('Georgia'), local('Times New Roman');
   unicode-range: U+100, U+112, U+12A, U+16A, U+12B;
+  /* Georgia renders ~4-5% taller than EB Garamond at the same font-size
+     (measured: 71px vs 68px cap-height at 100px/700), which is why the
+     patched letters look a bit bigger. size-adjust scales the fallback
+     font's glyphs down to match. */
+  size-adjust: 95%;
 }
 
 body {
