@@ -6,6 +6,7 @@ import { getMessages } from '../../../../i18n/getMessages'
 import { GalleryStrip } from '../../../../components/GalleryStrip'
 import { buildSocialMetadata } from '../../../../lib/seo'
 import { mediaSizeUrl } from '../../../../lib/media'
+import { SITE_URL } from '../../../../lib/site'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: galleryPage.heading,
     description: galleryPage.introText ?? undefined,
     ...buildSocialMetadata(galleryPage.heading, galleryPage.introText ?? galleryPage.heading),
+    alternates: { canonical: `${SITE_URL}/galerija` },
   }
 }
 
