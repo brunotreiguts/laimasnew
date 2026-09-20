@@ -52,7 +52,7 @@ export function Nav({ navLabels, messages }: Props) {
           <Link href="/" onClick={() => setIsOpen(false)}>
             <Logo variant="light" tagline={messages.nav.tagline} />
           </Link>
-          <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 translate-y-4">
+          <div className="hidden xl:flex flex-1 items-center justify-evenly px-8 text-sm font-medium text-charcoal/80 translate-y-[26px]">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -67,7 +67,7 @@ export function Nav({ navLabels, messages }: Props) {
             <Link
               href="/#kontakti"
               onClick={handleContactClick}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all translate-y-4"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-pine-800 hover:bg-pine-700 shadow-md transition-all translate-y-[26px]"
             >
               {messages.nav.cta}
             </Link>
