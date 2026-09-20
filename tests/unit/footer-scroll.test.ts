@@ -22,6 +22,7 @@ const navLabels = {
   montessori: 'Montesori skoliņa',
   specialEducation: 'Speciālais pedagogs',
   speechTherapy: 'Logopēds',
+  gallery: 'Galerija',
   pricing: 'Cenas',
   contact: 'Kontakti',
 }

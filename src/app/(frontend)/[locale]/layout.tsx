@@ -77,6 +77,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     montessori: siteSettings.navLabels.montessori ?? '',
     specialEducation: siteSettings.navLabels.specialEducation ?? '',
     speechTherapy: siteSettings.navLabels.speechTherapy ?? '',
+    gallery: siteSettings.navLabels.gallery ?? '',
     pricing: siteSettings.navLabels.pricing ?? '',
     contact: siteSettings.navLabels.contact,
   }

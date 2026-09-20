@@ -103,6 +103,7 @@ export interface Config {
     'contact-page': ContactPage;
     'pricing-page': PricingPage;
     'specialists-page': SpecialistsPage;
+    'gallery-page': GalleryPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
@@ -112,6 +113,7 @@ export interface Config {
     'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
     'pricing-page': PricingPageSelect<false> | PricingPageSelect<true>;
     'specialists-page': SpecialistsPageSelect<false> | SpecialistsPageSelect<true>;
+    'gallery-page': GalleryPageSelect<false> | GalleryPageSelect<true>;
   };
   locale: 'lv' | 'en';
   widgets: {
@@ -523,6 +525,7 @@ export interface SiteSetting {
     montessori?: string | null;
     specialEducation?: string | null;
     speechTherapy?: string | null;
+    gallery?: string | null;
     pricing?: string | null;
     contact: string;
   };
@@ -628,6 +631,28 @@ export interface SpecialistsPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-page".
+ */
+export interface GalleryPage {
+  id: number;
+  eyebrow: string;
+  heading: string;
+  introText?: string | null;
+  /**
+   * Drag rows to reorder — that order is used on the gallery page.
+   */
+  images?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -654,6 +679,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         montessori?: T;
         specialEducation?: T;
         speechTherapy?: T;
+        gallery?: T;
         pricing?: T;
         contact?: T;
       };
@@ -751,6 +777,25 @@ export interface SpecialistsPageSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   introText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-page_select".
+ */
+export interface GalleryPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  introText?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

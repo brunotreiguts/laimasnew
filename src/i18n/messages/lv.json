@@ -29,6 +29,11 @@
   "pricing": {
     "startingAt": "Sākot no"
   },
+  "gallery": {
+    "close": "Aizvērt",
+    "previous": "Iepriekšējais attēls",
+    "next": "Nākamais attēls"
+  },
   "footer": {
     "tagline": "Mūsu mērķis ir sniegt drošu, profesionālu un iejūtīgu atbalstu, lai bērniem un vecākiem pietiktu gudrības un dzīvesprieka katrā dzīves posmā.",
     "sections": "Sadaļas",
