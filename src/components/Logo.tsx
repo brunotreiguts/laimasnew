@@ -26,7 +26,7 @@ const palettes = {
 export function Logo({ variant = 'light', tagline, className }: Props) {
   if (variant === 'light') {
     return (
-      <span className={`group flex items-center gap-3 sm:gap-4 ${className ?? ''}`}>
+      <span className={`group flex flex-col items-start gap-1 ${className ?? ''}`}>
         <Image
           src="/logo-mark.png"
           alt="LAIMAS"
