@@ -8,7 +8,7 @@ test.describe('Frontend', () => {
 
     const heading = page.locator('h1').first()
     await expect(heading).toHaveText(
-      'Vieta, kur bērniem un ģimenēm augt dzīvespriekā un harmonijā',
+      'Speciālisti, kurus vieno vēlme un zināšanas palīdzēt',
     )
   })
 
