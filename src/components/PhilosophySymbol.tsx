@@ -7,32 +7,21 @@ type Props = {
   description: string
 }
 
+const symbolAssets = {
+  zime: { src: '/laimas-zime.png', width: 1024, height: 1022 },
+  slotina: { src: '/laimas-slotina.png', width: 1340, height: 481 },
+} as const
+
 export function SymbolIcon({ variant, imgClassName = '' }: { variant: Props['variant']; imgClassName?: string }) {
-  if (variant === 'zime') {
-    return (
-      <Image
-        src="/laimas-zime.png"
-        alt=""
-        width={1024}
-        height={1022}
-        className={`w-full h-full object-contain ${imgClassName}`}
-      />
-    )
-  }
+  const asset = symbolAssets[variant]
   return (
-    <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4.5" viewBox="0 0 140 60">
-      <line strokeWidth="4" x1="10" x2="130" y1="30" y2="30" />
-      <line x1="20" x2="35" y1="12" y2="30" />
-      <line x1="20" x2="35" y1="48" y2="30" />
-      <line x1="38" x2="53" y1="12" y2="30" />
-      <line x1="38" x2="53" y1="48" y2="30" />
-      <line strokeWidth="4" x1="65" x2="65" y1="10" y2="50" />
-      <line strokeWidth="4" x1="75" x2="75" y1="10" y2="50" />
-      <line x1="102" x2="87" y1="12" y2="30" />
-      <line x1="102" x2="87" y1="48" y2="30" />
-      <line x1="120" x2="105" y1="12" y2="30" />
-      <line x1="120" x2="105" y1="48" y2="30" />
-    </svg>
+    <Image
+      src={asset.src}
+      alt=""
+      width={asset.width}
+      height={asset.height}
+      className={`w-full h-full object-contain ${imgClassName}`}
+    />
   )
 }
 
