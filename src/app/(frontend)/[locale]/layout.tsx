@@ -94,6 +94,9 @@ export default async function LocaleLayout({ children, params }: Props) {
     logo: `${SITE_URL}/logo.png`,
     image: `${SITE_URL}/logo.png`,
     sameAs: [whatsappLink(siteSettings.phone)],
+    // Reinforces relevance for neighborhood-specific searches (e.g. "psihologs
+    // āgenskalnā") without changing any visible page copy.
+    areaServed: ['Āgenskalns', 'Pārdaugava', 'Rīga'],
   }
 
   return (
