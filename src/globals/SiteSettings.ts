@@ -68,6 +68,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'montessori', type: 'text', localized: true, required: false },
         { name: 'specialEducation', type: 'text', localized: true, required: false },
         { name: 'speechTherapy', type: 'text', localized: true, required: false },
+        { name: 'gallery', type: 'text', localized: true, required: false },
         { name: 'pricing', type: 'text', localized: true, required: false },
         { name: 'contact', type: 'text', localized: true, required: true },
       ],

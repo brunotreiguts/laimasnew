@@ -221,6 +221,7 @@ async function seed() {
         montessori: 'Montesori skoliņa',
         specialEducation: 'Speciālais pedagogs',
         speechTherapy: 'Logopēds',
+        gallery: 'Galerija',
         pricing: 'Cenas',
         contact: 'Kontakti',
       },
@@ -240,6 +241,7 @@ async function seed() {
         montessori: 'Montessori Nursery',
         specialEducation: 'Special Educator',
         speechTherapy: 'Speech Therapist',
+        gallery: 'Gallery',
         pricing: 'Pricing',
         contact: 'Contact',
       },
@@ -447,6 +449,27 @@ async function seed() {
       eyebrow: 'Meet the team',
       heading: 'Our Specialists',
       introText: 'Every client is guided by an experienced specialist, carefully matched to their needs.',
+    },
+  })
+
+  // --- Gallery page ---
+  // No images seeded — add photos through the admin UI (Gallery Page global).
+  await payload.updateGlobal({
+    slug: 'gallery-page',
+    locale: 'lv',
+    data: {
+      eyebrow: 'Ieskats ikdienā',
+      heading: 'Galerija',
+      introText: 'Mirkļi no mūsu telpām un nodarbībām.',
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'gallery-page',
+    locale: 'en',
+    data: {
+      eyebrow: 'A look inside',
+      heading: 'Gallery',
+      introText: 'Moments from our spaces and sessions.',
     },
   })
 

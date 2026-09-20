@@ -14,6 +14,7 @@ type Props = {
     montessori: string
     specialEducation: string
     speechTherapy: string
+    gallery: string
     pricing: string
   }
   messages: Messages
@@ -29,6 +30,7 @@ export function Nav({ navLabels, messages }: Props) {
     { href: '/montesori-skolina', label: navLabels.montessori },
     { href: '/specialais-pedagogs', label: navLabels.specialEducation },
     { href: '/logopedi', label: navLabels.speechTherapy },
+    { href: '/galerija', label: navLabels.gallery },
     { href: '/cenas', label: navLabels.pricing },
   ]
 
