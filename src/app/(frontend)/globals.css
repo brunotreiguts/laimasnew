@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @config "../../../tailwind.config.ts";
 
+/* EB Garamond's macron mark is mispositioned on Ā/Ē/Ī/Ū and duplicates the
+   dot on ī (upstream glyph bug — confirmed against Georgia/Times/Arial,
+   which render these five codepoints correctly). Patch just those
+   codepoints with a system serif; everything else still uses EB Garamond
+   via the fallback chain in tailwind.config.ts. */
+@font-face {
+  font-family: 'EB Garamond Macron Fix';
+  src: local('Georgia'), local('Times New Roman');
+  unicode-range: U+100, U+112, U+12A, U+16A, U+12B;
+}
+
 body {
   @apply bg-linen-50 text-charcoal font-sans antialiased;
 }

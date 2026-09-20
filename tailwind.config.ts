@@ -29,7 +29,7 @@ export default {
         charcoal: '#2D312E',
       },
       fontFamily: {
-        serif: ['var(--font-eb-garamond)', 'Georgia', 'serif'],
+        serif: ['EB Garamond Macron Fix', 'var(--font-eb-garamond)', 'Georgia', 'serif'],
         sans: ['var(--font-plus-jakarta-sans)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
