@@ -11,7 +11,7 @@ type Props = {
 export function LatvianSignWatermark({ variant, className = '' }: Props) {
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute text-pine-900/5 ${className}`}>
-      <SymbolIcon variant={variant} />
+      <SymbolIcon variant={variant} imgClassName="opacity-5" />
     </div>
   )
 }

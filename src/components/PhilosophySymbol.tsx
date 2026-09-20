@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 type Props = {
   variant: 'zime' | 'slotina'
   name: string
@@ -5,14 +7,16 @@ type Props = {
   description: string
 }
 
-export function SymbolIcon({ variant }: { variant: Props['variant'] }) {
+export function SymbolIcon({ variant, imgClassName = '' }: { variant: Props['variant']; imgClassName?: string }) {
   if (variant === 'zime') {
     return (
-      <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5" viewBox="0 0 100 60">
-        <path d="M15 15 L50 45 L85 15" />
-        <path d="M25 15 L50 38 L75 15" />
-        <path d="M35 15 L50 31 L65 15" />
-      </svg>
+      <Image
+        src="/laimas-zime.png"
+        alt=""
+        width={1024}
+        height={1022}
+        className={`w-full h-full object-contain ${imgClassName}`}
+      />
     )
   }
   return (
