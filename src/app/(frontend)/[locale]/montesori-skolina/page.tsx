@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: service.title,
     description: service.description,
-    ...buildSocialMetadata(service.title, service.description),
+    ...buildSocialMetadata(service.title, service.description, '/montesori-skolina'),
     alternates: { canonical: `${SITE_URL}/montesori-skolina` },
   }
 }
