@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import Image from 'next/image'
 import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaCarouselType } from 'embla-carousel'
 
@@ -86,8 +87,15 @@ export function GalleryStrip({ images, closeLabel, prevLabel, nextLabel }: Props
                 onKeyDown={(e) => handleThumbKeyDown(e, index)}
                 className="relative shrink-0 w-64 h-44 sm:w-80 sm:h-[336px] rounded-xl overflow-hidden bg-linen-100 border border-linen-200 cursor-zoom-in"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.thumbUrl} alt={img.alt} className="w-full h-full object-cover" draggable={false} />
+                <Image
+                  src={img.thumbUrl}
+                  alt={img.alt}
+                  fill
+                  sizes="(min-width: 640px) 320px, 256px"
+                  priority={index === 0}
+                  className="object-cover"
+                  draggable={false}
+                />
               </button>
             ))}
           </div>

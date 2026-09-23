@@ -14,10 +14,11 @@ const baseProps = {
 describe('SpecialistCard', () => {
   it('renders the photo when imageUrl is provided, not the initials placeholder', () => {
     const html = renderToStaticMarkup(
-      React.createElement(SpecialistCard, { ...baseProps, imageUrl: 'https://example.com/photo.jpg' }),
+      React.createElement(SpecialistCard, { ...baseProps, imageUrl: '/api/media/file/photo.jpg' }),
     )
     expect(html).toContain('<img')
-    expect(html).toContain('https://example.com/photo.jpg')
+    // Served through the next/image optimizer, so the path appears URL-encoded.
+    expect(html).toContain(encodeURIComponent('/api/media/file/photo.jpg'))
     // Placeholder initials must not also render alongside a real photo.
     expect(html).not.toContain('>IĀ<')
   })

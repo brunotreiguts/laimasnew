@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { getPayloadClient } from '../lib/payload'
@@ -67,13 +68,14 @@ export async function ServiceDetailContent({ locale, icon }: Props) {
                 const imageUrl = mediaSizeUrl(image, 'thumbnail')
                 return (
                   <div key={specialist.id} className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
+                    <div className="relative w-16 h-16 rounded-full overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
                       {imageUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={imageUrl}
                           alt={image?.alt ?? `${specialist.firstName} ${specialist.lastName}`}
-                          className="w-full h-full object-cover"
+                          fill
+                          sizes="64px"
+                          className="object-cover"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-lg font-sans">
