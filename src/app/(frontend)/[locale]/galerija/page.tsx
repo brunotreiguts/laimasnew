@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: galleryPage.heading,
     description: galleryPage.introText ?? undefined,
-    ...buildSocialMetadata(galleryPage.heading, galleryPage.introText ?? galleryPage.heading),
+    ...buildSocialMetadata(galleryPage.heading, galleryPage.introText ?? galleryPage.heading, '/galerija'),
     alternates: { canonical: `${SITE_URL}/galerija` },
   }
 }

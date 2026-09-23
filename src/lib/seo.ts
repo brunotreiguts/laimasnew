@@ -9,13 +9,13 @@ const OG_IMAGE = { url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630,
 // this is also why the image is listed explicitly here instead of relying
 // on the opengraph-image.tsx file convention to auto-inject it: this
 // object's `images` field would silently overwrite that injection anyway.
-export function buildSocialMetadata(title: string, description: string) {
+export function buildSocialMetadata(title: string, description: string, path = '') {
   return {
     openGraph: {
       title,
       description,
       siteName: 'LAIMAS',
-      url: SITE_URL,
+      url: `${SITE_URL}${path}`,
       locale: 'lv_LV',
       type: 'website' as const,
       images: [OG_IMAGE],

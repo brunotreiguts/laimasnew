@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: pricingPage.heading,
     description: pricingPage.introText,
-    ...buildSocialMetadata(pricingPage.heading, pricingPage.introText),
+    ...buildSocialMetadata(pricingPage.heading, pricingPage.introText, '/cenas'),
     alternates: { canonical: `${SITE_URL}/cenas` },
   }
 }
