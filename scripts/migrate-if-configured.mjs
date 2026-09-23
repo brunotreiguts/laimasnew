@@ -1,6 +1,12 @@
 import { execSync } from 'node:child_process'
 import pg from 'pg'
 
+// See payload.config.ts for why this is needed: Supabase's cert chain isn't
+// in Node's default trusted root store.
+const dbSSL = process.env.DATABASE_CA_CERT
+  ? { ca: process.env.DATABASE_CA_CERT, rejectUnauthorized: true }
+  : undefined
+
 // Production disables Payload's dev-mode schema push, so pending migrations
 // must be applied explicitly. Runs automatically before `npm run build`
 // (npm's `prebuild` convention) so every Vercel deploy stays in sync.
@@ -26,7 +32,7 @@ if (!process.env.DATABASE_URL) {
 // row (not schema or data), and every migration's up() in this repo is
 // reviewed before being committed, so there's nothing to lose by skipping
 // the confirmation.
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL })
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: dbSSL })
 try {
   await client.connect()
   await client.query('DELETE FROM "payload_migrations" WHERE batch = -1')
