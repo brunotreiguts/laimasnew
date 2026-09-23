@@ -24,6 +24,15 @@ import { GalleryPage } from './globals/GalleryPage'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Supabase Postgres presents a certificate chain issued by its own CA, which
+// isn't in Node's default trusted root store — verify against it explicitly
+// rather than disabling verification. Read from an env var (not a file path)
+// since Next's serverless bundling doesn't preserve relative file layout.
+// Absent locally (embedded Postgres uses no TLS).
+const dbSSL = process.env.DATABASE_CA_CERT
+  ? { ca: process.env.DATABASE_CA_CERT, rejectUnauthorized: true }
+  : undefined
+
 // Only register Vercel Blob storage when a real token is configured (e.g. in
 // production/deployment). Locally, without BLOB_READ_WRITE_TOKEN, Payload
 // falls back to its default local-disk upload storage for the Media collection.
@@ -61,6 +70,7 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      ssl: dbSSL,
     },
   }),
   sharp,
