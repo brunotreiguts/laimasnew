@@ -29,6 +29,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // The vercel.app host serves a duplicate copy of the site; send it to the real domain.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'laimasnew.vercel.app' }],
+        destination: 'https://www.laimas.lv/:path*',
+        permanent: true,
+      },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
