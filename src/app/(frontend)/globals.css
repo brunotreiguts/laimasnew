@@ -21,10 +21,6 @@ body {
   @apply bg-linen-50 text-charcoal font-sans antialiased;
 }
 
-.font-brand-title {
-  font-family: var(--font-cinzel), Georgia, serif;
-}
-
 .font-brand-sub {
   font-family: var(--font-plus-jakarta-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }

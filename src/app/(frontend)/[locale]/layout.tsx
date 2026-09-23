@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { notFound } from 'next/navigation'
-import { Cinzel, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
+import { EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { isLocale, type Locale } from '../../../i18n/locales'
 import { getMessages } from '../../../i18n/getMessages'
@@ -14,17 +14,10 @@ import { Nav } from '../../../components/Nav'
 import { Footer } from '../../../components/Footer'
 import '../globals.css'
 
-const cinzel = Cinzel({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['600', '700', '800'],
-  variable: '--font-cinzel',
-  display: 'swap',
-})
-
 const ebGaramond = EB_Garamond({
   subsets: ['latin', 'latin-ext'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
+  // Only ever used as font-serif + font-bold.
+  weight: ['700'],
   variable: '--font-eb-garamond',
   display: 'swap',
 })
@@ -100,7 +93,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   }
 
   return (
-    <html lang={locale} className={`${cinzel.variable} ${ebGaramond.variable} ${plusJakartaSans.variable}`}>
+    <html lang={locale} className={`${ebGaramond.variable} ${plusJakartaSans.variable}`}>
       <body>
         <script
           type="application/ld+json"

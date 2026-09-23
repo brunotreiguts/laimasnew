@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 type Props = {
   imageUrl?: string
   imageAlt: string
@@ -14,10 +16,9 @@ export function SpecialistCard({ imageUrl, imageAlt, firstName, lastName, phone,
   return (
     <article className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-6 p-6 rounded-2xl bg-linen-50 border border-linen-200">
       <div className="flex sm:flex-col items-center sm:items-start gap-4 sm:gap-3">
-        <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
+        <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-linen-200 border border-linen-200 shrink-0">
           {imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageUrl} alt={imageAlt} className="w-full h-full object-cover" />
+            <Image src={imageUrl} alt={imageAlt} fill sizes="(min-width: 640px) 128px, 96px" className="object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-pine-800/40 text-2xl font-sans">
               {firstName[0]}

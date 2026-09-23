@@ -15,19 +15,22 @@ const nextConfig: NextConfig = {
       {
         pathname: '/waze-icon.png',
       },
-      {
-        pathname: '/logo-mark.png',
-      },
-      {
-        pathname: '/logo-mark-light.png',
-      },
-      {
-        pathname: '/laimas-zime.png',
-      },
-      {
-        pathname: '/laimas-slotina.png',
-      },
     ],
+  },
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // geolocation left open so the embedded Google Map's "your location" keeps working.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), payment=()' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+    ]
   },
   // The vercel.app host serves a duplicate copy of the site; send it to the real domain.
   async redirects() {

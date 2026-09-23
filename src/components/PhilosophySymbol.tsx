@@ -7,9 +7,11 @@ type Props = {
   description: string
 }
 
+// Pre-sized, palette-compressed PNGs served as-is (`unoptimized`): the
+// optimizer's WEBP of this line art is 5-17x larger than the PNG.
 const symbolAssets = {
-  zime: { src: '/laimas-zime.png', width: 1024, height: 1022 },
-  slotina: { src: '/laimas-slotina.png', width: 1340, height: 481 },
+  zime: { src: '/laimas-zime.png', width: 640, height: 639 },
+  slotina: { src: '/laimas-slotina.png', width: 800, height: 287 },
 } as const
 
 export function SymbolIcon({
@@ -28,6 +30,7 @@ export function SymbolIcon({
       alt={alt}
       width={asset.width}
       height={asset.height}
+      unoptimized
       className={`w-full h-full object-contain ${imgClassName}`}
     />
   )
