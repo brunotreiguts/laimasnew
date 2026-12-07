@@ -275,3 +275,8 @@ these backups.
 - `docs/ARCHITECTURE.md`: architecture, data flow, and known issues
 - `docs/superpowers/specs/`: original design spec
 - `AGENTS.md`: notes for coding agents about this Next.js version
+
+## License
+
+Copyright (c) 2026 Atbalsta un attīstības centrs ģimenēm "LAIMAS". All rights reserved.
+No use, copying, modification or distribution without prior written permission — see [LICENSE](LICENSE).
