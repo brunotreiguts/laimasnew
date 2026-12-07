@@ -1,8 +1,9 @@
 {
   "name": "laimas-website",
   "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
-  "license": "MIT",
+  "description": "LAIMAS family support centre website (laimas.lv)",
+  "license": "UNLICENSED",
+  "private": true,
   "type": "module",
   "scripts": {
     "prebuild": "node scripts/migrate-if-configured.mjs",
