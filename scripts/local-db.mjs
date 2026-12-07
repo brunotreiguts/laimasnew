@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import EmbeddedPostgres from 'embedded-postgres'
 
 const pg = new EmbeddedPostgres({
@@ -22,7 +23,10 @@ if (command === 'stop') {
   process.exit(0)
 }
 
-await pg.initialise()
+// Only run initdb on first use — it fails if the data directory already exists.
+if (!fs.existsSync('./.pgdata/PG_VERSION')) {
+  await pg.initialise()
+}
 await pg.start()
 
 try {

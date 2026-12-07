@@ -47,7 +47,7 @@ src/
   i18n/                     Locale list and UI message files (lv.json, en.json)
   lib/                      Payload client, Resend helper, SEO/site URL helpers
   migrations/               Payload database migrations
-  middleware.ts             Locale rewriting/redirects
+  proxy.ts                  Locale rewriting/redirects (Next 16 "proxy", formerly middleware)
   payload.config.ts         Payload configuration
 scripts/                    Local DB, seed, migrate, backup/restore scripts
 tests/                      unit/, int/, e2e/, lighthouse/, helpers/
@@ -60,7 +60,7 @@ project.
 
 ### Routes
 
-Public URLs have **no locale prefix**. `src/middleware.ts` rewrites every
+Public URLs have **no locale prefix**. `src/proxy.ts` rewrites every
 page path to the `lv` route tree internally, and sends `/lv/...` and
 `/en/...` to the bare path with a 308 redirect. `/admin` and `/api` are left
 alone.
