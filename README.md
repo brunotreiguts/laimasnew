@@ -122,10 +122,11 @@ Requirements: Node.js (see `engines` in `package.json`) and npm.
    ```bash
    npm run seed
    ```
-   This creates services, pricing items, specialists (with photos from
-   `scripts/seed-assets/`) and all globals, in LV and EN. The script doesn't
-   check for existing records, so running it again creates duplicate
-   services, pricing items, specialists and media. The seed doesn't include a
+   This creates services, pricing items and all globals, in LV and EN.
+   Specialists are not seeded (they are real people's personal data, kept only
+   in the database); add them in `/admin`. The script doesn't check for
+   existing records, so running it again creates duplicate services and
+   pricing items. The seed doesn't include a
    speech-therapy service, so `/logopedi` returns 404 until you add one in
    the admin.
 

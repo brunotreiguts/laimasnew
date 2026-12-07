@@ -6,7 +6,7 @@ import { SpecialistCard } from '../../src/components/SpecialistCard'
 
 const baseProps = {
   imageAlt: 'Jānis Ābele',
-  firstName: 'Vārds',
+  firstName: 'Jānis',
   lastName: 'Ābele',
   description: 'Psiholoģiskā konsultēšana\nDarbs ar smilšu spēļu terapijas metodi',
 }
@@ -20,20 +20,20 @@ describe('SpecialistCard', () => {
     // Served through the next/image optimizer, so the path appears URL-encoded.
     expect(html).toContain(encodeURIComponent('/api/media/file/photo.jpg'))
     // Placeholder initials must not also render alongside a real photo.
-    expect(html).not.toContain('>IĀ<')
+    expect(html).not.toContain('>JĀ<')
   })
 
   it('falls back to first-name/last-name initials when there is no imageUrl', () => {
     const html = renderToStaticMarkup(React.createElement(SpecialistCard, baseProps))
     expect(html).not.toContain('<img')
-    expect(html).toContain('IĀ')
+    expect(html).toContain('JĀ')
   })
 
   it('renders tel:/mailto: links only for the contact fields that are provided', () => {
     const phoneOnly = renderToStaticMarkup(
-      React.createElement(SpecialistCard, { ...baseProps, phone: '+371 28 356 402' }),
+      React.createElement(SpecialistCard, { ...baseProps, phone: '+371 20 000 000' }),
     )
-    expect(phoneOnly).toContain('href="tel:+37128356402"')
+    expect(phoneOnly).toContain('href="tel:+37120000000"')
     expect(phoneOnly).not.toContain('mailto:')
 
     const emailOnly = renderToStaticMarkup(

@@ -3,13 +3,8 @@
 // undefined here (same pattern used in vitest.setup.ts).
 import 'dotenv/config'
 
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
 import { getPayload } from 'payload'
 import config from '../src/payload.config'
-
-const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 async function seed() {
   const payload = await getPayload({ config })
@@ -473,85 +468,9 @@ async function seed() {
     },
   })
 
-  // --- Specialists ---
-  const specialistsData = [
-    {
-      photo: 'photo-1.png',
-      firstName: 'Vārds',
-      lastName: 'Ābele',
-      phone: '+371 28356402',
-      email: 'test@example.com',
-      lv: 'Psiholoģiskā konsultēšana individuāli un ģimenēm\nDarbs ar smilšu spēļu terapijas metodi\nMontesori terapija\nAttīstošās nodarbības bērniem',
-      en: 'Individual and family psychological counseling\nWork with the sand play therapy method\nMontessori therapy\nDevelopmental classes for children',
-      order: 1,
-    },
-    {
-      photo: 'photo-2.png',
-      firstName: 'Vārds',
-      lastName: 'Paraugs',
-      phone: '+371 20000000',
-      email: undefined,
-      lv: 'Psiholoģiskā konsultēšana individuāli un ģimenēm\nDiagnostika\nDarbs ar smilšu spēļu terapijas metodi',
-      en: 'Individual and family psychological counseling\nDiagnostics\nWork with the sand play therapy method',
-      order: 2,
-    },
-    {
-      photo: 'photo-3.png',
-      firstName: 'Vārds',
-      lastName: 'Paraugs',
-      phone: '+371 20000000',
-      email: undefined,
-      lv: 'Speciālais pedagogs\nMontesori terapija\nAttīstošās nodarbības bērniem',
-      en: 'Special education teacher\nMontessori therapy\nDevelopmental classes for children',
-      order: 3,
-    },
-    {
-      photo: 'photo-4.png',
-      firstName: 'Vārds',
-      lastName: 'Paraugs',
-      phone: '+371 20000000',
-      email: undefined,
-      lv: 'Klīniskā psiholoģe\nPsihoterapeite apmācībā',
-      en: 'Clinical psychologist\nPsychotherapist in training',
-      order: 4,
-    },
-  ] as const
-
-  for (const specialist of specialistsData) {
-    const photoPath = path.resolve(dirname, 'seed-assets/specialists', specialist.photo)
-    const photoBuffer = fs.readFileSync(photoPath)
-    const media = await payload.create({
-      collection: 'media',
-      locale: 'lv',
-      data: { alt: `${specialist.firstName} ${specialist.lastName}` },
-      file: {
-        data: photoBuffer,
-        mimetype: 'image/png',
-        name: specialist.photo,
-        size: photoBuffer.length,
-      },
-    })
-
-    const doc = await payload.create({
-      collection: 'specialists',
-      locale: 'lv',
-      data: {
-        image: media.id,
-        firstName: specialist.firstName,
-        lastName: specialist.lastName,
-        phone: specialist.phone,
-        email: specialist.email,
-        description: specialist.lv,
-        order: specialist.order,
-      },
-    })
-    await payload.update({
-      collection: 'specialists',
-      id: doc.id,
-      locale: 'en',
-      data: { description: specialist.en },
-    })
-  }
+  // Specialists (staff names, contacts, photos) are not seeded: they are
+  // real people's personal data and live only in the database. Add them in
+  // /admin → Specialists.
 
   console.log('Seed complete.')
   process.exit(0)
