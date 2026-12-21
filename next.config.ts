@@ -8,6 +8,11 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   images: {
+    // next/image offers every width in these lists for each photo, and Vercel
+    // bills each one as a transformation. Nothing renders wider than 320 CSS px,
+    // so the default 15 widths (up to 3840) only burn quota.
+    deviceSizes: [640],
+    imageSizes: [32, 64, 128, 256],
     localPatterns: [
       {
         pathname: '/api/media/file/**',
