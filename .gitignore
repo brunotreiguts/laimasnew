@@ -40,3 +40,6 @@ yarn-error.log*
 
 # Local backups (database dumps, blob files) — contain PII and credential hashes
 /backups/
+
+# Security reports list unfixed weaknesses; this repo is public
+security-scan-report-*.pdf
